@@ -1,5 +1,5 @@
 {
-  "changelog": "Clearer shot-planning notes when Beatra is connecting for the first time.",
+  "changelog": "Updated the Chinese name.",
   "display_name": "Beatra AI Video Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/beatra-ai-video-studio",
@@ -47,7 +47,7 @@
     },
     "zh": {
       "description": "从一段镜头描述、一张图片、首尾帧、参考素材或已有视频出发，规划并制作短视频。Beatra AI视频工作室支持文生视频、图生视频、参考生视频、首尾帧视频、AI视频编辑和AI视频延长，覆盖产品视频、广告创意、社交短视频、AI空镜素材、转场、揭示和电影感概念镜头。交付后检查动作、主体稳定性、运镜、连续性与发布场景；如果请求或结果包含音频，也一并检查音频，再决定最小有效的修改、延长或重新生成。",
-      "display_name": "视频生成·AI视频与图生视频工作室",
+      "display_name": "视频生成·文字生成视频与图生视频",
       "summary": "从文字、图片、首尾帧、参考素材或已有片段出发，生成、编辑和延长广告、产品与社交短视频。",
       "tags": [
         "AI视频生成",
@@ -75,5 +75,5 @@
   },
   "name": "beatra-ai-video-studio",
   "schema_version": 1,
-  "version": "1.3.9"
+  "version": "1.4.0"
 }
