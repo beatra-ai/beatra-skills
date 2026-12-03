@@ -1,5 +1,5 @@
 {
-  "changelog": "Sound-effect descriptions now stay within the length the sound-effects model accepts.",
+  "changelog": "Smoother first run: if your Beatra account isn't connected yet, the skill connects it first, then makes the episode.",
   "display_name": "AI Podcast Voiceover",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ai-podcast-voiceover",
@@ -72,5 +72,5 @@
   },
   "name": "ai-podcast-voiceover",
   "schema_version": 1,
-  "version": "0.3.2"
+  "version": "0.3.3"
 }

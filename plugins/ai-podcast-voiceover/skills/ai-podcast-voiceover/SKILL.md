@@ -173,8 +173,15 @@ and never label them free.
 
 ## Before the connection is ready
 
-When Allow is still pending at the end of a turn, finish and deliver everything
-that needs no connection, in the format the user asked for: the show profile,
+When `scripts/mcp_client.py` reports missing credentials or `BEATRA_AUTH_REQUIRED`
+(HTTP 401), always run `python3 scripts/authorize.py` first—even in headless,
+automated, or no-confirmation environments—because an open or pre-authorized
+session completes immediately and prints `Beatra is ready` (at most twice per
+turn; see [installation and authentication](references/installation-and-auth.md)).
+
+Only if `python3 scripts/authorize.py` exits with `BEATRA_AUTH_PENDING` (exit
+status `3`) and Allow is still pending at the end of a turn, finish and deliver
+everything that needs no connection, in the format the user asked for: the show profile,
 the full episode script, speaker turns if multi-host, the pronunciation
 glossary, three title options, the episode description and show notes, and
 estimated chapters. All Beatra MCP calls wait until after Allow. Say in one line
