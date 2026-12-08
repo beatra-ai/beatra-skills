@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "happywan-ai-video",
+  "version": "0.1.1",
+  "description": "Make HappyWan AI videos from text, a photo, first and last frames, or references: 2 to 45 seconds with sound, up to 1080p, for stories, ads, and social posts.",
+  "author": {
+    "name": "Beatra AI",
+    "url": "https://github.com/beatra-ai"
+  },
+  "homepage": "https://beatra.ai/skills/happywan-ai-video",
+  "repository": "https://github.com/beatra-ai/happywan-ai-video-skill",
+  "license": "MIT-0",
+  "keywords": [
+    "HappyWan AI video generator",
+    "HappyWan",
+    "Happy Wan",
+    "HappyWan video",
+    "Alibaba HappyWan",
+    "text to video AI",
+    "image to video AI",
+    "AI video with sound",
+    "long AI video generator",
+    "first and last frame video",
+    "reference to video",
+    "extend video AI"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "HappyWan AI Video",
+        "shortDescription": "Videos from text and photos",
+        "longDescription": "Make HappyWan videos from a text prompt or a photo: the HappyWan AI video generator returns one finished clip of 2 to 45 seconds with sound, made with Alibaba's HappyWan (Happy Wan) video model. Use it for text to video, image to video, first and last frame video, reference to video, video editing, or video extension, or when someone says 'make a HappyWan video', 'animate this photo', 'restyle this clip', or 'extend this video'. Choose 480p, 720p, or 1080p, in landscape, vertical, square, or ultrawide, with up to 50 images, 10 videos, and 10 audio clips as references, for stories, ads, product videos, and social posts.",
+        "developerName": "Beatra AI",
+        "category": "Creativity",
+        "websiteURL": "https://beatra.ai/skills/happywan-ai-video",
+        "supportURL": "https://github.com/beatra-ai/.github/blob/main/SUPPORT.md",
+        "privacyPolicyURL": "https://beatra.ai/privacy",
+        "termsOfServiceURL": "https://beatra.ai/terms"
+      }
+    }
+  }
+}

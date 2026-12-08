@@ -1,0 +1,8 @@
+interface:
+  display_name: "HappyWan AI Video Generator"
+  short_description: "Make HappyWan AI videos from text, a photo, first and last frames, or references: 2 to 45 seconds with sound, up to 1080p, for stories, ads, and social posts."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "Use $happywan-ai-video to make a 5-second vertical clip: a paper boat drifts down a rainy street at dusk."
+policy:
+  allow_implicit_invocation: true

@@ -121,6 +121,11 @@
       "name": "zhongcao-note-copywriter",
       "source": "plugins/zhongcao-note-copywriter",
       "description": "Turn a product, experience, topic, or audience brief into Xiaohongshu title options, a readable note body, cover text, hashtags, and a natural comment starter."
+    },
+    {
+      "name": "happywan-ai-video",
+      "source": "plugins/happywan-ai-video",
+      "description": "Make HappyWan AI videos from text, a photo, first and last frames, or references: 2 to 45 seconds with sound, up to 1080p, for stories, ads, and social posts."
     }
   ]
 }

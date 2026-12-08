@@ -1,0 +1,79 @@
+{
+  "changelog": "First release: HappyWan videos of 2 to 45 seconds with sound, from a text prompt, a photo, first and last frames, references, or a clip you already have.",
+  "display_name": "HappyWan AI Video",
+  "entry": "SKILL.md",
+  "homepage": "https://beatra.ai/skills/happywan-ai-video",
+  "icon": "https://beatra.ai/textures/icons/happywan-ai-video-0.1.1.png",
+  "localized": {
+    "en": {
+      "description": "Make HappyWan videos from a text prompt or a photo: the HappyWan AI video generator returns one finished clip of 2 to 45 seconds with sound, made with Alibaba's HappyWan (Happy Wan) video model. Use it for text to video, image to video, first and last frame video, reference to video, video editing, or video extension, or when someone says 'make a HappyWan video', 'animate this photo', 'restyle this clip', or 'extend this video'. Choose 480p, 720p, or 1080p, in landscape, vertical, square, or ultrawide, with up to 50 images, 10 videos, and 10 audio clips as references, for stories, ads, product videos, and social posts.",
+      "display_name": "HappyWan AI Video Generator",
+      "summary": "Make HappyWan AI videos from text, a photo, first and last frames, or references: 2 to 45 seconds with sound, up to 1080p, for stories, ads, and social posts.",
+      "tags": [
+        "HappyWan AI video generator",
+        "HappyWan",
+        "Happy Wan",
+        "HappyWan video",
+        "Alibaba HappyWan",
+        "text to video AI",
+        "image to video AI",
+        "AI video with sound",
+        "long AI video generator",
+        "first and last frame video",
+        "reference to video",
+        "extend video AI"
+      ],
+      "title": "HappyWan AI Video Generator: Up to 45 Seconds with Sound"
+    },
+    "ja": {
+      "description": "HappyWan AI動画生成は、文章や写真1枚から2〜45秒の音声付き動画を作るスキルです。アリババの動画生成モデルHappyWan（Happy Wan）を使い、テキストから動画生成、画像から動画生成はもちろん、最初と最後のフレームの指定、参照素材を使った生成、動画の編集と延長にも対応しています。「HappyWanで動画を作って」「この写真を動かして」「この動画の雰囲気を変えて」「この続きを作って」と頼むだけです。画質は480p、720p、1080p、縦横比は横長、縦長、正方形、シネスコから選べます。参照素材は1本につき画像50枚、動画10本、音声10本まで。ショートドラマ、広告、商品動画、SNS投稿に使えます。",
+      "display_name": "HappyWan AI動画生成",
+      "summary": "HappyWanで、文章や写真、最初と最後のフレーム、参照素材から2〜45秒の音声付き動画を作れます。最大1080pで、ドラマや広告、SNS投稿に。",
+      "tags": [
+        "HappyWan AI動画生成",
+        "HappyWan",
+        "HappyWan 動画",
+        "アリババ 動画生成AI",
+        "AI動画生成",
+        "テキストから動画",
+        "画像から動画",
+        "写真を動かすAI",
+        "音声付きAI動画",
+        "参照素材から動画",
+        "AI動画編集",
+        "動画を延長"
+      ],
+      "title": "HappyWan AI動画生成：最長45秒の音声付き動画"
+    },
+    "zh": {
+      "description": "HappyWan AI视频生成：说一句话或发一张图片，阿里的视频模型 HappyWan（Happy Wan）就能做出一条 2 到 45 秒、带声音的视频。HappyWan视频生成支持六种方式：文生视频、图生视频、首尾帧视频、参考生视频、视频编辑和视频延长。想做一条HappyWan视频、让图片动起来、给视频换个风格，或者把视频接着往下拍，直接说就行。清晰度可选 480p、720p 和 1080p，画幅有横屏、竖屏、方形和宽银幕，一条视频最多可参考 50 张图片、10 段视频和 10 段音频。适合做短剧片段、产品视频、广告视频和短视频。",
+      "display_name": "AI视频生成·HappyWan",
+      "summary": "用 HappyWan 把一句话、一张图片、首尾帧或参考素材做成 2 到 45 秒、带声音的视频，最高 1080p，适合短剧、广告和短视频。",
+      "tags": [
+        "HappyWan AI视频生成",
+        "HappyWan",
+        "HappyWan视频",
+        "阿里视频模型",
+        "AI视频生成",
+        "文生视频",
+        "图生视频",
+        "带声音的AI视频",
+        "首尾帧视频",
+        "参考生视频",
+        "AI视频编辑",
+        "视频延长"
+      ],
+      "title": "HappyWan AI视频生成：文生视频、图生视频最长45秒"
+    }
+  },
+  "mcp": {
+    "authentication": "device-bearer",
+    "credential_file": "~/.beatra/credentials.json",
+    "name": "beatra",
+    "transport": "streamable-http",
+    "url": "https://mcp.beatra.ai/mcp"
+  },
+  "name": "happywan-ai-video",
+  "schema_version": 1,
+  "version": "0.1.1"
+}
