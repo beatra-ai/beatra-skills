@@ -1,0 +1,27 @@
+{
+  "name": "nano-banana-3-studio",
+  "displayName": "Nano Banana 3 Image Studio",
+  "description": "Make Nano Banana 3 images from a text prompt, or edit and combine up to four of your photos, with transparent PNGs and sizes from 1K to 8K.",
+  "version": "0.1.3",
+  "author": {
+    "name": "Beatra AI"
+  },
+  "homepage": "https://beatra.ai/skills/nano-banana-3-studio",
+  "repository": "https://github.com/beatra-ai/nano-banana-3-skill",
+  "license": "MIT-0",
+  "keywords": [
+    "Nano Banana 3",
+    "Nano Banana 3 image generator",
+    "Gemini Nano Banana 3",
+    "Nano Banana",
+    "Google Nano Banana",
+    "AI image generator",
+    "AI photo editor",
+    "text to image",
+    "image to image",
+    "transparent PNG generator",
+    "remove background AI",
+    "8K AI image"
+  ],
+  "logo": "assets/icon.png"
+}

@@ -291,6 +291,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Creativity"
+    },
+    {
+      "name": "nano-banana-3-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nano-banana-3-studio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
     }
   ]
 }

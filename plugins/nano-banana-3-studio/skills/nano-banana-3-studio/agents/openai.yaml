@@ -1,0 +1,8 @@
+interface:
+  display_name: "Nano Banana 3 Image Studio"
+  short_description: "Make Nano Banana 3 images from a text prompt, or edit and combine up to four of your photos, with transparent PNGs and sizes from 1K to 8K."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "Use $nano-banana-3-studio to make a 2K square sticker of a smiling banana astronaut on a transparent background."
+policy:
+  allow_implicit_invocation: true

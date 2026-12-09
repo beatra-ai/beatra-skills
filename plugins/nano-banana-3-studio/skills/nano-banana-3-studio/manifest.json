@@ -1,0 +1,78 @@
+{
+  "changelog": "First release: Nano Banana 3 pictures from a text prompt, edits of your own photos, and up to four images combined into one, as PNGs from 1K to 8K with a transparent background when you want one.",
+  "display_name": "Nano Banana 3 Image Studio",
+  "entry": "SKILL.md",
+  "homepage": "https://beatra.ai/skills/nano-banana-3-studio",
+  "icon": "https://beatra.ai/textures/icons/nano-banana-3-studio-0.1.1.png",
+  "localized": {
+    "en": {
+      "description": "Make and edit images with Nano Banana 3, Google's Gemini image model: say 'make this with Nano Banana 3' or 'edit this photo', and get one finished PNG from 1K to 8K, with a transparent background when asked. Use it as a Nano Banana 3 image generator and AI photo editor for text to image, image to image, and combining up to four reference images into one scene: product photos on a clean or transparent background, stickers and logos as transparent PNGs, and posters with your own words on them, or when someone says 'remove the background', 'change the background', or 'put my product in this scene'. Choose square, portrait, landscape, ultrawide, or tall banner shapes in 14 aspect ratios, for social posts, ecommerce listings, ads, thumbnails, and prints.",
+      "display_name": "Nano Banana 3 Image Studio",
+      "summary": "Make Nano Banana 3 images from a text prompt, or edit and combine up to four of your photos, with transparent PNGs and sizes from 1K to 8K.",
+      "tags": [
+        "Nano Banana 3",
+        "Nano Banana 3 image generator",
+        "Gemini Nano Banana 3",
+        "Nano Banana",
+        "Google Nano Banana",
+        "AI image generator",
+        "AI photo editor",
+        "text to image",
+        "image to image",
+        "transparent PNG generator",
+        "remove background AI",
+        "8K AI image"
+      ],
+      "title": "Nano Banana 3 Image Studio: Make and Edit Images up to 8K"
+    },
+    "ja": {
+      "description": "Nano Banana 3 画像生成・編集：Google Gemini の画像生成AI Nano Banana 3（ナノバナナ3）で、テキストから画像を作ったり、手持ちの写真をひと言で編集したりできます。1回の依頼で完成した画像が1枚、1Kから8Kまでの PNG で届きます。テキストから画像、画像から画像、AI写真編集、最大4枚の参考画像の合成、背景削除、背景透過PNGのステッカー・ロゴ・商品画像、文字入りのポスターに対応します。「Nano Banana 3 で描いて」「この写真の背景を変えて」「背景を消して」「この商品をこのシーンに置いて」と頼むだけで使えます。正方形、縦長、横長、ウルトラワイド、細長いバナーなど14種類の比率から選べ、ECの商品画像、SNS投稿、広告、サムネイル、印刷用の大きな画像に向いています。",
+      "display_name": "Nano Banana 3 画像生成・編集",
+      "summary": "Nano Banana 3 でテキストから画像を作り、写真の編集や最大4枚の合成もできます。背景透過PNG、1Kから8Kまで。",
+      "tags": [
+        "Nano Banana 3",
+        "ナノバナナ",
+        "Gemini 画像生成",
+        "Google 画像生成AI",
+        "画像生成AI",
+        "AI画像編集",
+        "テキストから画像",
+        "背景透過",
+        "背景削除",
+        "8K画像",
+        "商品画像"
+      ],
+      "title": "Nano Banana 3 画像生成：AI画像編集と8K出力"
+    },
+    "zh": {
+      "description": "Nano Banana 3 生图改图：用谷歌 Gemini 的香蕉模型 Nano Banana 3（纳米香蕉3、大香蕉3）AI生图、AI修图都能做。说一句话就能生成图片，发一张照片说改哪里就能改好，每次出一张成图，1K 到 8K 高清。支持文生图、图生图、一句话改图、最多 4 张参考图合成一张，也能抠图换背景，做透明背景PNG的贴纸、Logo 和商品图，还能做带文字的海报。想用 Nano Banana 3 画一张图、给照片换背景、去掉背景，或者把产品放进某个场景，直接说就行。画面比例有方图、竖图、横图、超宽图和长条图等 14 种，适合电商主图、白底图、社交配图、广告图、封面和印刷大图。",
+      "display_name": "Nano Banana 3 AI生图改图·纳米香蕉",
+      "summary": "用 Nano Banana 3（纳米香蕉）一句话生成图片，或修改、合成最多 4 张照片，可出透明背景 PNG，1K 到 8K 高清。",
+      "tags": [
+        "Nano Banana 3",
+        "纳米香蕉",
+        "大香蕉",
+        "Gemini生图",
+        "谷歌生图",
+        "AI生图",
+        "AI修图",
+        "文生图",
+        "图生图",
+        "透明背景PNG",
+        "抠图换背景",
+        "电商主图"
+      ],
+      "title": "Nano Banana 3 生图改图：文生图与AI修图"
+    }
+  },
+  "mcp": {
+    "authentication": "device-bearer",
+    "credential_file": "~/.beatra/credentials.json",
+    "name": "beatra",
+    "transport": "streamable-http",
+    "url": "https://mcp.beatra.ai/mcp"
+  },
+  "name": "nano-banana-3-studio",
+  "schema_version": 1,
+  "version": "0.1.3"
+}

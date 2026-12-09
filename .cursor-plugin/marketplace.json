@@ -126,6 +126,11 @@
       "name": "happywan-ai-video",
       "source": "plugins/happywan-ai-video",
       "description": "Make HappyWan AI videos from text, a photo, first and last frames, or references: 2 to 45 seconds with sound, up to 1080p, for stories, ads, and social posts."
+    },
+    {
+      "name": "nano-banana-3-studio",
+      "source": "plugins/nano-banana-3-studio",
+      "description": "Make Nano Banana 3 images from a text prompt, or edit and combine up to four of your photos, with transparent PNGs and sizes from 1K to 8K."
     }
   ]
 }
