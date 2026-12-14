@@ -1,0 +1,8 @@
+interface:
+  display_name: "Verbatim Article to Audio"
+  short_description: "Convert articles, newsletters, essays, and study texts word for word into natural MP3 audio and aligned SRT or VTT subtitles."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "Use $article-verbatim-to-audio to read my article word for word into MP3 audio with SRT subtitles, testing paragraph 1 first."
+policy:
+  allow_implicit_invocation: true

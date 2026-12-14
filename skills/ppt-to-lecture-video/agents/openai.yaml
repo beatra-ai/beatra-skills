@@ -1,0 +1,8 @@
+interface:
+  display_name: "PPT to Lecture Video"
+  short_description: "Turn PowerPoint or PDF slide decks into 1080p MP4 lecture videos with page-by-page AI narration, burned-in subtitles, and SRT files."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "Use $ppt-to-lecture-video to turn my PPTX deck into a 1080p lecture video with subtitles, starting with a 3-slide pilot."
+policy:
+  allow_implicit_invocation: true

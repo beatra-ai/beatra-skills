@@ -1,0 +1,35 @@
+AnimCJK Japanese Stroke Centerline Data — License & Modification Notice
+=======================================================================
+
+File: assets/animcjk-ja-medians.json
+
+Upstream source:
+  AnimCJK project (https://github.com/parsimonhi/animCJK)
+  Commit: 5bcfadee2ecdea8f87bea22fef6985017b116191 (2026-11-25)
+  Copyright 2016-2026 FM&SH
+
+AnimCJK is derived from:
+  - Arphic PL KaitiM GB font (Copyright 1999 Arphic Technology Co., Ltd.)
+  - Arphic PL KaitiM Big5 font (Copyright 1999 Arphic Technology Co., Ltd.)
+  - Make Me a Hanzi project (https://github.com/skishore/makemeahanzi)
+
+Modifications (2026-12-09, Beatra):
+  - Extracted stroke-order centerline medians in 1024-unit y-up coordinates
+    (ascent 900, descent -124) into a single JSON lookup table
+    (assets/animcjk-ja-medians.json):
+      * 187 Japanese kana characters from svgsJaKana/*.svg (for the 25
+        self-overlapping hiragana whose SVG clip-path animations split a
+        stroke into parts a/b/c, retained only the complete primary stroke
+        centerline path and removed duplicate off-canvas detour paths).
+      * 2,136 Joyo kanji (sets g1-g7), 863 Jinmeiyo kanji (set g8), and
+        5 non-space Japanese symbols (sets jsymbol: 、。々〆〇) from
+        graphicsJa.txt and dictionaryJa.txt, preserving Japanese glyph
+        shapes and Japanese stroke order.
+  - Omitted filled glyph outline paths, stroke-clip CSS, and non-Joyo/
+    non-Jinmeiyo entries.
+
+License:
+  Redistributed under the terms of the Arphic Public License as published by
+  Arphic Technology Co., Ltd. See the verbatim, unaltered license text in
+  ARPHICPL.TXT in this directory. Per Section 2 of the Arphic Public License,
+  this modified dataset is distributed freely under the same license terms.

@@ -1,0 +1,73 @@
+{
+  "changelog": "First release: convert finished articles, newsletters, essays, and study passages word for word into natural MP3, WAV, or Opus audio with time-aligned SRT and VTT subtitles, transparent formatting cleanup, optional author voice cloning, and -16 LUFS loudness matching.",
+  "display_name": "Verbatim Article to Audio",
+  "entry": "SKILL.md",
+  "homepage": "https://beatra.ai/skills/article-verbatim-to-audio",
+  "icon": "https://beatra.ai/textures/icons/article-verbatim-to-audio-0.1.1.png",
+  "localized": {
+    "en": {
+      "description": "Convert any finished article to audio word for word with verbatim text to speech, turning a blog post to audio, newsletter to MP3, essay, report, or study text into natural MP3 narration with aligned SRT and VTT subtitles while keeping every sentence of the original prose intact. Use it when authors, editors, students, or commuters ask to read article aloud, read this article aloud verbatim, run word for word narration or long text to speech MP3 without rewriting a word, create an exact script text to speech version of a column, record exam reading passages, or proofread a draft by ear. Strip non-spoken Markdown symbols, raw URLs, and figure labels cleanly, check names and numbers before recording, pick a calm long-listen voice or clone the author's own voice, and match loudness at -16 LUFS across multi-part long reads.",
+      "display_name": "Verbatim Article to Audio",
+      "summary": "Convert articles, newsletters, essays, and study texts word for word into natural MP3 audio and aligned SRT or VTT subtitles.",
+      "tags": [
+        "article to audio",
+        "verbatim text to speech",
+        "read article aloud",
+        "blog post to audio",
+        "newsletter to MP3",
+        "word for word narration",
+        "long text to speech MP3",
+        "essay to audio",
+        "exact script text to speech",
+        "article audio with subtitles"
+      ],
+      "title": "Verbatim Article to Audio: Read Articles Word for Word"
+    },
+    "ja": {
+      "description": "記事全文そのまま音声化は、ブログ記事、noteやメルマガのコラム、ニュース記事、レポート、暗記用の学習テキストをテキスト音声変換で一字一句書き換えずに自然なMP3朗読音声とSRT・VTT字幕に仕上げます。「この記事をそのまま音声にしたい」「原文を変えずに文章読み上げMP3を作りたい」「通勤中に長文記事を耳で聴きたい」「入稿前の原稿を耳で校正したい」という場面に向いています。URLやMarkdown記号などの不要な装飾だけを取り除いて本文の言葉をそのまま保ち、固有名詞や数字の読み方を事前に揃えたうえで、聞き疲れしないAIナレーターや自分の声のボイスクローンで長文も自然な区切りごとに読み上げます。",
+      "display_name": "記事全文そのまま音声化",
+      "summary": "ブログ記事、コラム、学習テキストや完成原稿を一字一句変えずに自然なMP3音声とSRT・VTT字幕に変換します。",
+      "tags": [
+        "記事全文そのまま音声化",
+        "記事 音声化",
+        "文章 読み上げ MP3",
+        "テキスト音声変換",
+        "ブログ 音声化",
+        "長文 読み上げ AI",
+        "原文そのまま 朗読",
+        "メルマガ 音声化",
+        "音読 MP3作成",
+        "字幕付き音声作成"
+      ],
+      "title": "記事全文そのまま音声化：文章を一字一句MP3朗読に"
+    },
+    "zh": {
+      "description": "文章逐字转音频把公众号文章、专栏深度稿、新闻通讯、研报、课文与备考背诵原文，通过AI文字转语音与长文本转语音一字不改地转成自然流畅的MP3朗读音频、原文朗读MP3和逐句对齐的SRT、VTT字幕。适合需要文章转音频、公众号文章转音频、长文转音频、文字转音频、逐字朗读、逐字朗读音频、原文朗读与有声文章制作的创作者、老师、学生与通勤听读人群，也适合交稿前听稿校对。自动过滤网址链接、Markdown符号等版式杂讯并完整保留正文原字原句，提前核对多音字、人名与数字读法，支持耐听朗读音色或声音克隆复刻作者原声，长文按自然段连贯合成并支持统一响度。",
+      "display_name": "文章逐字转音频·文章转音频",
+      "summary": "把公众号文章、专栏长文、备考原文或定稿一字不改转成自然MP3朗读音频，同步输出逐句对齐的SRT与VTT字幕。",
+      "tags": [
+        "文章逐字转音频",
+        "文章转音频",
+        "公众号文章转音频",
+        "长文转音频",
+        "文字转音频",
+        "逐字朗读音频",
+        "原文朗读MP3",
+        "AI文字转语音",
+        "长文本转语音",
+        "有声文章制作"
+      ],
+      "title": "文章逐字转音频：长文一字不改生成MP3朗读与字幕"
+    }
+  },
+  "mcp": {
+    "authentication": "device-bearer",
+    "credential_file": "~/.beatra/credentials.json",
+    "name": "beatra",
+    "transport": "streamable-http",
+    "url": "https://mcp.beatra.ai/mcp"
+  },
+  "name": "article-verbatim-to-audio",
+  "schema_version": 1,
+  "version": "0.1.1"
+}

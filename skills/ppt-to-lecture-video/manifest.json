@@ -1,0 +1,73 @@
+{
+  "changelog": "Clarify speaker-note stage cue examples in the slide-script workflow reference.",
+  "display_name": "PPT to Lecture Video",
+  "entry": "SKILL.md",
+  "homepage": "https://beatra.ai/skills/ppt-to-lecture-video",
+  "icon": "https://beatra.ai/textures/icons/ppt-to-lecture-video-0.1.1.png",
+  "localized": {
+    "en": {
+      "description": "Turn a PowerPoint or PDF slide deck into a 1080p MP4 lecture video with PPT to lecture video automation, page-by-page AI voiceover, on-screen subtitles, and a matching SRT subtitle file. Use it when teachers, corporate trainers, or presenters ask to convert PPT to video, PowerPoint to video, slides to lecture video, slides to video, or presentation to video, narrate a presentation from speaker notes, record an online class without a camera, or turn training slides into an MP4. Choose a subject-matched narrator or clone your own voice, review and edit every slide's spoken script before audio is made, add a corner portrait or an on-camera opening and closing, or export per-slide MP3 audio for PowerPoint and WPS.",
+      "display_name": "PPT to Lecture Video",
+      "summary": "Turn PowerPoint or PDF slide decks into 1080p MP4 lecture videos with page-by-page AI narration, burned-in subtitles, and SRT files.",
+      "tags": [
+        "PPT to lecture video",
+        "PPT to video",
+        "PowerPoint to video",
+        "slides to lecture video",
+        "slides to video",
+        "presentation to video",
+        "slide voiceover video",
+        "training deck to video",
+        "narrated slides MP4",
+        "lecture video maker"
+      ],
+      "title": "PPT to Lecture Video: PowerPoint & Slides to Video"
+    },
+    "ja": {
+      "description": "PPT講義動画作成は、作成済みのPowerPoint（.pptx）やPDFスライドにページごとの解説音声と画面字幕を付け、1920×1080のMP4講義動画とSRT字幕ファイルに仕上げます。パワポの動画化やPowerPoint動画変換、スライドから講義動画や社内研修動画、eラーニング教材、オンライン授業、プレゼン解説動画を作りたいときにそのまま使えます。発表者ノートがあるページはその内容を活かし、ノートがないページはスライド内容から自然な読み上げ原稿を作成して、AIナレーターや自分の声のボイスクローンで読み上げます。講師写真の隅表示や冒頭・締めのアバター登場、PowerPointへ戻せるページ別MP3書き出しにも対応しています。",
+      "display_name": "PPT講義動画作成",
+      "summary": "PowerPointやPDFのスライドにページごとの読み上げ原稿、AI音声、字幕を付けて1080pのMP4講義動画とSRTを作成します。",
+      "tags": [
+        "PPT講義動画作成",
+        "パワポ 動画化",
+        "スライド 講義動画",
+        "PowerPoint 動画変換",
+        "スライド ナレーション動画",
+        "社内研修動画 作成",
+        "eラーニング 動画作成",
+        "授業動画 AI",
+        "プレゼン 動画化",
+        "発表者ノート 読み上げ"
+      ],
+      "title": "PPT講義動画作成：スライドから字幕付き解説動画"
+    },
+    "zh": {
+      "description": "PPT转讲课视频把做好的PPT课件、PDF讲义或幻灯片图片，逐页配音并加上屏幕字幕，直接合成1920×1080的MP4讲课视频和SRT字幕。适用PPT转视频、课件转视频、PPT配音转视频与幻灯片转视频，满足老师录课视频、日常录课视频、网课视频制作、微课视频、讲课视频制作和翻转课堂教学视频生成，也适合企业讲师做培训课件转视频、新员工内训视频和方案汇报讲解，发来课件先出逐页口播讲稿。有备注保留原意，没备注按画面补写讲解，可选学科AI音色或用声音克隆复刻老师本人声音，支持老师角标照、数字人开场结尾，也能导出每页MP3放回PowerPoint或WPS。",
+      "display_name": "PPT转讲课视频·PPT转视频",
+      "summary": "把PPT或PDF课件逐页写成讲稿、配上讲解声音和同步字幕，合成1080p高清MP4讲课视频与SRT字幕文件。",
+      "tags": [
+        "PPT转讲课视频",
+        "PPT转视频",
+        "课件转视频",
+        "讲课视频制作",
+        "PPT配音转视频",
+        "培训课件转视频",
+        "教学视频生成",
+        "老师录课视频",
+        "网课视频制作",
+        "幻灯片转视频"
+      ],
+      "title": "PPT转讲课视频：课件逐页配音加字幕生成教学视频"
+    }
+  },
+  "mcp": {
+    "authentication": "device-bearer",
+    "credential_file": "~/.beatra/credentials.json",
+    "name": "beatra",
+    "transport": "streamable-http",
+    "url": "https://mcp.beatra.ai/mcp"
+  },
+  "name": "ppt-to-lecture-video",
+  "schema_version": 1,
+  "version": "0.1.2"
+}
