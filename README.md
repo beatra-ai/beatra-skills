@@ -186,7 +186,7 @@ Facts checked on 2026-10-16. Corrections: open an issue in [beatra-ai/beatra-ski
 | [`ecommerce-detail-module-studio`](skills/ecommerce-detail-module-studio) | Create three to six coordinated ecommerce detail modules with a product story and layout guide. | 0.2.6 |
 | [`ecommerce-listing-image-set`](skills/ecommerce-listing-image-set) | Turn verified SKU facts and product photos into a cohesive ecommerce image set with a hero image, feature visuals, lifestyle scenes, size views, and in-box images. | 0.3.2 |
 | [`first-last-frame-video`](skills/first-last-frame-video) | Turn two approved images into one directed clip — generate a smooth transition from a first frame to a last frame for transformations, reveals, and scene changes. | 0.2.9 |
-| [`founder-ip-avatar-studio`](skills/founder-ip-avatar-studio) | Turn one authorized founder or expert portrait and a weekly script into a talking-head IP video in that person's likeness and voice. | 0.2.6 |
+| [`founder-ip-avatar-studio`](skills/founder-ip-avatar-studio) | Turn one authorized founder or expert portrait and a weekly script into a talking-head IP video in that person's likeness and voice. | 0.2.7 |
 | [`game-script-voice-pack`](skills/game-script-voice-pack) | Turn a murder-mystery or indie-game script into a labeled multi-character voice pack. | 0.2.5 |
 | [`gpt-image-2-5-studio`](skills/gpt-image-2-5-studio) | Create one GPT Image 2.5 still from a brief or reference images with Flare or Sunburst. | 0.2.6 |
 | [`happywan-ai-video`](skills/happywan-ai-video) | Make HappyWan AI videos from text, a photo, first and last frames, or references: 2 to 45 seconds with sound, up to 1080p, for stories, ads, and social posts. | 0.1.1 |
