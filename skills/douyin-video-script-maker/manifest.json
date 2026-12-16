@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Updated the Chinese name.",
   "display_name": "Douyin Video Script Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/douyin-video-script-maker",
-  "icon": "https://beatra.ai/textures/icons/douyin-video-script-maker-0.2.8.png",
+  "icon": "https://beatra.ai/textures/icons/douyin-video-script-maker-0.3.0.png",
   "localized": {
     "en": {
       "description": "Create a Douyin short-video script, Douyin spoken script, or Douyin product-video script from a topic, product or service facts, audience, and creator voice. This AI Douyin script writer produces three hook options, a ready-to-film short-video script, shot-by-shot beats, natural spoken lines, subtitle cues, title ideas, hashtags, and a comment prompt for knowledge sharing, local business, product demos, reviews, unboxings, shop content, and creator series. The chosen title then becomes a matching vertical 9:16 Douyin cover with a headline-safe composition.",
@@ -42,7 +42,7 @@
     },
     "zh": {
       "description": "使用 AI 将选题、商品或服务信息、目标人群和出镜风格制作成抖音短视频脚本、抖音口播文案、抖音带货文案和抖音商品视频脚本。生成 3 个抖音爆款开头方向，以及可拍摄的逐句口播、分镜提示、字幕提示、视频标题、话题标签和评论区互动引导，适用于知识分享、门店推广、商品演示、好物测评、开箱、新品种草、店播切片和账号系列内容。还能围绕选定的标题，生成配套的竖版 9:16 抖音封面，并做好标题留白。",
-      "display_name": "抖音脚本与抖音文案制作",
+      "display_name": "抖音文案与抖音脚本制作",
       "summary": "把选题、商品或服务卖点、目标人群和出镜风格，整理成 3 个开场钩子及一份可直接拍摄的抖音口播脚本、分镜提示、字幕提示、标题、话题和评论互动。",
       "tags": [
         "抖音短视频脚本",
@@ -56,7 +56,7 @@
         "带货视频脚本",
         "抖音视频标题"
       ],
-      "title": "抖音脚本与抖音文案制作：口播、分镜与带货视频脚本"
+      "title": "抖音文案与抖音脚本制作：口播、分镜与带货视频脚本"
     }
   },
   "mcp": {
@@ -68,5 +68,5 @@
   },
   "name": "douyin-video-script-maker",
   "schema_version": 1,
-  "version": "0.3.0"
+  "version": "0.3.1"
 }

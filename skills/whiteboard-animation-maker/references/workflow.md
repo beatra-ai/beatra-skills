@@ -80,8 +80,9 @@ example-first-then-name. Set the hook style in the direction card. Do not write 
 product ad arc (pain → solution → buy).
 
 Mode: exact flows, relationships, or labels that must be read precisely →
-program; words written stroke by stroke — Chinese or English → text. text
-is the default for social whiteboard explainers. Announce the choice.
+program; words written stroke by stroke (Chinese, Japanese, Korean, Thai,
+Latin script) → text. text is the default for social whiteboard explainers.
+Announce the choice.
 
 ## Direction
 

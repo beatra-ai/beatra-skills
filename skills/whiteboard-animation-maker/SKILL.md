@@ -85,9 +85,10 @@ narration changes; changing paid work requires its own current card.
 
 ## Choose a mode
 
-- **text**: words written stroke by stroke — Chinese characters and
-  short English words alike — then their objects drawn. Default for social
-  whiteboard explainers. [text mode](references/mode-text.md).
+- **text**: words written stroke by stroke — Chinese, Japanese, Korean,
+  Thai, and short Latin-script words alike (accented letters included) — then
+  their objects drawn. Default for social whiteboard explainers.
+  [text mode](references/mode-text.md).
 - **program**: flow cards, relationship diagrams, labels that must be read
   precisely. [program mode](references/mode-program.md).
 
@@ -102,9 +103,10 @@ prerequisites (Node 18+, npm, ffmpeg) and the full command sequence:
 
 1. Create the draft and write the approved `script.txt` and `DESIGN.md`.
 2. Draw `<outdir>/index.html` per the mode reference.
-3. In text mode, Chinese characters and short English words come from
-   stroke data. Program mode uses readable diagram labels as specified in
-   its mode reference:
+3. In text mode, Chinese, Japanese, Korean, Thai, and short Latin-script
+   words come from stroke data; long Latin-script sentences and any
+   character without stroke data use a Georgia wipe. Program mode uses
+   readable diagram labels as specified in its mode reference:
 
    ```bash
    python3 "$SKILL/scripts/text_svg.py" '目标' --id goalText --cx 540 --cy 280 --size 80

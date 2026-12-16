@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Updated the Chinese name.",
   "display_name": "Marketplace Main Image Preflight",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/marketplace-main-image-preflight",
-  "icon": "https://beatra.ai/textures/icons/marketplace-main-image-preflight-0.2.2.png",
+  "icon": "https://beatra.ai/textures/icons/marketplace-main-image-preflight-0.2.5.png",
   "localized": {
     "en": {
       "description": "Review an existing product main image for Amazon, Shopify, Etsy, or another marketplace and turn target listing requirements into a clear preflight card. This AI marketplace image checker and Amazon main image editor helps ecommerce sellers prepare white-background product photos, sharpen product framing, clean distracting details, and create one polished listing hero image for a specific store, region, and category.",
@@ -47,7 +47,7 @@
     },
     "zh": {
       "description": "为亚马逊（Amazon）、Shopify、Etsy 等目标站点准备一张更干净的商品主图。这个跨境电商主图预检工具借助 AI 围绕你指定的站点、地区和类目整理上架要求，生成可追溯的主图预检卡，并对产品图的背景、边缘、杂物或构图完成一次定点修图。适合亚马逊主图检查与 Amazon 白底图要求核对、主图合规检查、电商图片检查、Listing 上架准备、产品图精修、商品图片精修和多站点商品图调整。",
-      "display_name": "跨境电商主图预检",
+      "display_name": "电商主图·跨境电商主图预检",
       "summary": "用一张已有商品主图生成清晰的上架预检卡，并完成一次定点精修。",
       "tags": [
         "跨境电商主图",
@@ -75,5 +75,5 @@
   },
   "name": "marketplace-main-image-preflight",
   "schema_version": 1,
-  "version": "0.2.5"
+  "version": "0.2.6"
 }

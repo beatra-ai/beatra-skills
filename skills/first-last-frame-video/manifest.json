@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Updated the Chinese name.",
   "display_name": "First & Last Frame Video",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/first-last-frame-video",
-  "icon": "https://beatra.ai/textures/icons/first-last-frame-video-0.2.5.png",
+  "icon": "https://beatra.ai/textures/icons/first-last-frame-video-0.2.8.png",
   "localized": {
     "en": {
       "description": "Generate one short directed transition from an approved first frame to an approved last frame, turning two images into one clip that begins and ends on those images. This first-and-last-frame video and two-images-to-video generator creates outfit transformations, product reveals, before-and-after stories, day-to-night shifts, and scene teleports, and plans the motion, camera path, subject path, and reveal timing between the endpoints, then reviews that the clip truly starts and ends on the approved frames plus middle motion, direction, duration, and audio. Use it for transformations, product reveals, before-and-after stories, scene changes, and cinematic endpoints, with one transition per run and honest post-result review.",
@@ -43,7 +43,7 @@
     },
     "zh": {
       "description": "用两张审核好的图片——一个首帧和一个尾帧——生成一条从首帧到尾帧的短转场视频。这个 AI 首尾帧视频生成和两张图生成视频工作流可以制作变装转场、产品揭晓、前后对比、昼夜切换、场景瞬移，并在两帧之间规划运镜、主体路径和揭晓节奏，交付后先确认视频确实从首帧开始、在尾帧结束，再检查中间运动、方向、时长和声音。适合变装转场、产品揭晓、前后对比、场景转换和电影感收尾，每次只做一条转场并如实复盘。",
-      "display_name": "AI首尾帧视频生成",
+      "display_name": "首尾帧视频·AI首尾帧视频生成",
       "summary": "用两张审核好的图片生成一条转场视频——从首帧到尾帧做变装、产品揭晓、前后对比、昼夜切换等丝滑转场。",
       "tags": [
         "首尾帧视频",
@@ -71,5 +71,5 @@
   },
   "name": "first-last-frame-video",
   "schema_version": 1,
-  "version": "0.2.8"
+  "version": "0.2.9"
 }

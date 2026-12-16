@@ -12,7 +12,9 @@ model. `$SKILL` is this package directory.
 - First use of a draft runs `npm install` inside `$SKILL` automatically to
   fetch the pinned dependency (`gsap` 3.14.2; the stroke data packages —
   `hanzi-writer-data` 2.0.1 for Chinese characters — install alongside).
-  Latin stroke data ships inside the package under `assets/`. Rendering
+  Latin (accented letters included), Japanese, Hangul, and Thai stroke data
+  ship inside the package under `assets/`; Chinese characters, and kanji in
+  a word without kana, use `hanzi-writer-data`. Rendering
   also fetches the pinned renderer `hyperframes@0.8.20` through `npx` on
   first run. Say so when a step needs the network.
 
@@ -40,17 +42,18 @@ model. `$SKILL` is this package directory.
    rendered timeline. Mode rules: [text mode](mode-text.md),
    [program mode](mode-program.md).
 
-3. **Text-mode words** come from stroke data — Chinese characters and short
-   English words alike. Program mode uses readable diagram labels from its
-   mode reference:
+3. **Text-mode words** come from stroke data — Chinese, Japanese, Korean,
+   Thai, and short Latin-script words alike. Program mode uses readable diagram
+   labels from its mode reference:
 
    ```bash
    python3 "$SKILL/scripts/text_svg.py" '目标' --id goalText --cx 540 --cy 280 --size 80
    python3 "$SKILL/scripts/text_svg.py" 'Goal' --id goalWord --cx 540 --cy 280 --size 96
    ```
 
-   A missing character fails the build. Words large, strokes thin. Long
-   English sentences use a Georgia wipe; see
+   A missing character fails the build; a script without stroke data (for
+   example Cyrillic or Greek) uses a Georgia wipe. Words large, strokes
+   thin. Long Latin-script sentences use a Georgia wipe; see
    [text mode](mode-text.md).
 
 4. **Voiceover** follows [voiceover and sync](voiceover-and-sync.md):

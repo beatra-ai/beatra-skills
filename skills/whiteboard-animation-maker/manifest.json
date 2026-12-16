@@ -1,5 +1,5 @@
 {
-  "changelog": "Adds Japanese stroke data so kana and Japanese kanji draw stroke by stroke on the whiteboard while keeping Chinese and English rendering unchanged.",
+  "changelog": "Adds stroke data for accented Latin letters (such as é, ñ and ü), Korean Hangul and Thai, so on-screen words in these scripts are drawn stroke by stroke on the whiteboard; Chinese, Japanese and English rendering is unchanged.",
   "display_name": "Whiteboard Animation Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/whiteboard-animation-maker",
@@ -74,5 +74,5 @@
   },
   "name": "whiteboard-animation-maker",
   "schema_version": 1,
-  "version": "0.3.2"
+  "version": "0.3.3"
 }

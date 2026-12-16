@@ -29,7 +29,7 @@ With voiceover there are two tracks — never write the same sentence twice:
 | Track | Content | Written by |
 |---|---|---|
 | Bottom captions | The spoken line, one per screen | `captions.js` from `voice.js` cues |
-| On-screen words | The noun in that line, 2–6 characters (or one short English word), cover-frame quality | stroke paths or Georgia |
+| On-screen words | The noun in that line, 2–6 characters (or one short Latin-script word), cover-frame quality | stroke paths or Georgia |
 
 - Captions render around 48px, one line at a time. No timecodes, no colored
   backing bar, never hand-write `.cap` blocks in the HTML.
@@ -37,12 +37,12 @@ With voiceover there are two tracks — never write the same sentence twice:
   writes the noun.
 - Without voiceover the on-screen words are the reading track and no
   separate captions are attached.
-- In text mode, on-screen words are stroke-drawn — Chinese characters and short English
-  words alike — through `text_svg.py`. `<text>` with a system font is
+- In text mode, on-screen words are stroke-drawn — Chinese, Japanese, Korean, Thai, and
+  short Latin-script words alike — through `text_svg.py`. `<text>` with a system font is
   forbidden for these; generating words with an image model is forbidden.
 - Program mode uses readable diagram labels with the fonts specified in
   [program mode](mode-program.md).
-- Long English sentences use Georgia `<text>` with a wipe or fade (a
+- Long Latin-script sentences use Georgia `<text>` with a wipe or fade (a
   sentence is too many strokes for one scene); the split rule lives in
   [text mode](mode-text.md). Write product names; never paste colored
   logos.
