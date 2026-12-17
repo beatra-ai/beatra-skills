@@ -1,5 +1,5 @@
 {
-  "changelog": "Updated the Chinese name, description and keywords.",
+  "changelog": "Narrated single-frame and two-frame vertical product videos now preserve product shape, labels, and spoken pacing more steadily.",
   "display_name": "Product Video Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/product-video-studio",
@@ -76,5 +76,5 @@
   },
   "name": "product-video-studio",
   "schema_version": 1,
-  "version": "0.3.1"
+  "version": "0.3.2"
 }

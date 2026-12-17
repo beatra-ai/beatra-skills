@@ -148,10 +148,10 @@ videos locally with the bundled helpers documented in
    [Speech, Voices, Cloning, and Audio Finishing](references/speech-and-audio.md)
    §5 Step E; optionally update profile metadata free via
    `beatra.voices.update`. For an on-camera 16:9 opening or closing
-   (`beatra.videos.animate`, `{"capability": "image_to_video"}`), check the
-   live `image_to_video` card's max duration and `output_audio` support and run
+   (`beatra.videos.generate_from_references`, `{"capability": "reference_to_video"}`), check the
+   live `reference_to_video` card's audio reference limit (`reference_limits.audio_total_seconds`) and audio output support and run
    free `beatra.speech.validate` on the intro/outro script BEFORE paying to
-   synthesize or animate. A static corner portrait (`slides+photo`) is local
+   synthesize or render video. A static corner portrait (`slides+photo`) is local
    and free.
 5. **Synthesize the remaining slides and assemble the lecture video.** Once the
    pilot is accepted, review any script or pronunciation edits, preflight
@@ -183,7 +183,7 @@ videos locally with the bundled helpers documented in
 
 Every paid MCP call (`beatra.speech.prepare_script`,
 `beatra.speech.synthesize`, `beatra.voices.clone`, `beatra.voices.activate`,
-`beatra.audio.process`, `beatra.videos.animate`) requires a current six-field
+`beatra.audio.process`, `beatra.videos.generate_from_references`) requires a current six-field
 production card (Work, live Credits, Count, opaque `client_request_id` kept in
 Agent notes and never shown raw, If they stop, If balance fails) and an
 explicit yes before submission—see
@@ -221,9 +221,9 @@ verbatim in returned order without picking one.
 - Read [Deck files](references/deck-files.md) when extracting `.pptx` text and
   notes, reading PDFs or exported slide images, or checking optional local deck
   helpers.
-- Read [Lesson video assembly](references/lesson-video.md) for `course.json`,
+- Read [Lesson video assembly](references/lesson-video.md) strictly for local `course.json`,
   pronunciation rules, subtitle rendering, corner-photo layout, AI badges, and
-  `lesson_run.mjs`.
+  `lesson_run.mjs` commands (create any on-camera teacher clip itself via `beatra.videos.generate_from_references` per this Skill's workflow, ignoring any legacy image-animation note in that shared pipeline reference).
 - Read [Speech, Voices, Cloning, and Audio Finishing](references/speech-and-audio.md)
   for `voices.list` filters, Smart Voice Director, `speech.validate`, clone
   activation, and `audio.process` limits.

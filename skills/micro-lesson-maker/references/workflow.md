@@ -103,7 +103,7 @@ Show a card before every paid call and wait. Each card has six fields:
 
 1. **Work:** in the user's words, which call: narration
    (`beatra.speech.synthesize`), voice cloning (`beatra.voices.clone`), or an
-   on-camera opening or closing (`beatra.videos.animate`).
+   on-camera opening or closing (`beatra.videos.generate_from_references`).
 2. **Credits:** the live price just read from `beatra.models.list`, with the
    estimate from `lesson_kit.py estimate` for narration, never a remembered
    number.
@@ -136,7 +136,7 @@ python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 and, before a clone or a clip, `{"capability": "voice_clone"}` or
-`{"capability": "image_to_video"}` the same way.
+`{"capability": "reference_to_video"}` the same way.
 
 The initial signup gift covers the first part of a micro-lesson in slides
 and voice, about three minutes. When a card carries a `top_up` block, relay its
@@ -316,23 +316,28 @@ teacher and put those slides on the next card.
 ## On-camera opening
 
 Ask for one authorized landscape (16:9) photo of the teacher facing the
-camera: the clip keeps the photo's shape, so a portrait photo leaves bars
-beside the teacher in the 16:9 lesson. Read the live `image_to_video` card
-before writing the opening or closing script: note the longest duration it
-admits and its limits for the driving audio, and keep the script short
-enough that its narration fits both (10–20 seconds of speech usually does).
-Check that the card returns the clip with its sound (`output_audio`), since
-the render plays the clip's own audio track; when no current card does, say
+camera: pass `aspect_ratio: "16:9"` to match the 16:9 lesson, since a portrait photo would leave bars
+beside the teacher. Read the live `reference_to_video` card
+before writing the opening or closing script: note its single-clip audio reference limit (`reference_limits.audio_total_seconds`, currently 15 seconds) and accepted audio MIME/size limits, and keep the script short
+enough that its narration fits both (10–15 seconds of speech usually does).
+Keep `generate_audio: true` so the returned clip includes its synchronized speech track, since
+the render plays the clip's own audio track; when no current card admits ordered `image` and `audio` references with audio output, say
 so and make no clip.
 
-Then run optional paid `beatra.speech.prepare_script` (never invent braced tags) followed by **mandatory free `beatra.speech.validate`** BEFORE paying to synthesize or animate: verify `estimated_duration_seconds` fits inside the `image_to_video` card's longest clip limit, and shorten/re-pace free if needed. Once fit is confirmed, narrate the opening script with `subtitle_enable: true` as its own request with a new opaque ID (card, submit, poll -> collect free `output.subtitles` `SRT`/`VTT` and `speech_start_seconds`/`speech_end_seconds` alongside audio), upload or reuse the photo, confirm the photo and the narration's actual length and size fit the card, show the clip card, then submit `beatra.videos.animate` once:
+Then run optional paid `beatra.speech.prepare_script` (never invent braced tags) followed by **mandatory free `beatra.speech.validate`** BEFORE paying to synthesize or render video: verify `estimated_duration_seconds` fits inside the `reference_to_video` card's audio reference limit, and shorten/re-pace free if needed. Once fit is confirmed, narrate the opening script with `subtitle_enable: true` as its own request with a new opaque ID (card, submit, poll -> collect free `output.subtitles` `SRT`/`VTT` and `speech_start_seconds`/`speech_end_seconds` alongside audio), upload or reuse the photo, confirm the photo and the narration's actual length and size fit the card, show the clip card, then submit `beatra.videos.generate_from_references` once (and record its finished task JSON via `lesson_kit.py clip`):
 
 ```json
 {
-  "image": {"type": "artifact", "artifact_id": "art_teacher"},
-  "driving_audio": {"type": "artifact", "artifact_id": "art_L01_intro_audio"},
-  "prompt": "A calm teacher speaking to camera with a steady eye line, restrained expression, and a stable frame.",
+  "references": [
+    {"kind": "image", "media": {"type": "artifact", "artifact_id": "art_teacher"}},
+    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "art_L01_intro_audio"}}
+  ],
+  "model": "auto",
+  "prompt": "The teacher in image 1 speaks audio 1 calmly to camera with natural lip sync, a steady eye line, restrained expression, and a stable frame.",
+  "aspect_ratio": "16:9",
+  "resolution": "720p",
   "duration": 15,
+  "generate_audio": true,
   "client_request_id": "opaque-micro-lesson-L01-intro"
 }
 ```

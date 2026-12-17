@@ -58,7 +58,7 @@ Planning, voice browsing (`beatra.voices.list`), free voice previews (`beatra.vo
    carrying a cast reference, `text_to_speech` for single-voice narration (plus
    `text_to_dialogue` when dialogue beats are included), optional
    `speech_script` if Smart Voice Director will be used, optional
-   `sound_effects` if atmospheric foley/SFX is requested, and `image_to_video` —
+   `sound_effects` if atmospheric foley/SFX is requested, and `reference_to_video` —
    and take every price from them. For image stages, match the admitted request
    to the current `pricing.options` dimensions and use the highest eligible
    option as the approval ceiling when admission cannot identify one in advance;
@@ -92,23 +92,20 @@ Planning, voice browsing (`beatra.voices.list`), free voice previews (`beatra.vo
    duration, size, and MIME type. If atmospheric sound effects are part of the
    confirmed plan, generate each `0.5–30 s` cue with `beatra.audio.generate_sfx`
    (`{"capability": "sound_effects"}`) and deliver them alongside the beats for
-   post-cut mixing (since `beatra.videos.animate` takes one `driving_audio`).
+   post-cut mixing (since `beatra.videos.generate_from_references` takes the
+   narration audio reference for the spoken beat).
 8. After the shot image and narration exist, show a video admission card
-   before any video `client_request_id` or `beatra.videos.animate` call: route
-   `image_to_video`, tool `beatra.videos.animate`, that beat's image and
-   narration, audio-led duration, resolution if set, provisional live
-   estimate, the fact that the signup gift usually cannot start
-   this video, and what happens if the balance is short. Planning, comparison,
+   before any video `client_request_id` or `beatra.videos.generate_from_references` call: route
+   `reference_to_video`, tool `beatra.videos.generate_from_references`, that beat's image and
+   narration, `aspect_ratio: "9:16"`, audio-led duration, resolution if set, provisional live
+   estimate, what the user keeps if they stop here, and what happens if the balance is short. Planning, comparison,
    or “make the clip” is not approval. Approved stills or narration do not
-   authorize the video. Do not submit until the user confirms they have topped
-   up or already have enough credits for this estimate. Then animate each beat
-   with `beatra.videos.animate`, passing that beat's shot image and its
-   narration as the driving audio. Select the video model explicitly rather
-   than leaving it to `auto`: keep only models whose card admits
-   `[image, driving_audio]`, because most on this capability do not and the
-   advertised `auto` default is a model that refuses driving audio. Omit
-   `aspect_ratio` — the 9:16 shot image governs the frame. Re-check the real
-   returned narration length against that card and use the smallest admitted
+   authorize the video. Wait for explicit user approval of this card before minting the request ID in your notes or submitting (never ask the user to pre-confirm their balance before submitting). Then render each beat
+   with `beatra.videos.generate_from_references`, passing `model: "auto"` (unless
+   the user explicitly chose a concrete eligible model), ordered `image` shot
+   still + `audio` narration `references`, `generate_audio: true`, and explicit
+   `aspect_ratio: "9:16"` matching the 9:16 shot image. Re-check the real
+   returned narration length against the `reference_to_video` card (`reference_limits.audio_total_seconds`) and use the smallest admitted
    whole second at or above it; if the card admits none, stop before the video
    call rather than truncating the line. An approved `beatra.videos.extend`
    also needs its own admission card; its `duration` is the final returned
@@ -141,8 +138,8 @@ task: submit once, then follow that task to a terminal state.
 Confirm before the first paid call, and again whenever the plan changes: the
 frozen beat sheet, the cast references, each narration line, the canvas, the
 explicit video model, the total number of paid calls in each stage, and the
-current maximum charge. Each video generate, animate, or extend call still
-needs its own admission card and top-up or balance confirmation. A changed
+current maximum charge. Each `beatra.videos.generate_from_references` or `beatra.videos.extend` call still
+needs its own admission card and explicit user approval. A changed
 passage, beat, cast reference, narration line, canvas, model, or control is
 new paid work with a new request ID and, for a video stage, a new admission
 card. On `insufficient_balance`, relay the returned message, keep the top-up

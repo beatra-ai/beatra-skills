@@ -7,7 +7,7 @@ Detailed step sequence, JSON request templates, and recovery guidance for `cours
 Call `beatra.models.list` for each active capability before drafting production cards:
 
 ```json
-{"capability": "image_to_video"}
+{"capability": "reference_to_video"}
 ```
 
 ```json
@@ -83,7 +83,7 @@ Note Mandatory Confirmations #2 and #3: when a clone result or a listed voice ha
 
 ## 3. Free Clip-Fit Check (`validate`), 6-Field Lesson Card & Smart Voice Director (`prepare_script`, PAID)
 
-Run free **`beatra.speech.validate`** (free, NO `client_request_id`) BEFORE showing the lesson production card or spending credits on `prepare_script`, `speech.synthesize`, or `videos.animate`:
+Run free **`beatra.speech.validate`** (free, NO `client_request_id`) BEFORE showing the lesson production card or spending credits on `prepare_script`, `speech.synthesize`, or `videos.generate_from_references`:
 
 ```json
 {
@@ -96,9 +96,9 @@ Run free **`beatra.speech.validate`** (free, NO `client_request_id`) BEFORE show
 }
 ```
 
-Verify `estimated_duration_seconds` fits inside the live `image_to_video` max clip duration before paying. If longer, segment the lecture script into smaller teaching beats cleanly first and re-run free `speech.validate` on every sub-segment until all fit.
+Verify `estimated_duration_seconds` fits inside the live `reference_to_video` max audio reference duration (`reference_limits.audio_total_seconds`, currently 15 seconds) before paying. If longer, segment the lecture script into smaller teaching beats cleanly first and re-run free `speech.validate` on every sub-segment until all fit.
 
-Present the 6-field lesson production card (**Work**, **Credits**, **Count**, **Identity**, **If stop**, **If balance short**) and wait for explicit approval before calling paid `beatra.speech.prepare_script`, `beatra.speech.synthesize`, `beatra.audio.process`, or `beatra.videos.animate`.
+Present the 6-field lesson production card (**Work**, **Credits**, **Count**, **Identity**, **If stop**, **If balance short**) and wait for explicit approval before calling paid `beatra.speech.prepare_script`, `beatra.speech.synthesize`, `beatra.audio.process`, or `beatra.videos.generate_from_references`.
 
 Once approved, optionally prepare teaching rhythm and natural pauses without changing any lecture words (`beatra.speech.prepare_script`, max 2 concurrent). Inspect `directed` and `scripts[]` (`synthesis`, `summary`, `warnings`), resolving `synthesis: null` via `warnings`, re-checking `scripts[].synthesis` with free `beatra.speech.validate` so added pauses still fit the clip ceiling, and passing `scripts[].synthesis` unchanged + fresh `client_request_id` when calling `beatra.speech.synthesize`:
 
@@ -144,15 +144,20 @@ For cross-lesson loudness uniformity (sources/outputs up to `60 min` and `300 MB
 }
 ```
 
-Confirm driving audio matches live `image_to_video` limits and submit `beatra.videos.animate`:
+Confirm speech audio matches live `reference_to_video` audio limits (`reference_limits.audio_total_seconds`) and submit `beatra.videos.generate_from_references` (`model: "auto"`, ordered `image` portrait + `audio` speech `references`, `generate_audio: true`, explicit `aspect_ratio` matching the portrait, and smallest admitted whole-second `duration >= ceil(speech_duration_seconds)`):
 
 ```json
 {
-  "image": {"type": "artifact", "artifact_id": "<instructor_portrait_artifact_id>"},
-  "driving_audio": {"type": "artifact", "artifact_id": "<final_lesson_audio_artifact_id>"},
-  "model": "<selected model from image_to_video card>",
-  "prompt": "Instructor delivering lecture to camera, composed posture, steady eye contact, consistent likeness and attire.",
-  "duration": 20,
+  "references": [
+    {"kind": "image", "media": {"type": "artifact", "artifact_id": "<instructor_portrait_artifact_id>"}},
+    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "<final_lesson_audio_artifact_id>"}}
+  ],
+  "model": "auto",
+  "prompt": "The instructor in image 1 delivers the lecture in audio 1 directly to camera with natural lip sync, composed posture, steady eye contact, and consistent likeness and attire.",
+  "aspect_ratio": "16:9",
+  "resolution": "720p",
+  "duration": 12,
+  "generate_audio": true,
   "client_request_id": "0e5d7a31-9b62-4f88-a140-4c9e2b6f8d15"
 }
 ```

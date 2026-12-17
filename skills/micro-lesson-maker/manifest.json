@@ -1,5 +1,5 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "On-camera teacher opening and closing clips now deliver steadier 16:9 framing, likeness, and lip sync in micro-lesson videos.",
   "display_name": "Micro-Lesson Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/micro-lesson-maker",
@@ -58,5 +58,5 @@
   },
   "name": "micro-lesson-maker",
   "schema_version": 1,
-  "version": "0.2.3"
+  "version": "0.2.4"
 }

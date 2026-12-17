@@ -93,7 +93,7 @@ scripts in [Deck files](references/deck-files.md) and
 2. **Write the scripts.** Fill every page's script in the teacher's register
    and the chosen style: rigorous lecture, warm explanation, or concise. Show
    the first lesson's scripts and the reading list. Nothing is submitted.
-3. **Pilot about three minutes.** Read live capabilities with `beatra.models.list` (`{"capability": "text_to_speech"}`, `{"capability": "speech_script"}`, and for on-camera clips `{"capability": "image_to_video"}`), then pick the voice (audition candidates for free
+3. **Pilot about three minutes.** Read live capabilities with `beatra.models.list` (`{"capability": "text_to_speech"}`, `{"capability": "speech_script"}`, and for on-camera clips `{"capability": "reference_to_video"}`), then pick the voice (audition candidates for free
    with `beatra.voices.preview` before committing), optionally shape prosody
    with Smart Voice Director (`beatra.speech.prepare_script`, **paid** under
    `{"capability": "speech_script"}`, max 2 concurrent; keeps exact wording;
@@ -121,9 +121,9 @@ scripts in [Deck files](references/deck-files.md) and
    When a clone result or a listed voice has status `pending_activation`, follow
    §5 Step E of [Speech, Voices, and Audio Processing](references/speech-and-audio.md)
    before using the voice. Before
-   paying to synthesize or animate any on-camera opening/closing clip, run free
+   paying to synthesize or render any on-camera opening/closing clip, run free
    `beatra.speech.validate` so `estimated_duration_seconds` fits the live
-   `image_to_video` clip limit first! The corner photo needs no card. Pages
+   `reference_to_video` audio reference limit first! The corner photo needs no card. Pages
    already narrated in another voice are narrated again in the new one.
 5. **Batch the course.** Show the whole-course estimate once. Then, chapter
    by chapter, show that chapter's scripts (free) with its card (each lesson a
@@ -144,7 +144,7 @@ scripts in [Deck files](references/deck-files.md) and
 ## Decisions that require confirmation
 
 - Every paid call (`beatra.speech.prepare_script`, `beatra.speech.synthesize`,
-  `beatra.voices.clone`, `beatra.audio.process`, `beatra.videos.animate`) follows
+  `beatra.voices.clone`, `beatra.audio.process`, `beatra.videos.generate_from_references`) follows
   its current production card in
   [Course video workflow](references/workflow.md#production-cards): Smart Voice
   Director direction, pilot narration, audio cleanup or loudness normalization,
@@ -193,8 +193,8 @@ memory.
   payloads, the pilot, batching, cloning, on-camera clips, and delivery.
 - Read [Deck files](references/deck-files.md) when reading slides, exporting
   slide images, or installing the reader's optional helpers.
-- Read [Lesson video assembly](references/lesson-video.md) for the course
-  project, readings, subtitles, layouts, the AI badge, and rendering.
+- Read [Lesson video assembly](references/lesson-video.md) strictly for the local course
+  project, readings, subtitles, layouts, AI badge, and rendering commands (create any on-camera teacher clip itself via `beatra.videos.generate_from_references` per this Skill's workflow, ignoring any legacy image-animation note in that shared pipeline reference).
 - Read [Installation and authentication](references/installation-and-auth.md)
   only when authorization needs attention.
 - Read [Installation registration](references/installation-registration.md)

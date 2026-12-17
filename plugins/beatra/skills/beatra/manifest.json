@@ -1,5 +1,5 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Talking-presenter and audio-driven portrait videos now hold likeness, lip sync, and framing more steadily across short and multi-part takes.",
   "display_name": "Beatra",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/install",
@@ -95,5 +95,5 @@
     "billable": false,
     "tool": "beatra.tasks.list"
   },
-  "version": "3.0.5"
+  "version": "3.0.6"
 }

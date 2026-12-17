@@ -31,7 +31,7 @@ facts. Never pass a local path to a remote tool.
 ## Read the live model cards
 
 Call `beatra.models.list` with `text_to_image`, `text_to_speech`, and
-`image_to_video` (plus `{"capability": "speech_script"}` when Smart
+`reference_to_video` (plus `{"capability": "speech_script"}` when Smart
 Voice Director is used) before choosing model, canvas, format, duration,
 or price:
 
@@ -56,7 +56,7 @@ python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 ```json
-{"capability": "image_to_video"}
+{"capability": "reference_to_video"}
 ```
 
 ```bash
@@ -104,7 +104,7 @@ estimated walkaround length fits comfortably inside the 2–15s walkaround
 clip cut window *before* spending a credit. Use `mp3` only when the
 live speech card supports it and the live video card accepts the expected
 `audio/mpeg`. Require a current video card whose `input_combinations`
-admits `[image, driving_audio]`. If `estimated_duration_seconds` exceeds
+admits ordered `image` and `audio` `references` (`reference_limits.audio_total_seconds`). If `estimated_duration_seconds` exceeds
 one containable clip, stop and ask which verbatim lines belong in this
 clip before paying. Do not invent a stitch.
 
@@ -161,7 +161,7 @@ preview is not an audio review. Lead acceptance is not video approval.
 
 ## Fit accepted speech to the walkaround clip
 
-Refresh or re-read the current `image_to_video` cards after the lead
+Refresh or re-read the current `reference_to_video` cards after the lead
 succeeds. Recheck the still's actual MIME, dimensions, aspect ratio,
 byte size, and alpha-channel presence, then compare the accepted
 audio's actual MIME type, duration, and byte size with the current
@@ -179,21 +179,27 @@ shortest unavoidable tail pause or held frame; disclose it and inspect
 the ending.
 
 Keep `model: "auto"` unless the dealer chose a concrete eligible
-driving-audio card. Never silently swap the model. Preserve the
-still-derived aspect ratio by omitting `aspect_ratio`. The still is
-the strict first frame. `driving_audio` is required.
+`reference_to_video` card. Never silently swap the model. Pass
+`aspect_ratio: "16:9"` matching the 16:9 listing hero still, and set
+`generate_audio: true` so the walkaround speech track renders in the clip.
 
-Show the six-field animate card from the root before creating a video
+Show the six-field video card from the root before creating a video
 `client_request_id`. After approval, submit once:
 
 ```text
 printf '%s' '{
-  "image": {"type": "artifact", "artifact_id": "art_listing_still"},
-  "driving_audio": {"type": "artifact", "artifact_id": "art_walkaround_speech"},
-  "prompt": "A restrained walkaround hold on this listing still. Keep the car identity stable. Do not add unstated mileage or accident claims.",
+  "references": [
+    {"kind": "image", "media": {"type": "artifact", "artifact_id": "art_listing_still"}},
+    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "art_walkaround_speech"}}
+  ],
+  "model": "auto",
+  "prompt": "A restrained walkaround hold on the listing car in image 1 synchronized to audio 1. Keep the car identity stable. Do not add unstated mileage or accident claims.",
+  "aspect_ratio": "16:9",
+  "resolution": "720p",
   "duration": 8,
+  "generate_audio": true,
   "client_request_id": "opaque-used-car-video-01"
-}' | python3 scripts/mcp_client.py call beatra.videos.animate
+}' | python3 scripts/mcp_client.py call beatra.videos.generate_from_references
 ```
 
 A changed still, audio, prompt, duration, or model is new work: new

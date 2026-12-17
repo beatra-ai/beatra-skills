@@ -1,5 +1,5 @@
 {
-  "changelog": "Clarify speaker-note stage cue examples in the slide-script workflow reference.",
+  "changelog": "Optional 16:9 on-camera teacher intro and outro clips now hold facial likeness and lip sync more steadily in assembled slide lectures.",
   "display_name": "PPT to Lecture Video",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ppt-to-lecture-video",
@@ -69,5 +69,5 @@
   },
   "name": "ppt-to-lecture-video",
   "schema_version": 1,
-  "version": "0.1.2"
+  "version": "0.1.3"
 }

@@ -42,66 +42,62 @@ into the narration unchanged, and any expansion elsewhere gets disclosed.
 
 ## Two destination shapes mean two stills
 
-`beatra.videos.animate` takes a **strict first frame**, not a loose visual
-reference: the frame you hand it is the one the clip opens on.
-
-What that frame does to the clip's **shape** is decided per model, and this is
-the one place in this run where guessing is expensive: most `image_to_video`
-models derive the shape from the frame, while a few take it from the request and
-fall back to their own default. Adding `driving_audio` also narrows which models
-are eligible at all, so the model that actually runs this request need not be the
-one a bare `animate` call would have selected. That is why step 1 reads the card
-and step 5 of [video recipes](video-recipes.md) decides `aspect_ratio` from what
-it says, instead of either being settled by a rule carried in from another run.
-Everything else — admitted duration, resolution, formats, and controls — comes
-from the card either way.
+A spoken vertical social clip uses `beatra.videos.generate_from_references`
+(`{"capability":"reference_to_video"}`) with `model: "auto"`, ordered `image` +
+`audio` `references`, `generate_audio: true`, and an explicit `aspect_ratio`
+matching the composed portrait still. Even though `reference_to_video` takes an
+explicit `aspect_ratio` from the card's `aspect_ratios` list, feeding a square
+product still into a `9:16` talking-presenter clip forces the model to invent
+vertical framing or crop what matters. Everything else — admitted duration,
+audio reference ceiling, resolution, formats, and controls — comes from the live
+card read in step 1 ([video recipes](video-recipes.md)).
 
 That makes this brief two image branches, not one:
 
-- **the 9:16 opening frame**, composed for the vertical destination from the
+- **the 9:16 presenter portrait**, composed for the vertical destination from the
   founder portrait; and
 - **the square page still**, composed from the product photograph.
 
 Reusing one still for both is the single most expensive mistake available here:
-either the page gets a vertical image or, far worse, the social clip is animated
-from a square frame and comes back the wrong shape after the animate call is
-already paid for.
+either the page gets a vertical image or, far worse, the social clip is rendered
+from a square frame and comes back with compromised vertical framing after the
+video call is already paid for.
 
 ## Order the run by dependency, not by medium
 
 For this brief the order is fixed by what constrains what:
 
 1. **Read the video card first** — `beatra.models.list` with
-   `{"capability":"image_to_video"}`. Free. First confirm a current card admits
-   an `[image, driving_audio]` combination at all — some image-to-video models
-   generate their own audio and accept no custom track, which rules this route
-   out before anything is spent. Then read the admitted duration, resolution,
-   formats, whatever the card says about output shape, and the audio slot's
-   accepted formats, size ceiling, and duration window. Reading this after
-   synthesizing narration is the classic way to produce audio that no admitted
-   duration or format can carry.
+   `{"capability":"reference_to_video"}`. Free. Confirm a current card admits
+   ordered `image` and `audio` references, then read its `reference_limits`
+   (including `audio_total_seconds`), admitted `duration` range, `aspect_ratios`,
+   `resolutions`, and the audio slot's accepted formats and size ceiling. Reading
+   this after synthesizing narration is the classic way to produce audio that
+   exceeds a single clip's audio reference window or uses an unsupported format.
 2. **Read the speech card too, and pick a format both accept.** Free. If the
    user asked for a format the video route rejects, say so now, before any paid
    call.
-3. **Synthesize the narration** — `beatra.speech.synthesize`, written to fit the
-   admitted duration and in the agreed format. Paid, and listed on the
-   whole-job card shown before this step
-   ([price a whole job](price-a-whole-job.md)). Hand the user the audio with
-   its real duration, format, and size, and a chance to reject it before the video stage; a script preview
-   is not an audio review. Say plainly when the host cannot play the file, and
-   do not block on a review it cannot render.
-4. **Compose the 9:16 opening frame** — the founder portrait uploaded through
+3. **Synthesize the narration** — `beatra.speech.synthesize`, preflighted free
+   with `beatra.speech.validate` to fit the clip's audio limit and written in
+   the agreed format. Paid, and listed on the whole-job card shown before this
+   step ([price a whole job](price-a-whole-job.md)). Hand the user the audio
+   with its real duration, format, and size, and a chance to reject it before
+   the video stage; a script preview is not an audio review. Say plainly when
+   the host cannot play the file, and do not block on a review it cannot render.
+4. **Compose the 9:16 presenter frame** — the founder portrait uploaded through
    the bundled client, then one `beatra.images.transform` to the vertical
    canvas. Paid, and on the same card.
 5. **Compose the square page still** — an independent branch from the product
    photograph, with its own square canvas. Paid, and on the same card.
-6. **Animate** — `beatra.videos.animate` with the accepted 9:16 frame as
-   `image` and the narration as `driving_audio`, handling `aspect_ratio` the way
-   video recipes step 5 says this model requires. Paid, and covered by the
-   same card; if the user rejected the narration or the opening frame, stop
-   before this call and ask. Note that
-   `driving_audio` is truncated to the video's duration and audio shorter than
-   the clip leaves silence, which is another reason step 1 precedes step 3.
+6. **Generate the spoken clip** — `beatra.videos.generate_from_references` with
+   `model: "auto"`, the accepted 9:16 frame as `references[0]` (`kind: "image"`),
+   the narration as `references[1]` (`kind: "audio"`), `aspect_ratio: "9:16"`,
+   `generate_audio: true`, and the smallest admitted integer `duration` at or
+   above the speech length. Paid, and covered by the same card; if the user
+   rejected the narration or the portrait frame, stop before this call and ask.
+   Audio longer than `duration` would be cut off and audio shorter than the
+   integer `duration` leaves a brief tail hold, which is another reason step 1
+   precedes step 3.
 7. **Deliver** — the finished clip first, then the page still and the
    narration, with the actual charges in plain words.
 

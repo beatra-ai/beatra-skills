@@ -15,7 +15,7 @@ Always inspect live capabilities before choosing models, formats, or clip length
 ```
 
 ```json
-{"capability": "image_to_video"}
+{"capability": "reference_to_video"}
 ```
 
 Check the balance or charges when the user asks (`beatra.wallet.get` / `beatra.wallet.ledger`). For a whole job, also read the balance once before the card (below), and once after the customer says they have topped up, which lifts the bundled client's balance hold:
@@ -24,7 +24,7 @@ Check the balance or charges when the user asks (`beatra.wallet.get` / `beatra.w
 {}
 ```
 
-On the `image_to_video` card, keep only models that list `driving_audio`. With `model: "auto"` and a `driving_audio` input, Beatra routes to one of them; a named model without it is refused.
+On the `reference_to_video` card, confirm `reference_limits` admits ordered `image` and `audio` references (`audio_total_seconds`, currently `15` seconds per clip). Keep `model: "auto"` so Beatra routes to the primary reference-video model unless the user explicitly requested a concrete eligible model.
 
 For a job with more than one clip, also read the join price:
 
@@ -34,7 +34,7 @@ For a job with more than one clip, also read the join price:
 
 For a whole job (narration plus video, or more than one clip), that one balance read before the card lets it say how much of the job the balance covers.
 
-If the user brings an existing recording instead of a script, upload both portrait and speech file via `beatra.assets.upload` and check the audio's actual MIME type, duration, and file size against the `image_to_video` card's `driving_audio` requirements before planning `beatra.videos.animate`.
+If the user brings an existing recording instead of a script, upload both portrait and speech file via `beatra.assets.upload` and check the audio's actual MIME type, duration, and file size against the `reference_to_video` card's audio requirements before planning `beatra.videos.generate_from_references`.
 
 ## 2. Saved Avatars (`beatra.avatars.list`, free)
 
@@ -44,7 +44,7 @@ Before asking for a portrait, list saved avatars:
 {}
 ```
 
-Each avatar has `display_name`, `image.artifact_id`, and an optional paired `voice` (`voice.voice_id`); `default_avatar_id` (and `is_default`) marks the default. Offer the default by its `display_name`, not its ID, and use its paired voice unless the customer wants another. Check the image against the live `image_to_video` card before animating it.
+Each avatar has `display_name`, `image.artifact_id`, and an optional paired `voice` (`voice.voice_id`); `default_avatar_id` (and `is_default`) marks the default. Offer the default by its `display_name`, not its ID, and use its paired voice unless the customer wants another. Check the image against the live `reference_to_video` card before generating video from it.
 
 ## 3. Audition Voices Free (`beatra.voices.list` & `beatra.voices.preview`)
 
@@ -90,7 +90,7 @@ Use `beatra.speech.prepare_script` when the script needs structured pacing, natu
 
 ## 5. Split the Script and Preflight Free (`beatra.speech.validate`)
 
-Run free `beatra.speech.validate` (free, NO `client_request_id`) BEFORE calling `beatra.speech.synthesize` or `beatra.videos.animate`:
+Run free `beatra.speech.validate` (free, NO `client_request_id`) BEFORE calling `beatra.speech.synthesize` or `beatra.videos.generate_from_references`:
 
 ```json
 {
@@ -105,7 +105,7 @@ Run free `beatra.speech.validate` (free, NO `client_request_id`) BEFORE calling 
 
 Inspect the response:
 - `valid`: must be `true` (`warnings[]` reviewed for length or pause advisories).
-- `estimated_duration_seconds`: compare against the live `{"capability": "image_to_video"}` card's maximum clip duration. The estimate uses a fixed reading pace, not the chosen voice's, and can miss by about a quarter either way, so keep each part at or under about 80% of that maximum (for example 12 seconds when one clip allows 15).
+- `estimated_duration_seconds`: compare against the live `{"capability": "reference_to_video"}` card's single-clip audio reference limit (`reference_limits.audio_total_seconds`, currently 15 seconds). The estimate uses a fixed reading pace, not the chosen voice's, and can miss by about a quarter either way, so keep each part at or under about 80% of that maximum (for example 12 seconds when one clip allows 15).
 - A longer script becomes parts. Split at sentence ends, keep every word, and validate each part. A one-minute lesson is typically five or six parts. Tell the customer the part count, that the parts are joined into one video, and the whole-job price before any paid step.
 - `price_credits`, `weighted_characters`, `execution`: put the exact quoted cost of each part on the whole-job production card directly from these live figures.
 
@@ -125,24 +125,29 @@ Keep `subtitle_enable: true` (default) to obtain free `JSON`, `SRT`, and `VTT` s
 }
 ```
 
-Poll `beatra.tasks.get` until terminal, verify real `output.audio.duration_seconds`, MIME type, and size satisfy the `image_to_video` card's `driving_audio` bounds, and save `output.subtitles.files.srt` / `.vtt` plus `speech_start_seconds` / `speech_end_seconds` for delivery and for trimming the clip in the join. A part whose real audio runs over the clip maximum is split again at a sentence end; ask before re-synthesizing it, and never submit a video clip its audio cannot fit.
+Poll `beatra.tasks.get` until terminal, verify real `output.audio.duration_seconds`, MIME type, and size satisfy the `reference_to_video` card's audio bounds (`reference_limits.audio_total_seconds`), and save `output.subtitles.files.srt` / `.vtt` plus `speech_start_seconds` / `speech_end_seconds` for delivery and for trimming the clip in the join. A part whose real audio runs over the clip maximum is split again at a sentence end; ask before re-synthesizing it, and never submit a video clip its audio cannot fit.
 
-## 7. Animate Talking Avatar (`beatra.videos.animate`)
+## 7. Render Talking Avatar (`beatra.videos.generate_from_references`)
 
-Submit once per part, each with its own `client_request_id`, after the whole-job card is confirmed. Send the next part when one finishes if the account's concurrent task limit is reached:
+Submit once per part, each with its own `client_request_id`, after the whole-job card is confirmed. Put the portrait image first (`image 1`) and the speech track second (`audio 1`), set `generate_audio: true` and `aspect_ratio` matching the portrait (`"9:16"`, `"16:9"`, `"1:1"`, `"3:4"`, or `"4:3"`; stick to `"9:16"`, `"16:9"`, `"1:1"`, `"3:4"` when joining clips), and send the next part when one finishes if the account's concurrent task limit is reached:
 
 ```json
 {
-  "image": {"type": "artifact", "artifact_id": "<portrait_artifact_id>"},
-  "driving_audio": {"type": "artifact", "artifact_id": "<speech_artifact_id>"},
-  "model": "<selected model from image_to_video card>",
-  "prompt": "Natural presenter delivery to camera, subtle blinking and restrained head movement, steady eye line, keep original likeness and wardrobe.",
+  "references": [
+    {"kind": "image", "media": {"type": "artifact", "artifact_id": "<portrait_artifact_id>"}},
+    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "<speech_artifact_id>"}}
+  ],
+  "model": "auto",
+  "prompt": "The presenter in image 1 addresses the camera directly and speaks the exact speech in audio 1 with natural lip sync, subtle blinking, restrained head movement, steady eye line, and original likeness and wardrobe.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 12,
+  "generate_audio": true,
   "client_request_id": "4e7b9a12-8c53-4f19-a3e6-1d8b5c2f9041"
 }
 ```
 
-Choose `duration` per the live `image_to_video` card rules (smallest supported clip duration containing the verified real `duration_seconds` of `driving_audio`).
+Choose `duration` per the live `reference_to_video` card rules (smallest supported integer clip duration `>= ceil(duration_seconds)` of the speech reference).
 
 ## 8. Join the Clips (`beatra.videos.compose`)
 
@@ -182,8 +187,8 @@ Set `make_default` to `true` only when the customer asks or has no saved avatar;
 ## 10. Delivery Review and Recovery Rules
 
 - **Deliver**: The one talking-avatar MP4 first (joined when there were several clips), then one `SRT` and one `VTT` for the whole video (see [Deliver one file](deliver-one-file.md)) and a quick visual review (likeness fidelity, audio clarity, lip sync, motion stability). Say it in plain words: format, length, size, and credits charged. Keep task IDs, artifact IDs, MIME strings, and field names in your notes.
-- **Duration overrun caught early**: caught free at step 5 (`beatra.speech.validate`); split the part before paying for `speech.synthesize` or `videos.animate`.
+- **Duration overrun caught early**: caught free at step 5 (`beatra.speech.validate`); split the part before paying for `speech.synthesize` or `videos.generate_from_references`.
 - **Join fails**: the clips are still there; follow [Deliver one file](deliver-one-file.md).
-- **Animation fails after speech succeeds**: keep the valid speech `artifact_id` and subtitles; inspect why animation failed, confirm any adjustment, and re-run ONLY `beatra.videos.animate` with a new `client_request_id`.
+- **Video generation fails after speech succeeds**: keep the valid speech `artifact_id` and subtitles; inspect why generation failed, confirm any adjustment, and re-run ONLY `beatra.videos.generate_from_references` with a new `client_request_id`.
 - **Dropped response / unknown state**: query `beatra.tasks.list` first rather than minting a new `client_request_id`; retry the exact same `client_request_id` only for the identical payload.
 - **`insufficient_balance`**: Explain calmly without raw tool/error codes, relay Beatra's official message in the customer's language with the exact top-up URL unchanged, say which parts finished, and wait until the customer confirms top-up; then read `beatra.wallet.get` once and retry with the same `client_request_id`. If the user asks about current balance or prior charges, check `beatra.wallet.get` / `beatra.wallet.ledger`.

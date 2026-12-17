@@ -104,7 +104,7 @@ Use the matching capability filter only when that optional branch is in play:
 - `{"capability": "voice_clone"}` for `beatra.voices.clone`
 - `{"capability": "audio_voice_isolation"}` for `beatra.audio.process` (`isolate_voice`)
 - `{"capability": "audio_process"}` for `beatra.audio.process` (`normalize_loudness`)
-- `{"capability": "image_to_video"}` for `beatra.videos.animate`
+- `{"capability": "reference_to_video"}` for `beatra.videos.generate_from_references`
 
 ### Production cards
 
@@ -123,7 +123,7 @@ approval:
 3. **Count:** exact number of paid calls this approval authorizes (1 call per
    narrated slide, 1 per Smart Voice Director batch up to 2 concurrent, 1 for
    clone, 1 for `pending_activation` voice activation, 1 per intro/outro speech
-   track, 1 per `videos.animate` clip, 1 per `audio.process` track).
+   track, 1 per `videos.generate_from_references` clip, 1 per `audio.process` track).
 4. **Identity:** mint one fresh opaque `client_request_id` per paid call (or
    use the page `client_request_id` minted by `lesson_kit.py next`) once the
    payload is final; keep raw IDs in Agent notes and never display them on the
@@ -251,13 +251,12 @@ balance hold before resuming with the frozen page `client_request_id`.
   `course.json` (so bottom subtitles still have horizontal room; otherwise
   offer `--subtitles file`).
 - **On-camera 16:9 intro/outro (paid):** require an authorized 16:9 landscape
-  photo facing the camera. Read live `{"capability": "image_to_video"}` cards
-  first to check max clip duration and confirm both `"driving_audio"` in
-  `controls` and `output_audio` support. Run free
+  photo facing the camera. Read live `{"capability": "reference_to_video"}` cards
+  first to check the single-clip audio reference limit (`reference_limits.audio_total_seconds`, currently 15 seconds) and confirm ordered `image` + `audio` `references` and `generate_audio: true` support. Run free
   `beatra.speech.validate` on the short intro/outro script so
   `estimated_duration_seconds` fits inside the live clip cap BEFORE paying for
-  speech or video. Synthesize the driving audio on its own card, then show the
-  `beatra.videos.animate` card (`image`, `driving_audio`, steady presenter
+  speech or video. Synthesize the intro/outro speech on its own card, then show the
+  `beatra.videos.generate_from_references` card (`model: "auto"`, ordered `image` + `audio` `references`, `aspect_ratio: "16:9"`, `generate_audio: true`, steady presenter
   `prompt`, smallest valid whole-second `duration >= speech_duration`, fresh
   `client_request_id`), poll to terminal, record with
   `python3 scripts/lesson_kit.py clip "<project>/course.json" --lesson L01 --slot intro|outro --task-result "<project>/tasks/L01-intro.json" --script "<spoken text>"`,

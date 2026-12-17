@@ -1,5 +1,5 @@
 {
-  "changelog": "Updated the Chinese name.",
+  "changelog": "Single-take spoken remakes now hold subject and product references alongside narration in one steady vertical take.",
   "display_name": "Viral Video Teardown Remake",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/viral-video-teardown-remake",
@@ -88,5 +88,5 @@
   },
   "name": "viral-video-teardown-remake",
   "schema_version": 1,
-  "version": "0.4.9"
+  "version": "0.5.0"
 }

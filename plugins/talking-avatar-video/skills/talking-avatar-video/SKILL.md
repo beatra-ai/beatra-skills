@@ -16,8 +16,8 @@ Use this Skill to produce one finished talking-avatar video from a portrait and 
 
 ## Ways to run it
 
-- **Portrait + script**: Prepare pacing with **Smart Voice Director** (`beatra.speech.prepare_script`, optional paid director step) if needed, audition voices free with `beatra.voices.preview`, preflight duration free with `beatra.speech.validate`, synthesize speech with free `SRT`/`VTT` subtitles (`beatra.speech.synthesize`), animate the portrait (`beatra.videos.animate`), and join several clips into one video (`beatra.videos.compose`).
-- **Portrait + supplied recording**: Upload the user's approved audio (`beatra.assets.upload`), verify duration/format/size against live `image_to_video` limits before generating, then animate the portrait (`beatra.videos.animate`).
+- **Portrait + script**: Prepare pacing with **Smart Voice Director** (`beatra.speech.prepare_script`, optional paid director step) if needed, audition voices free with `beatra.voices.preview`, preflight duration free with `beatra.speech.validate`, synthesize speech with free `SRT`/`VTT` subtitles (`beatra.speech.synthesize`), render the talking-head clip (`beatra.videos.generate_from_references`), and join several clips into one video (`beatra.videos.compose`).
+- **Portrait + supplied recording**: Upload the user's approved audio (`beatra.assets.upload`), verify duration/format/size against live `reference_to_video` limits before generating, then render the talking-head clip (`beatra.videos.generate_from_references`).
 - **Saved avatar**: Call free `beatra.avatars.list` first. When the account has a saved avatar, offer it (and its paired voice) instead of asking for a new portrait.
 
 ## Before the connection is ready
@@ -45,8 +45,8 @@ When this job needs more than one clip, the deliverable is one joined file, not 
 Follow this exact sequence so you never spend credits generating audio or video that exceeds avatar clip limits:
 
 1. **Read live model limits and prices (`beatra.models.list`)**:
-   - Inspect `{"capability": "image_to_video"}` first for supported models, per-clip `max_duration` / whole-second ceiling, `driving_audio` MIME/duration/size rules, and live credit rate.
-   - Only a model whose card lists `driving_audio` can lip-sync a speech track. Keep `model: "auto"` (it then routes to such a model) or name one of those models; never name the first card on the list just because it is first.
+   - Inspect `{"capability": "reference_to_video"}` first for supported models, `reference_limits` (`audio_total_seconds`, currently `15` seconds per clip, and `audio_requires_image_or_video`), accepted audio MIME/size rules, `aspect_ratios`, `resolutions`, admitted whole-second `duration` range (plus any `source_plus_output_max_seconds`), and live credit rate.
+   - Keep `model: "auto"` unless the customer explicitly picked a concrete eligible `reference_to_video` model; never silently substitute an explicit model.
    - Inspect `{"capability": "speech_script"}` if using Smart Voice Director, `{"capability": "text_to_speech"}` for narration pricing, and `{"capability": "video_compose"}` when the job needs a join.
 2. **Discover and audition voices free (`beatra.voices.list` + `beatra.voices.preview`)**:
    - Browse presets (`beatra.voices.list` supports bilingual `search` and capability filters).
@@ -57,7 +57,7 @@ Follow this exact sequence so you never spend credits generating audio or video 
    - Word fidelity: **Smart Voice Director** prepares pacing, pauses, and annotations without altering the customer's exact spoken wording; never hand-write braced performance tags in prompts or copy.
    - 48-hour reuse rule: to try another voice within 48 hours for identical text, instructions, language, and context, call `beatra.speech.prepare_script` again with the same arguments changing only `voice` (and `model` if needed) at no extra charge (balance must still cover the initial text estimate and concurrency cap). Never call fresh director runs free.
 4. **Split and preflight duration free BEFORE paying (`beatra.speech.validate`)**:
-   - Always call **`beatra.speech.validate`** (free, NO `client_request_id`) with the planned `voice`, the part's `input` (the plain part for the card; the prepared part again before synthesis when Smart Voice Director ran), `model`, `format` (chosen to satisfy `image_to_video` `driving_audio` rules), and delivery controls.
+   - Always call **`beatra.speech.validate`** (free, NO `client_request_id`) with the planned `voice`, the part's `input` (the plain part for the card; the prepared part again before synthesis when Smart Voice Director ran), `model`, `format` (chosen to satisfy `reference_to_video` audio rules), and delivery controls.
    - `estimated_duration_seconds` does not know the voice's own pace and can miss by about a quarter either way. Plan each part to at most about 80% of the live single-clip ceiling.
    - When the whole script does not fit one part, split it at sentence ends into parts that each fit, keeping every word the customer wrote, and validate each part. With Smart Voice Director, split the plain script first and prepare each part, so every prepared part goes to synthesis unchanged. Do not shorten the customer's script to make it fit; offer cuts only if the customer asks for a shorter video.
 5. **Confirm one production card for the whole job before the first paid step**:
@@ -71,9 +71,9 @@ Follow this exact sequence so you never spend credits generating audio or video 
 6. **Synthesize speech with free `SRT`/`VTT` subtitles (`beatra.speech.synthesize`)**:
    - When the card includes Smart Voice Director, run `beatra.speech.prepare_script` for each part first, validate each prepared part free, and pass its `scripts[].synthesis` unchanged.
    - Keep `subtitle_enable: true` (default) to receive **free `output.subtitles`** (`files.json`, `files.srt`, `files.vtt`) alongside `speech_start_seconds`, `speech_end_seconds`, `integrated_loudness_lufs`, and actual `duration_seconds` with zero extra subtitle charge.
-   - Verify actual MIME type, `duration_seconds`, and `size_bytes` against `driving_audio` constraints before dispatching `beatra.videos.animate`. If one part runs over the clip ceiling, split only that part at a sentence end and ask before re-synthesizing it; never pay for a video clip the audio cannot fit.
-7. **Animate each part and review (`beatra.videos.animate`)**:
-   - Dispatch `beatra.videos.animate` once per part with the portrait ref, that part's speech `artifact_id`, chosen model, restrained direction prompt, integer `duration` matching the live card, and its own `client_request_id`. Keep within the account's concurrent task limit.
+   - Verify actual MIME type, `duration_seconds`, and `size_bytes` against `reference_to_video` audio constraints (`reference_limits.audio_total_seconds`) before dispatching `beatra.videos.generate_from_references`. If one part runs over the clip ceiling, split only that part at a sentence end and ask before re-synthesizing it; never pay for a video clip the audio cannot fit.
+7. **Render each talking-head part and review (`beatra.videos.generate_from_references`)**:
+   - Dispatch `beatra.videos.generate_from_references` once per part with `model: "auto"` (or the customer's explicitly chosen eligible model), ordered `references` (`[{"kind": "image", "media": portrait}, {"kind": "audio", "media": speech}]`), `generate_audio: true`, explicit `aspect_ratio` matching the portrait (`"9:16"`, `"16:9"`, `"1:1"`, `"3:4"`, or `"4:3"`; use one of `"9:16"`, `"16:9"`, `"1:1"`, `"3:4"` whenever `beatra.videos.compose` will join clips), restrained presenter `prompt` referring to `image 1` and `audio 1`, admitted `resolution` (`"720p"` default), integer `duration >= ceil(speech_duration_seconds)` matching the live card, and its own `client_request_id`. Keep within the account's concurrent task limit.
    - Poll with `beatra.tasks.get` (reconcile via `beatra.tasks.list` if a transport response dropped).
    - With more than one clip, join them per [Deliver one file](references/deliver-one-file.md): clips in script order, `keep_audio: true`, each clip trimmed to its speech end but never past its own length.
    - Deliver the one video first, then one `.srt` and one `.vtt` for the whole video (cues shifted per [Deliver one file](references/deliver-one-file.md)), told in plain words (format, length, size, credits charged). If animation fails, reuse the already-delivered speech audio without paying to re-synthesize speech.

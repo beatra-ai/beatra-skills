@@ -88,14 +88,17 @@ the exact `references[].reference_voice` path only when discovery advertises tha
 Operation-specific slots:
 
 - `generate`: required `prompt`, optional `audio` when advertised.
-- `animate`: required `image`, optional `prompt` and `driving_audio`.
+- `animate`: required `image`, optional `prompt` (for supplied speech or song audio paired with a portrait or image, route to `generate_from_references` instead).
 - `enhance_prompt`: required `prompt`, `duration`, and `aspect_ratio`; optional
   strict frames or ordered image, video, and audio references. It returns text,
   not video, and ignores its compatibility-only `model` input.
-- `interpolate`: required `last_frame`, optional `first_frame`, `prompt`, and
-  `driving_audio`. A last-frame-only request requires a compatible model card.
-- `generate_from_references`: required `references`, optional `prompt`; it has no strict
-  `first_frame` field.
+- `interpolate`: required `last_frame`, optional `first_frame` and `prompt`. A
+  last-frame-only request requires a compatible model card; when supplied speech
+  or song audio drives one or two visual frames, route to `generate_from_references`
+  instead.
+- `generate_from_references`: required `references` (ordered `image`, `video`, and/or
+  `audio` items; audio requires at least one visual reference and `generate_audio: true`),
+  plus `prompt` and `aspect_ratio`; it has no strict `first_frame` field.
 - `edit`: required `source_video` and `instruction`, optional multimodal `references` and
   `audio_setting`.
 - `extend`: required `video`, `direction`, `duration`, and `instruction`, plus optional

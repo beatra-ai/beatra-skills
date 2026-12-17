@@ -57,7 +57,7 @@ Call `beatra.videos.animate`:
 }
 ```
 
-Add `driving_audio` only when discovery says the selected model supports that input.
+Use `beatra.videos.animate` for visual opening-frame motion; when supplied speech or song audio should drive a portrait or image, use `beatra.videos.generate_from_references` below (`references: [image, audio]`, `generate_audio: true`, explicit `aspect_ratio`, and an admitted integer `duration` at or above the audio length) so `model: "auto"` stays on the primary reference-video route.
 
 ## Generate toward a required last frame
 
@@ -101,11 +101,12 @@ Call `beatra.videos.generate_from_references`:
   "resolution": "720p",
   "aspect_ratio": "adaptive",
   "duration": 6,
+  "generate_audio": true,
   "client_request_id": "vid-refs-opaque-1"
 }
 ```
 
-Use `animate` instead if one image must be the exact opening frame.
+Use `animate` instead if one silent or model-audio image must be the exact opening frame. When supplied speech or singing audio drives one or two images, keep `model: "auto"`, pass ordered `image` + `audio` `references`, set `generate_audio: true` and `aspect_ratio` to match the image, and set `duration` to the smallest admitted integer at or above the real audio seconds.
 
 ## Edit an existing clip
 

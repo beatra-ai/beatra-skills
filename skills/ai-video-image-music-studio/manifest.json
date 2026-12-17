@@ -1,5 +1,5 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Spoken-portrait and song-driven image clips now keep facial identity and framing steadier alongside silent frame animation.",
   "display_name": "AI Video, Image & Music Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ai-video-image-music-studio",
@@ -76,5 +76,5 @@
   },
   "name": "ai-video-image-music-studio",
   "schema_version": 1,
-  "version": "0.3.5"
+  "version": "0.3.6"
 }

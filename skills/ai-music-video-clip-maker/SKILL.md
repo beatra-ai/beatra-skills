@@ -29,14 +29,14 @@ Upload is transport, not creative review. Retain the returned artifact reference
 
 Default to cutting the chorus or strongest 20–30 seconds rather than forcing the whole song into one clip. When this account has the music tools (the bundled client's `tools` command lists `beatra.music.edit` and `beatra.audio.process`; see [music editing and audio](references/music-editing-and-audio.md)), make that cut with `beatra.audio.process` `operation: "trim"` (`start_ms`, and `end_ms` or `target_duration_ms`; a paid call at the live `audio_process` price, on its own card with its own `client_request_id`) instead of asking the user for a new excerpt: take the section's start and end from the song's lyric timing when one was made, otherwise ask the user where it starts and ends in minutes and seconds as their player shows it ("chorus 1:05 to 1:35"), convert that to `start_ms`/`end_ms`, and name the part kept; without the music tools, work from the excerpt the user supplies. Keep `model: "auto"` and a source-appropriate aspect ratio. Build a compact audio-visual map before any paid call: hook or energy, dominant mood, pulse, visual motif, subject, movement, palette, camera, opening image, and landing image. Write the beat, phrase, or climax cut into the paid card. Route by visual control:
 
-- text plus compatible driving audio → `beatra.videos.generate`;
-- strict approved cover art or portrait opening → `beatra.videos.animate` with driving audio;
-- strict approved opening and ending art → `beatra.videos.interpolate`;
-- audio used only as loose mood reference → `beatra.videos.generate_from_references`.
+- text plus compatible song audio → `beatra.videos.generate`;
+- cover art, portrait, or visual reference images paired with the song audio → `beatra.videos.generate_from_references` (`references: [image(s), audio]`, `generate_audio: true`, explicit `aspect_ratio`);
+- visual-only strict opening frame (when no song track is embedded in the video call) → `beatra.videos.animate`;
+- visual-only strict opening and ending art (when no song track is embedded in the video call) → `beatra.videos.interpolate`.
 
-After a delivered gift cover, prefer `beatra.videos.animate` with driving audio when that still is the opening frame. Inspect the real audio duration and write the smallest admitted whole-second video `duration` at or above that length. Do not shorten the track to cheapen the clip. If no current card admits a duration that contains the excerpt in full, stop and ask for the smallest compatible excerpt change, or, with the music tools, offer a `trim` to that length and name the part kept.
+After a delivered gift cover, prefer `beatra.videos.generate_from_references` with ordered `image` + `audio` `references` and `generate_audio: true` when the song excerpt should drive and play inside the clip (or `beatra.videos.animate` for a visual-only opening-frame clip). Inspect the real audio duration and write the smallest admitted whole-second video `duration` at or above that length. Do not shorten the track to cheapen the clip. If no current card admits a duration that contains the excerpt in full, stop and ask for the smallest compatible excerpt change, or, with the music tools, offer a `trim` to that length and name the part kept.
 
-For a song Beatra generated, offer a song video (MP4) as another option beside the generated clip, comparing the two live prices, when this account has the music tools: `beatra.music.edit` with `operation: "deliverable"` and `kind: "video_mp4"` makes a song video over its cover art, from the song as generated (not from the cut excerpt). Its `video_options.author` and `video_options.brand_text` carry only words the user gave. It needs the song exactly as Beatra generated it; a trimmed or uploaded song cannot take it. Its own card shows the work, the live price from `beatra.models.list` (capability `music_video`), one call, its own `client_request_id`, that the song stays usable if the user stops, and that a short balance is relayed with the returned message and its top-up URL exactly, with a retry of the same ID only after the user says they have topped up; the 600-credit line and the top-up confirmation belong only to the video clip's admission card.
+For a song Beatra generated, offer a song video (MP4) as another option beside the generated clip, comparing the two live prices, when this account has the music tools: `beatra.music.edit` with `operation: "deliverable"` and `kind: "video_mp4"` makes a song video over its cover art, from the song as generated (not from the cut excerpt). Its `video_options.author` and `video_options.brand_text` carry only words the user gave. It needs the song exactly as Beatra generated it; a trimmed or uploaded song cannot take it. Its own card shows the work, the live price from `beatra.models.list` (capability `music_video`), one call, its own `client_request_id`, that the song stays usable if the user stops, and that a short balance is relayed with the returned message and its top-up URL exactly, with a retry of the same ID only after the user says they have topped up.
 
 ## Golden path
 
@@ -48,30 +48,34 @@ For a song Beatra generated, offer a song video (MP4) as another option beside t
    printf '%s' '{"prompt":"Album-cover keyframe of a neon-soaked night drive through rain, cinematic teal-and-magenta palette.","count":1,"client_request_id":"opaque-mv-cover-id"}' | python3 scripts/mcp_client.py call beatra.images.generate
    ```
 
-4. Select the route by visual control. Call `beatra.models.list` with the matching capability to confirm a current card admits every actual media fact, the driving-audio combination, and the selected video duration. Keep the model at `auto` unless the user chose a concrete eligible model. Write the smallest admitted whole-second `duration` at or above the real song length. Do not omit `duration` on `model=auto`. Any numeric estimate is provisional; the terminal task's `billing.net_charged_credits` is final.
-5. Show an admission card before any video `client_request_id` or `beatra.videos.generate` / `beatra.videos.animate` / `beatra.videos.interpolate` / `beatra.videos.generate_from_references` call: route and MCP tool name, live-card duration, resolution if set, aspect if set, provisional live estimate, the fact that the 600-credit signup gift usually cannot start this video, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Do not submit until the user confirms they have topped up or already have enough credits for this estimate.
-6. Freeze the exact route, audio, source images, reference media when used, prompt, selected duration, model behavior, and one opaque stable `client_request_id`; then submit exactly one video call. Invoke only the bundled `scripts/mcp_client.py`: the MCP tool name is the CLI argument and its arguments are JSON on standard input. For example, text plus driving audio:
+4. Select the route by visual control. Call `beatra.models.list` with the matching capability to confirm a current card admits every actual media fact, the song-audio combination, and the selected video duration. Keep the model at `auto` unless the user chose a concrete eligible model. Write the smallest admitted whole-second `duration` at or above the real song length. Do not omit `duration` on `model=auto`. Any numeric estimate is provisional; the terminal task's `billing.net_charged_credits` is final.
+5. Show an admission card before any video `client_request_id` or `beatra.videos.generate` / `beatra.videos.animate` / `beatra.videos.interpolate` / `beatra.videos.generate_from_references` call: route and MCP tool name, live-card duration, resolution if set, aspect if set, provisional live estimate, what the user keeps if they stop here, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Wait for explicit user approval of this card before minting the request ID or submitting (never ask the user to pre-confirm their balance before submitting).
+6. Freeze the exact route, audio, source images, reference media when used, prompt, selected duration, model behavior, and one opaque stable `client_request_id` kept in your notes; then submit exactly one video call. Invoke only the bundled `scripts/mcp_client.py`: the MCP tool name is the CLI argument and its arguments are JSON on standard input. For example, text plus compatible song audio:
 
    ```text
    printf '%s' '{"prompt":"A neon-soaked night drive through a rain-streaked city, reflections shimmering on the windshield, the beat syncing with passing streetlights, cinematic teal-and-magenta palette.","audio":{"type":"artifact","artifact_id":"art_song"},"duration":10,"client_request_id":"opaque-mv-generate-id"}' | python3 scripts/mcp_client.py call beatra.videos.generate
    ```
 
-   Strict cover art or portrait with driving audio:
+   Cover art or portrait paired with the song audio:
 
    ```text
-   printf '%s' '{"image":{"type":"artifact","artifact_id":"art_cover"},"prompt":"The cover art comes alive: light blooms across the frame, particles drift upward, the subject's eyes slowly open in time with the music.","driving_audio":{"type":"artifact","artifact_id":"art_song"},"duration":8,"client_request_id":"opaque-mv-animate-id"}' | python3 scripts/mcp_client.py call beatra.videos.animate
+   printf '%s' '{"references":[{"kind":"image","media":{"type":"artifact","artifact_id":"art_cover"}},{"kind":"audio","media":{"type":"artifact","artifact_id":"art_song"}}],"prompt":"The cover art in image 1 comes alive in time with audio 1: light blooms across the frame, particles drift upward, and the subject moves rhythmically with the song.","model":"auto","aspect_ratio":"1:1","generate_audio":true,"duration":8,"client_request_id":"opaque-mv-references-cover-id"}' | python3 scripts/mcp_client.py call beatra.videos.generate_from_references
    ```
 
-   Strict opening and ending art:
+   Visual-only strict opening frame (or strict opening and ending art):
 
    ```text
-   printf '%s' '{"first_frame":{"type":"artifact","artifact_id":"art_open"},"last_frame":{"type":"artifact","artifact_id":"art_end"},"prompt":"A surreal transition from a desolate moonlit shore to a vibrant sunrise festival, the energy building with the music.","driving_audio":{"type":"artifact","artifact_id":"art_song"},"duration":10,"client_request_id":"opaque-mv-interpolate-id"}' | python3 scripts/mcp_client.py call beatra.videos.interpolate
+   printf '%s' '{"image":{"type":"artifact","artifact_id":"art_cover"},"prompt":"The cover art comes alive: light blooms across the frame, particles drift upward, and the subject slowly turns toward the light.","model":"auto","duration":8,"client_request_id":"opaque-mv-animate-id"}' | python3 scripts/mcp_client.py call beatra.videos.animate
    ```
 
-   Audio as loose mood reference:
+   ```text
+   printf '%s' '{"first_frame":{"type":"artifact","artifact_id":"art_open"},"last_frame":{"type":"artifact","artifact_id":"art_end"},"prompt":"A surreal transition from a desolate moonlit shore to a vibrant sunrise festival, the energy building across the cut.","model":"auto","duration":10,"client_request_id":"opaque-mv-interpolate-id"}' | python3 scripts/mcp_client.py call beatra.videos.interpolate
+   ```
+
+   Multiple visual references guided by the song audio:
 
    ```text
-   printf '%s' '{"references":[{"kind":"audio","media":{"type":"artifact","artifact_id":"art_song"}},{"kind":"image","media":{"type":"artifact","artifact_id":"art_mood"}}],"prompt":"A dreamlike sequence of a dancer moving through shifting colored smoke, the visuals guided by the song's energy and the mood reference palette.","duration":10,"client_request_id":"opaque-mv-references-id"}' | python3 scripts/mcp_client.py call beatra.videos.generate_from_references
+   printf '%s' '{"references":[{"kind":"image","media":{"type":"artifact","artifact_id":"art_mood"}},{"kind":"audio","media":{"type":"artifact","artifact_id":"art_song"}}],"prompt":"A dreamlike sequence of a dancer moving through shifting colored smoke, guided by image 1 and the rhythm of audio 1.","model":"auto","aspect_ratio":"9:16","generate_audio":true,"duration":10,"client_request_id":"opaque-mv-references-id"}' | python3 scripts/mcp_client.py call beatra.videos.generate_from_references
    ```
 
    Do not configure, call, or use a host Beatra Connector. Do not use REST/OpenAPI fallback. Submit the chosen video tool exactly once.
@@ -79,7 +83,7 @@ For a song Beatra generated, offer a song video (MP4) as another option beside t
 
 ## Paid changes, recovery, and cancellation
 
-The section cut, the optional cover stage, the video stage, and the song video (MP4) are separate paid requests with distinct IDs. A changed music excerpt, visual direction, cover image, prompt, model, selected duration, aspect ratio, or video control is new logical paid work: create a new ID and show that stage's changed card; for the video clip, that is the admission card, with fresh top-up or balance confirmation. Never reuse an ID across changed arguments. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen ID only after the user says they have topped up.
+The section cut, the optional cover stage, the video stage, and the song video (MP4) are separate paid requests with distinct IDs. A changed music excerpt, visual direction, cover image, prompt, model, selected duration, aspect ratio, or video control is new logical paid work: create a new ID and show that stage's changed card; for the video clip, that is a new admission card and fresh user approval. Never reuse an ID across changed arguments. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen ID only after the user says they have topped up.
 
 If a create response is lost, retry only the identical frozen payload with the same stage ID. If a task ID is lost, call `beatra.tasks.list` for the relevant capability, inspect plausible candidates with `beatra.tasks.get`, and match them against that stage's private ledger before considering an identical retry. Queued and running are progress states, not failures. Recover the original stage before planning changed work; never duplicate a paid submission or guess its charge or refund.
 

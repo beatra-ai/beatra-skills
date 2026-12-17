@@ -88,7 +88,7 @@ Show a card before every paid call and wait. Each card has six fields:
    (`beatra.speech.prepare_script`), audio cleanup / loudness normalization
    (`beatra.audio.process`), narration (`beatra.speech.synthesize`), voice
    cloning (`beatra.voices.clone`), or an on-camera clip
-   (`beatra.videos.animate`).
+   (`beatra.videos.generate_from_references`).
 2. **Credits:** the live price just read from `beatra.models.list`, with the
    estimate from `lesson_kit.py estimate` (or free `beatra.speech.validate`
    preflight) for narration, never a remembered number.
@@ -122,7 +122,7 @@ and, as needed, `{"capability": "speech_script"}` before Smart Voice Director,
 `{"capability": "voice_clone"}` before a clone,
 `{"capability": "audio_voice_isolation"}` before `isolate_voice`,
 `{"capability": "audio_process"}` before `normalize_loudness`, or
-`{"capability": "image_to_video"}` before an on-camera clip. Call
+`{"capability": "reference_to_video"}` before an on-camera clip. Call
 `beatra.voices.preview`, `beatra.voices.update`, and `beatra.speech.validate`
 for free without a production card, and call `beatra.wallet.get` /
 `beatra.wallet.ledger` only when the user asks about remaining credits or
@@ -300,29 +300,34 @@ ends up in one voice. Tell the teacher and put those pages on the next card.
 ## On-camera clips
 
 Ask for one authorized landscape (16:9) photo of the teacher facing the
-camera: the clip keeps the photo's shape, so a portrait photo leaves bars
-beside the teacher in the 16:9 lesson. Read the live `image_to_video` card
-before writing an opening or closing script: note the longest duration it
-admits and its limits for the driving audio, and keep the script short
-enough that its narration fits both (10–20 seconds of speech usually does).
-Check that the card returns the clip with its sound (`output_audio`), since
-the render plays the clip's own audio track; when no current card does, say
+camera: pass `aspect_ratio: "16:9"` to match the 16:9 lesson, since a portrait
+photo would leave bars beside the teacher. Read the live `reference_to_video` card
+before writing an opening or closing script: note its single-clip audio reference limit (`reference_limits.audio_total_seconds`, currently 15 seconds) and its accepted audio MIME/size limits, and keep the script short
+enough that its narration fits both (10–15 seconds of speech usually does).
+Keep `generate_audio: true` so the returned clip includes its synchronized speech track, since
+the render plays the clip's own audio track; when no current card admits ordered `image` and `audio` references with `output.audio`, say
 so and make no clip.
 
 First run free `beatra.speech.validate` on the clip script (and check the
-live `image_to_video` card's maximum clip duration) so `estimated_duration_seconds`
-fits inside the avatar clip limit BEFORE paying to synthesize speech or animate
+live `reference_to_video` card's audio reference limit) so `estimated_duration_seconds`
+fits inside the avatar clip limit BEFORE paying to synthesize speech or render
 video. Then narrate the clip's script as its own request with a new opaque ID
 (card, submit, poll), upload or reuse the photo, confirm the photo and the
 narration's actual length and size fit the card, show the clip card, then
-submit `beatra.videos.animate` once:
+submit `beatra.videos.generate_from_references` once (and pass its finished task JSON to `lesson_kit.py clip`):
 
 ```json
 {
-  "image": {"type": "artifact", "artifact_id": "art_teacher"},
-  "driving_audio": {"type": "artifact", "artifact_id": "art_L01_intro_audio"},
-  "prompt": "A calm teacher speaking to camera with a steady eye line, restrained expression, and a stable frame.",
+  "references": [
+    {"kind": "image", "media": {"type": "artifact", "artifact_id": "art_teacher"}},
+    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "art_L01_intro_audio"}}
+  ],
+  "model": "auto",
+  "prompt": "The teacher in image 1 speaks audio 1 calmly to camera with natural lip sync, a steady eye line, restrained expression, and a stable frame.",
+  "aspect_ratio": "16:9",
+  "resolution": "720p",
   "duration": 15,
+  "generate_audio": true,
   "client_request_id": "opaque-course-L01-intro"
 }
 ```

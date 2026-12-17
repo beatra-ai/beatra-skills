@@ -62,14 +62,15 @@ Safe defaults:
 - one 16:9 2K listing hero still (`model: "auto"`, `count: 1`);
 - one walkaround speech track, `model: "auto"` unless the dealer chose
   a concrete compatible speech model;
-- one 2–15s walkaround clip with the still as the strict first frame
-  and `driving_audio` required. Omit `aspect_ratio`. Keep
+- one 2–15s walkaround clip via `beatra.videos.generate_from_references`
+  with ordered `image` still + `audio` speech `references`, `generate_audio: true`,
+  and `aspect_ratio: "16:9"` matching the 16:9 listing hero still. Keep
   `model: "auto"` unless the dealer chose a concrete eligible
-  driving-audio card. Never silently swap the model.
+  `reference_to_video` card. Never silently swap the model.
 
 Before setting a concrete still, speech, or video model, canvas,
 format, duration, or price, read the current `beatra.models.list`
-cards for `text_to_image`, `text_to_speech`, and `image_to_video` (plus
+cards for `text_to_image`, `text_to_speech`, and `reference_to_video` (plus
 `{"capability": "speech_script"}` when using Smart Voice Director for
 spoken pacing). Filter ready voices with `beatra.voices.list` (bilingual
 `search` and `supports_direction`, `supports_emotion`,
@@ -127,19 +128,19 @@ play the real audio when the host can do so. A script preview is not
 an audio review.
 
 After that lead is accepted, refresh the current `beatra.models.list`
-card for `image_to_video`. Admit the actual still and audio against a
-card that accepts `[image, driving_audio]`. Compare every still and
+card for `reference_to_video`. Admit the actual still and audio against a
+card whose `reference_limits` accepts ordered `image` and `audio` references (`audio_total_seconds`, currently 15 seconds). Compare every still and
 audio fact with advertised constraints. Choose the smallest supported
 integer duration in the 2–15s range that is at least the actual speech
 length. Do not add silence to force a match. Lead acceptance is not
 video approval.
 
-Then show a fresh six-field animate card and wait:
+Then show a fresh six-field video card and wait:
 
-1. Work — one walkaround clip for this named car, an animate call
-   (`beatra.videos.animate`) with the accepted still as the first
-   frame and the accepted speech as `driving_audio`.
-2. Credits — the live `image_to_video` price just read. Do not reuse a
+1. Work — one walkaround clip for this named car, a reference-video call
+   (`beatra.videos.generate_from_references`) with ordered `image` hero still
+   and `audio` walkaround speech `references`, `aspect_ratio: "16:9"`, and `generate_audio: true`.
+2. Credits — the live `reference_to_video` price just read. Do not reuse a
    remembered number.
 3. Count — one paid call for this car. Do not stitch. Do not batch
    remaining stock into this submit.
@@ -150,7 +151,7 @@ Then show a fresh six-field animate card and wait:
    top-up URL exactly. Do not retry until the dealer says they have
    topped up.
 
-After the dealer approves that card, submit `beatra.videos.animate`
+After the dealer approves that card, submit `beatra.videos.generate_from_references`
 once.
 
 Remaining named cars are a later pack. Show a fresh six-field pack
@@ -209,7 +210,7 @@ python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 ```json
-{"capability": "image_to_video"}
+{"capability": "reference_to_video"}
 ```
 
 ```bash
@@ -245,7 +246,7 @@ printf '%s' '{"voice":"voice_selected","input":"The speakable walkaround with ve
 ```
 
 ```text
-printf '%s' '{"image":{"type":"artifact","artifact_id":"art_listing_still"},"driving_audio":{"type":"artifact","artifact_id":"art_walkaround_speech"},"prompt":"A restrained walkaround hold on this listing still. Keep the car identity stable. Do not add unstated mileage or accident claims.","duration":8,"client_request_id":"opaque-used-car-video-01"}' | python3 scripts/mcp_client.py call beatra.videos.animate
+printf '%s' '{"references":[{"kind":"image","media":{"type":"artifact","artifact_id":"art_listing_still"}},{"kind":"audio","media":{"type":"artifact","artifact_id":"art_walkaround_speech"}}],"model":"auto","prompt":"A restrained walkaround hold on the listing car in image 1 synchronized to audio 1. Keep the car identity stable. Do not add unstated mileage or accident claims.","aspect_ratio":"16:9","resolution":"720p","duration":8,"generate_audio":true,"client_request_id":"opaque-used-car-video-01"}' | python3 scripts/mcp_client.py call beatra.videos.generate_from_references
 ```
 
 Do not configure or call a host Beatra Connector, and do not use

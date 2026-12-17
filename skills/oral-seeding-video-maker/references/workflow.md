@@ -14,7 +14,7 @@ Do not configure or call a host Beatra Connector. Do not fall back to REST or Op
 
 Select the pattern per [choosing the pattern](script-patterns.md) and write the shot list per [writing the spoken lines](spoken-lines.md). Discover voices with `beatra.voices.list` (bilingual `search` plus `supports_direction`, `supports_emotion`, `supports_performance_tags`, and `supports_context`, inspecting the 11 `capabilities.*` fields), and optionally play a free cached audition sample with `beatra.voices.preview` (`{"voice_id": "..."}`).
 
-Read the live cards with `beatra.models.list` for `text_to_image`, `text_to_speech`, and `image_to_video`, plus `speech_script` when planning Smart Voice Director (`beatra.speech.prepare_script`), `text_to_music` when a bed was requested, and `audio_process` when the bed will be trimmed, faded, or loudness-normalized. The image card admits the canvas and count; the speech card admits the selected voice, language, and output format; the video card admits the returned image and narration pair.
+Read the live cards with `beatra.models.list` for `text_to_image`, `text_to_speech`, and `reference_to_video`, plus `speech_script` when planning Smart Voice Director (`beatra.speech.prepare_script`), `text_to_music` when a bed was requested, and `audio_process` when the bed will be trimmed, faded, or loudness-normalized. The image card admits the canvas and count; the speech card admits the selected voice, language, and output format; the video card admits the returned image and narration pair.
 
 From `beatra.voices.list`, freeze one `status: ready` opaque voice ID together with its current supported languages, 11 `capabilities.*` flags, and compatible models. Use the live text-to-speech card to confirm the requested BCP-47 language, model behaviour, output format, and current weighted-character price, then run free `beatra.speech.validate` on the approved spoken script to confirm `valid`, `weighted_characters`, live `price_credits`, and `estimated_duration_seconds` fit inside the 12-second target (15-second max ceiling).
 
@@ -22,11 +22,7 @@ Everything in this stage (`voices.list`, `voices.preview`, `models.list`, `speec
 
 ## Selecting the video model
 
-This route has one hard requirement that is easy to miss: **the model must accept supplied narration.**
-
-Read the current `image_to_video` cards and keep only models whose `input_combinations` admits `[image, driving_audio]`. Most models on this capability do not. Several that do not would accept an explicit `aspect_ratio` — which is why it is tempting to choose one and why doing so silently discards the narration.
-
-Do not leave selection to `model: "auto"` on this route. Select a model whose live card admits the combination, and pass it explicitly. Also read that model's `duration` behaviour; current cards advertise `supports_auto: false`, so an explicit integer duration is always required.
+Read the current `reference_to_video` cards and confirm `reference_limits` admits ordered `image` and `audio` references (`audio_requires_image_or_video: true`, `audio_total_seconds`, currently 15 seconds). Keep `model: "auto"` unless the user explicitly asked for a concrete eligible model, pass `generate_audio: true` and `aspect_ratio: "9:16"` matching the opening frame, and pass an explicit integer `duration` (`supports_auto: false`).
 
 For images and speech, omit `model` unless the user asked for a specific one.
 
@@ -116,32 +112,37 @@ Re-admit against the current card before continuing:
 2. the smallest integer second at or above the real duration is within the model's supported durations;
 3. audio size within the card's `max_size_bytes`;
 4. audio MIME accepted by the card;
-5. the card still admits `[image, driving_audio]`.
+5. the `reference_to_video` card still admits ordered `image` and `audio` `references` within `reference_limits`.
 
 Any failure stops here. Shortening an over-long narration and synthesizing again costs the cheapest call; discovering the same problem after the video call costs the most expensive one.
 
 ## Approval gate 2 — the shoot
 
-Show an admission card before any video `client_request_id` or `beatra.videos.animate` call: route `image_to_video`, tool `beatra.videos.animate`, approved opening frame and narration, motion direction, selected model, audio-led duration, resolution if set, provisional live estimate, whether any `free_first_video` offer on the live card applies (welcome signup credits alone usually cannot start a paid video call), and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Approved frames or narration do not authorize the video. Do not submit until the user confirms they have topped up or already have enough credits for this estimate. Then freeze them under a new stable `client_request_id`.
+Show an admission card before any video `client_request_id` or `beatra.videos.generate_from_references` call: route `reference_to_video`, tool `beatra.videos.generate_from_references`, approved opening frame and narration, motion direction, `model` (`"auto"` unless explicitly requested), `aspect_ratio` (`"9:16"`), audio-led duration, resolution if set, provisional live estimate, whether any `free_first_video` offer on the live card applies, what the user keeps if they stop here, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Approved frames or narration do not authorize the video. Wait for explicit user approval of this card (never ask the user to pre-confirm their balance before submitting), then freeze the payload under a new stable `client_request_id` kept in your notes.
 
 ## The shoot — one paid call
 
 ```json
 {
-  "image": { "type": "artifact", "artifact_id": "art_opening_frame" },
-  "driving_audio": { "type": "artifact", "artifact_id": "art_narration" },
-  "model": "the model selected above",
-  "prompt": "A steady hold on the subject with natural light and unhurried motion.",
+  "references": [
+    { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_opening_frame" } },
+    { "kind": "audio", "media": { "type": "artifact", "artifact_id": "art_narration" } }
+  ],
+  "model": "auto",
+  "prompt": "A steady hold on the subject in image 1 with natural light and unhurried motion, synchronized to the narration in audio 1.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 13,
+  "generate_audio": true,
   "client_request_id": "opaque-video-id"
 }
 ```
 
-Omit `aspect_ratio`. The frame governs it, and the narration-capable models do not accept it.
+Set `aspect_ratio` explicitly to match the approved frame (`"9:16"`) and keep `generate_audio: true` so the narration renders in the clip.
 
 Set `duration` to the smallest integer second at or above the real narration length. Smaller truncates the last words; larger leaves a silent hold at the end. A fractional narration always leaves the shortest unavoidable tail — mention it and check the ending after delivery.
 
-Submit `beatra.videos.animate` exactly once.
+Submit `beatra.videos.generate_from_references` exactly once.
 
 ## Delivering and reviewing
 
@@ -171,7 +172,7 @@ Each paid artifact stands alone. Redoing one never means regenerating the others
 | The narration is too long or mispronounced | Tighten spoken copy, verify with free `speech.validate`, run optional `speech.prepare_script` (48h voice/model switch on identical script free), then `speech.synthesize` | The frames and the bed |
 | The bed needs cutting/fading/loudness adjustment (track itself works) | `audio.process` (`trim`/`fade`/`normalize_loudness`, new paid card) | The generated bed, frames, narration, clip |
 | The bed itself is wrong | `music.generate` (plus new `audio.process` if finishing) | Everything else |
-| The video is not right | `videos.animate` | The frames, the narration, the bed |
+| The video is not right | `videos.generate_from_references` | The frames, the narration, the bed |
 | The canvas ratio must change | Everything visual | The narration and the bed |
 | The pattern was the wrong choice | The shot list, free | Nothing paid yet, if caught before gate 1 |
 
@@ -193,6 +194,6 @@ Stop, say what is missing, and propose the smallest fix when:
 - a claim the user wants stated has not been supplied and the beat cannot be written around it;
 - a media fact cannot be established, or fails the live card;
 - the narration is shorter than the card minimum, or longer than the longest video that can contain it;
-- no available model admits `[image, driving_audio]`.
+- no available `reference_to_video` model admits ordered `image` and `audio` `references` within `reference_limits`.
 
 Do not guess a value, substitute a default silently, or submit to find out.

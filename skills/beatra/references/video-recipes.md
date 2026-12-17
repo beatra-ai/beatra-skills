@@ -56,10 +56,7 @@ Call `beatra.videos.animate`:
 }
 ```
 
-Decide `aspect_ratio` by step 5 of the presenter recipe below. The same rule
-governs this route, and on this route nothing else protects you from it: it is
-the difference between a clip in the opening frame's shape and one in a model's
-own default.
+Decide `aspect_ratio` from the live `image_to_video` card: when the card advertises an `aspect_ratios` list, pass the frame's ratio explicitly; when it advertises no such list, omit `aspect_ratio` so the source frame governs.
 
 Optional controls narrow the field before they do anything else. `duration:
 "auto"` and `return_last_frame` are each admitted by only part of the catalogue,
@@ -67,35 +64,37 @@ so adding either changes which models `auto` may select, and therefore which
 shape rule applies to the request you just changed. Add them only when the live
 card lists them for the model you want, and re-read the shape rule when you do.
 
-Add `driving_audio` only when discovery says the selected model supports that input.
+When supplied speech or singing audio must drive a portrait or still image, route to `beatra.videos.generate_from_references` below instead of passing audio on `animate`.
 
 ## Speak a portrait: presenter and digital-human clips
 
-A talking presenter, spoken delivery, or digital-human clip is not a separate
-tool. It is `beatra.videos.animate` with a portrait as `image` and narration as
-`driving_audio`, which makes the request audio-led: the audio decides the
-duration. Order matters, because the video route constrains the audio you are
-about to pay for.
+A talking presenter, spoken delivery, or digital-human clip uses
+`beatra.videos.generate_from_references` (`{"capability":"reference_to_video"}`)
+with `model: "auto"`, the portrait as `references[0]` (`kind: "image"`), the
+narration as `references[1]` (`kind: "audio"`), `generate_audio: true`, explicit
+`aspect_ratio` matching the portrait, and an audio-led integer `duration`. Order
+matters, because the reference-video route constrains the audio you are about to
+pay for.
 
 1. Before any paid speech, call `beatra.models.list` with
-   `{"capability":"image_to_video"}` and confirm a current card admits
-   `[image, driving_audio]`. Compare the portrait's actual MIME type, width and
-   height, aspect ratio, byte size, and alpha-channel presence against every
-   advertised image constraint. A transparent PNG is a common headshot and a
-   common rejection.
+   `{"capability":"reference_to_video"}` and confirm a current card admits
+   ordered `image` and `audio` `references` (`reference_limits`). Compare the
+   portrait's actual MIME type, width and height, aspect ratio, byte size, and
+   alpha-channel presence against every advertised image constraint. A
+   transparent PNG is a common headshot and a common rejection.
 2. Pick an output format both cards accept. A format the speech card offers is
    not automatically one the video card admits, so read both before
    synthesizing. If the user asked for a format the video route rejects, say so
    before any paid call and let them choose; never switch it silently. Check
-   length before you pay, not after. The driving-audio constraint and the
-   admitted video durations are different limits, and the audio one is the
-   looser of the two, so a script can be admissible as audio and still have no
-   video duration that contains it. Estimate the spoken length of the script and
-   confirm the route admits a duration at or above it. If it does not, shorten
-   the script or split the delivery before synthesizing. Both free card reads
-   are done by this point, so put every conflict they found — format, spoken
-   length, and portrait fit — to the user in one message rather than one at a
-   time.
+   length before you pay, not after: read the card's `audio_total_seconds` limit
+   (such as `15` seconds per clip) and admitted `duration` range. Estimate the
+   spoken length with free `beatra.speech.validate` and confirm a single clip
+   can contain it; if the script runs longer, split at full sentence boundaries
+   into parts that each fit and join the resulting clips with
+   `beatra.videos.compose` (`keep_audio: true`, `<= 12` clips, `<= 120` seconds).
+   Both free card reads are done by this point, so put every conflict they found
+   — format, spoken length, and portrait fit — to the user in one message rather
+   than one at a time.
 3. Synthesize with `beatra.speech.synthesize`, then read the returned audio's
    actual duration, MIME type, and size rather than the requested ones. Hand
    the user the audio with those real facts and a chance to reject it before the
@@ -103,37 +102,35 @@ about to pay for.
    host cannot play the file, and do not block on a review it cannot render.
    The whole-job card shown before this step already covers the video; if the
    user rejects the narration, stop before the video call.
-4. Re-read the `image_to_video` cards against those real audio facts, and
+4. Re-read the `reference_to_video` cards against those real audio facts, and
    re-check the portrait facts against the current card at the same time. The audio
-   must clear the live minimum and must fit a duration the route can contain.
-   Take the smallest admitted duration at or above the actual speech length so
-   no words are cut, and do not pad with silence. A fractional narration can
-   leave a short held tail, so disclose it and inspect the ending.
-5. Decide `aspect_ratio` from the card, not from a rule. On `image_to_video`,
-   most models derive the output shape from the frame and reject an explicit
-   `aspect_ratio` outright. A few take the shape from the request instead and
-   fall back to their own default when it is omitted, so a portrait handed to
-   one of those comes back in that default rather than in its own shape. The
-   card discriminates: when it advertises an `aspect_ratios` list, that model
-   decides the shape and you must say what you want; when it advertises no such
-   list, omit `aspect_ratio` and the frame governs. For a strict output shape on
-   a listing model, pass an explicit supported ratio — read
-   [video controls](video-controls.md) for what `adaptive` does and does not
-   promise before reaching for it — and read the returned `videos[].width` and
-   `videos[].height` back rather than assuming them; both are best-effort, so a
-   missing value is unknown rather than a failure. Do not read a published default aspect ratio as evidence
-   of either behaviour; models that ignore it publish one too. When the
-   destination needs a shape the frame does not have, obtain a first frame
-   already composed for it.
+   must clear the live minimum and fit within `reference_limits.audio_total_seconds`
+   and an admitted output `duration` (including any `source_plus_output_max_seconds`
+   rule on the live card). Take the smallest admitted integer `duration` at or
+   above `ceil(speech_duration_seconds)` so no words are cut, and do not pad
+   with silence. A fractional narration can leave a short held tail, so disclose
+   it and trim each clip's `end` to the real speech length when composing.
+5. Set `aspect_ratio` explicitly on `reference_to_video` to match the portrait's
+   framing (`"9:16"`, `"16:9"`, `"1:1"`, `"3:4"`, or `"4:3"`; stick to `"9:16"`,
+   `"16:9"`, `"1:1"`, or `"3:4"` whenever `beatra.videos.compose` will join
+   clips), and keep `generate_audio: true` so the spoken track renders in the
+   output MP4. When the destination needs a shape the portrait does not have,
+   reframe or obtain a portrait composed for that shape first.
 
-Call `beatra.videos.animate`:
+Call `beatra.videos.generate_from_references`:
 
 ```json
 {
-  "image": { "type": "artifact", "artifact_id": "art_portrait" },
-  "driving_audio": { "type": "artifact", "artifact_id": "art_speech" },
-  "prompt": "A restrained presenter delivery with steady eye line and a stable camera",
+  "prompt": "The presenter in image 1 addresses the camera directly and speaks the exact narration in audio 1 with natural lip sync, steady eye line, restrained head motion, and a stable camera and background.",
+  "model": "auto",
+  "references": [
+    { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_portrait" } },
+    { "kind": "audio", "media": { "type": "artifact", "artifact_id": "art_speech" } }
+  ],
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 8,
+  "generate_audio": true,
   "client_request_id": "vid-presenter-opaque-1"
 }
 ```
@@ -186,6 +183,7 @@ Call `beatra.videos.generate_from_references`:
   "resolution": "720p",
   "aspect_ratio": "adaptive",
   "duration": 6,
+  "generate_audio": true,
   "client_request_id": "vid-refs-opaque-1"
 }
 ```

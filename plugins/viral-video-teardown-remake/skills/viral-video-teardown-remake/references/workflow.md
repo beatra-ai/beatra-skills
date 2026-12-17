@@ -51,7 +51,7 @@ Once those confirmed reads finish — or once the user has supplied screenshots,
 
 Produce the teardown from whatever reference material is now in hand — the confirmed `beatra.videos.understand` / `beatra.audio.transcribe` reads if they ran, or the screenshots, transcript, or account the user gave instead — per [reading the reference](teardown.md). Rewrite it onto the user's subject and produce the shot list per [rewriting onto your subject](remake-plan.md). Browse preset voices with `beatra.voices.list` and audition candidates free with `beatra.voices.preview` (`{"voice_id": "<id>"}`).
 
-Read the live cards with `beatra.models.list` for `text_to_image` and `text_to_speech` — plus `speech_script` if using **Smart Voice Director**, `audio_voice_isolation` if cleaning a noisy clone sample, and `audio_process` if normalizing or trimming final audio: the image card admits the canvas and count, the speech card admits the selected voice, language, and output format. Also read the live card for whichever video capability the shoot call will actually use — `image_to_video` for `beatra.videos.animate`, `frames_to_video` for `beatra.videos.interpolate`, `reference_to_video` for `beatra.videos.generate_from_references` on a segmented rebuild's unit built from ordered references, or `video_extend` when a shot must be continued past the unit ceiling — since that is the card whose admitted input combination and supported duration actually govern this route's video call, not any other capability's.
+Read the live cards with `beatra.models.list` for `text_to_image` and `text_to_speech` — plus `speech_script` if using **Smart Voice Director**, `audio_voice_isolation` if cleaning a noisy clone sample, and `audio_process` if normalizing or trimming final audio: the image card admits the canvas and count, the speech card admits the selected voice, language, and output format. Also read the live card for whichever video capability the shoot call will actually use — `reference_to_video` for `beatra.videos.generate_from_references` on a single continuous audio-led take or on a segmented rebuild's unit built from ordered references, `image_to_video` for `beatra.videos.animate` on a silent segmented unit with one opening frame, `frames_to_video` for `beatra.videos.interpolate` on a silent segmented unit with first and last frames locked, or `video_extend` when a shot must be continued past the unit ceiling — since that is the card whose admitted input combination, audio reference ceiling, and supported duration actually govern this route's video call.
 
 From `beatra.voices.list`, freeze one `status: ready` opaque voice ID together with its current supported languages and compatible models. Use `beatra.speech.validate` (free preflight) and the live text-to-speech card to confirm the requested BCP-47 language, model behaviour, output format, `estimated_duration_seconds`, and current weighted-character price.
 
@@ -61,17 +61,11 @@ Everything in this stage is free and revisable. The shot list is approved here, 
 
 ## Selecting the video model
 
-For a single continuous take, this route has one hard requirement that is easy to miss: **the model must accept supplied narration.**
+For a single continuous take, the clip must carry the supplied narration, so route it to `beatra.videos.generate_from_references` (`{"capability": "reference_to_video"}`) with `model: "auto"` (unless the user explicitly selected a concrete eligible model).
 
-Which capability's cards you read follows from which call the take actually makes, and there are two of them: `image_to_video` when the call is `beatra.videos.animate`, whose request carries a first-frame `image` and an optional `driving_audio`; `frames_to_video` when it is `beatra.videos.interpolate`, whose request carries a required `last_frame`, an optional `first_frame`, and an optional `driving_audio`. Read that capability's current cards and keep only models whose `input_combinations` admits the narration **alongside whichever frames that call supplies** — `driving_audio` together with `image` on an `image_to_video` card, `driving_audio` together with the first-frame-and-last-frame pairing the card advertises on a `frames_to_video` card. Do not test against one fixed combination literal: a `frames_to_video` card never advertises `[image, driving_audio]`, and matching on that string alone would rule out every model on a capability this route legitimately runs on, leaving the `beatra.videos.interpolate` path with no model it can select.
+Read the current `reference_to_video` cards and verify `reference_limits` admits ordered `image` and `audio` references (`audio_requires_image_or_video: true`, `audio_total_seconds` currently 15 seconds) plus `generate_audio: true`, an explicit `aspect_ratio` matching the approved canvas (default `"9:16"`), and an integer `duration` (within `source_plus_output_max_seconds` when advertised) that contains the entire narration. Because `reference_to_video` accepts multiple ordered `image` references alongside `audio`, it can carry both opening/closing visual frames and subject/product reference images while `model: "auto"` routes directly to the primary reference-video model.
 
-Most models on either capability do not admit the narration at all. Several that do not would accept an explicit `aspect_ratio` — which is why it is tempting to choose one and why doing so silently discards the narration.
-
-`beatra.videos.generate_from_references` is not a third option here. Its capability, `reference_to_video`, takes a prompt and an ordered `references` list and has no driving-audio field at all, and an unrecognised field is dropped rather than refused — so it never carries a single continuous take, whatever locks the mode engages. A subject or product lock on this route is satisfied in the reference frame the call animates instead, per [rewriting onto your subject](remake-plan.md).
-
-Do not leave selection to `model: "auto"` on this route. Select a model whose live card admits that combination, and pass it explicitly. Also read that model's `duration` behaviour on the live card rather than assuming it — every card seen so far that admits supplied narration has also advertised `supports_auto: false`, so treat an explicit integer duration as the default expectation, but confirm that against the card in hand each time rather than skipping the check.
-
-Under a segmented rebuild, no unit's generation call carries the narration as input at all — the single continuous track is delivered separately, and the user aligns it in their own editor from the edit list's timecodes, per [three rebuild routes](rebuild-routes.md) — so the narration requirement above does not narrow which model a unit can use, and `reference_to_video` is open to a unit that needs several ordered references to hold an identity steady. Still select each unit's model explicitly rather than `auto`, read the card for whichever capability that unit's own call uses, and read its `duration` behaviour before committing to it.
+Under a segmented rebuild, no unit's generation call carries the narration as input at all — the single continuous track is delivered separately, and the user aligns it in their own editor from the edit list's timecodes, per [three rebuild routes](rebuild-routes.md). Keep `model: "auto"` unless the user chose a concrete eligible model, read the card for whichever capability each unit's own call uses (`image_to_video`, `frames_to_video`, `reference_to_video`, or `video_extend`), and read its `duration` and `aspect_ratio` rules before committing to it.
 
 For images and speech, omit `model` unless the user asked for a specific one.
 
@@ -153,7 +147,7 @@ Re-admit against the current card before continuing. For a single continuous tak
 2. the smallest integer second at or above the real narration duration is within the selected live model card's supported durations;
 3. audio size within the card's `max_size_bytes`;
 4. audio MIME accepted by the card;
-5. the card still admits the narration alongside whichever frames this take's call supplies — `driving_audio` with `image` when the call is `beatra.videos.animate`, or `driving_audio` with the card's own first-frame-and-last-frame pairing when it is `beatra.videos.interpolate`. Re-admit against the combination that call actually sends, not against one fixed literal.
+5. the `reference_to_video` card still admits the ordered `image` reference(s) plus the `audio` narration reference within `reference_limits` (including `audio_total_seconds` and any `source_plus_output_max_seconds` ceiling).
 
 Any failure stops here, and check 2 in particular stops here rather than resolving itself later. There is no clamp: a narration that overran the ceiling is fixed by cutting the spoken fields and synthesizing again, never by sending a shorter duration and letting the clip end mid-sentence. Re-synthesizing costs the cheapest call; discovering the same problem after the video call costs the most expensive one, and truncating quietly costs the user a clip they paid for and cannot use.
 
@@ -161,61 +155,56 @@ Under a segmented rebuild, checks 1, 2, and 5 do not apply — no unit's call ta
 
 ## Approval gate 2 — the shoot
 
-Show an admission card before any video `client_request_id` or generation call runs: the video capability this call actually uses — `image_to_video` for `beatra.videos.animate`, `frames_to_video` for `beatra.videos.interpolate`, `reference_to_video` for `beatra.videos.generate_from_references` on a segmented rebuild's unit built from ordered references, or `video_extend` for `beatra.videos.extend` when a single shot continues past the unit ceiling — the call this route makes, once for a single continuous take, or once per unit for a segmented rebuild, per [three rebuild routes](rebuild-routes.md) — the approved reference frame or frames (or that unit's ordered reference list, when it is built from one) and the narration, motion direction, selected model, the duration — audio-led for a single continuous take, or each unit's own table-derived duration for a segmented rebuild — resolution if set, the provisional live estimate for the whole run, that the approved frames and narration stay theirs if they stop here, and what happens if the balance is short: the call that meets it returns `insufficient_balance` with the official message and top-up link, relayed unchanged; finished units are delivered, and the unfinished ones resume under their original request IDs only after the user says they have topped up. For a segmented rebuild of more than three units, read `beatra.wallet.get` once just before the card and say how much of the run the current balance covers. Planning, comparison, or “make the clip” is not approval. Approved frames or narration do not authorize the video. Do not submit until the user approves this card. Then freeze them under a new stable `client_request_id` — one per unit when the route splits into more than one — kept in your own notes and never shown to the user.
+Show an admission card before any video `client_request_id` or generation call runs: the video capability this call actually uses — `reference_to_video` for `beatra.videos.generate_from_references` on a single continuous audio-led take or on a segmented rebuild's unit built from ordered references, `image_to_video` for `beatra.videos.animate`, `frames_to_video` for `beatra.videos.interpolate`, or `video_extend` for `beatra.videos.extend` when a single shot continues past the unit ceiling — the call this route makes, once for a single continuous take, or once per unit for a segmented rebuild, per [three rebuild routes](rebuild-routes.md) — the approved reference frame or frames (or that unit's ordered reference list) and the narration, motion direction, `model` (`"auto"` unless the user selected a concrete eligible model), the duration — audio-led for a single continuous take, or each unit's own table-derived duration for a segmented rebuild — resolution if set, the provisional live estimate for the whole run, that the approved frames and narration stay theirs if they stop here, and what happens if the balance is short: the call that meets it returns `insufficient_balance` with the official message and top-up link, relayed unchanged; finished units are delivered, and the unfinished ones resume under their original request IDs only after the user says they have topped up. For a segmented rebuild of more than three units, read `beatra.wallet.get` once just before the card and say how much of the run the current balance covers. Planning, comparison, or “make the clip” is not approval. Approved frames or narration do not authorize the video. Do not submit until the user approves this card. Then freeze them under a new stable `client_request_id` — one per unit when the route splits into more than one — kept in your own notes and never shown to the user.
 
 ## The shoot — one paid call per unit
 
-A single continuous take is one unit and one call. A segmented rebuild repeats this call once per unit in the sequence, each with its own reference frame; continuity across units inside one scene carries the previous unit's last frame into this unit as its own first frame, via `beatra.videos.animate` — the next unit only ever inherits one frame, never two, so `beatra.videos.interpolate` does not apply there, per [three rebuild routes](rebuild-routes.md).
+A single continuous take is one unit and one `beatra.videos.generate_from_references` call (`model: "auto"`, ordered `image` reference(s) followed by `audio` narration, `generate_audio: true`, explicit `aspect_ratio`). A segmented rebuild repeats one silent call per unit in the sequence, each with its own reference frame; continuity across units inside one scene carries the previous unit's last frame into this unit as its own first frame via `beatra.videos.animate`, per [three rebuild routes](rebuild-routes.md).
 
-Use `beatra.videos.animate` whenever the unit has only a first frame — its own opening reference frame, or the previous unit's last frame carried forward. A single continuous take sends the narration; a segmented unit does not:
+For a single continuous audio-led take, call `beatra.videos.generate_from_references`:
 
 ```json
 {
-  "image": { "type": "artifact", "artifact_id": "art_reference_frame" },
-  "driving_audio": { "type": "artifact", "artifact_id": "art_narration" },
-  "model": "the model selected above",
-  "prompt": "The motion direction carried from the reference's presentation layer.",
+  "references": [
+    { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_reference_frame" } },
+    { "kind": "audio", "media": { "type": "artifact", "artifact_id": "art_narration" } }
+  ],
+  "model": "auto",
+  "prompt": "The subject in image 1 delivers the narration in audio 1 with natural motion direction carried from the reference's presentation layer.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 13,
+  "generate_audio": true,
   "client_request_id": "opaque-video-id"
 }
 ```
+
+On a segmented rebuild (no narration inside the video call), use `beatra.videos.animate` whenever the unit has only a first frame — its own opening reference frame, or the previous unit's last frame carried forward:
 
 ```json
 {
   "image": { "type": "artifact", "artifact_id": "art_previous_last_frame" },
-  "model": "the model selected above",
+  "model": "auto",
   "prompt": "The motion direction carried from the reference's presentation layer.",
   "duration": 8,
   "client_request_id": "opaque-video-id"
 }
 ```
 
-Use `beatra.videos.interpolate` only when the unit genuinely has both a first frame and a required last frame locked. Its payload takes `first_frame` (optional) and `last_frame` (required) — never `image`. Same split: narration rides only on a single continuous take:
+On a segmented rebuild, use `beatra.videos.interpolate` only when the unit genuinely has both a first frame and a required last frame locked (`first_frame` optional, `last_frame` required — never `image`):
 
 ```json
 {
   "first_frame": { "type": "artifact", "artifact_id": "art_first_frame" },
   "last_frame": { "type": "artifact", "artifact_id": "art_last_frame" },
-  "driving_audio": { "type": "artifact", "artifact_id": "art_narration" },
-  "model": "the model selected above",
-  "prompt": "The motion direction carried from the reference's presentation layer.",
-  "duration": 13,
-  "client_request_id": "opaque-video-id"
-}
-```
-
-```json
-{
-  "first_frame": { "type": "artifact", "artifact_id": "art_first_frame" },
-  "last_frame": { "type": "artifact", "artifact_id": "art_last_frame" },
-  "model": "the model selected above",
+  "model": "auto",
   "prompt": "The motion direction carried from the reference's presentation layer.",
   "duration": 8,
   "client_request_id": "opaque-video-id"
 }
 ```
 
-Use `beatra.videos.generate_from_references` instead of either — **on a segmented rebuild only** — for a unit that needs several ordered references to hold a subject or product identity steady. Its payload takes an ordered `references` list, never `image` or a `first_frame`/`last_frame` pair, and it has no `driving_audio` field at all. That is exactly why it fits a segmented rebuild, whose unit calls carry no narration, and why it never runs on a single continuous take, which is audio-led: there the lock is satisfied in the reference frame that `beatra.videos.animate` or `beatra.videos.interpolate` animates, per [rewriting onto your subject](remake-plan.md). The payload for such a unit:
+On a segmented rebuild, use `beatra.videos.generate_from_references` (with `kind: "image"` items only) for a unit that needs several ordered image references to hold a subject or product identity steady:
 
 ```json
 {
@@ -223,18 +212,19 @@ Use `beatra.videos.generate_from_references` instead of either — **on a segmen
     { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_subject_reference" } },
     { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_reference_frame" } }
   ],
-  "model": "the model selected above",
+  "model": "auto",
   "prompt": "The motion direction carried from the reference's presentation layer.",
-  "duration": 13,
+  "aspect_ratio": "9:16",
+  "duration": 8,
   "client_request_id": "opaque-video-id"
 }
 ```
 
-For a single continuous take, omit `aspect_ratio` from whichever of the two calls runs: the frame governs it, and on today's live cards the models that admit supplied narration do not also admit `aspect_ratio` — check that against the selected live card rather than assuming it holds for every model. Under a segmented rebuild, no unit call carries the narration as `driving_audio`, so read the selected unit model's own live card for whether it accepts or requires `aspect_ratio`, and pass it only if the card admits it.
+For a single continuous take on `reference_to_video`, pass `aspect_ratio` explicitly matching the approved canvas (default `"9:16"`) and keep `generate_audio: true`. Under a segmented rebuild, read each selected unit capability's live card for whether it accepts or requires `aspect_ratio` (passing `"9:16"` on `reference_to_video` and omitting it on source-derived `animate` / `interpolate` cards unless the card requires it).
 
 For a single continuous take, set `duration` to the smallest integer second at or above the real narration length. Anything smaller truncates the last words, so never round down and never lower the value to reach the ceiling — a narration that does not fit was already caught at the review point and sent back for a re-synthesis. Anything larger leaves a silent hold at the end. The value passed must be a duration supported by the selected live model card; the run stops rather than trimming the narration to reach the card's ceiling. A fractional narration always leaves the shortest unavoidable tail — mention it and check the ending after delivery. Under a segmented rebuild, each unit's `duration` instead follows its own slice of table 3's timing, per [three rebuild routes](rebuild-routes.md); the single narration track is delivered separately, not split into the per-unit call, and the user aligns it in their own editor from the edit list's timecodes.
 
-Submit the call for this unit exactly once — `beatra.videos.animate` when only a first frame is locked, `beatra.videos.interpolate` when both a first frame and a required last frame are locked, or, on a segmented rebuild, `beatra.videos.generate_from_references` when the unit is built from ordered references. A single continuous take only ever makes one of the first two, because only those carry the narration. Repeat once per unit under a segmented rebuild, each with its own stable `client_request_id`.
+Submit the call for this unit exactly once — `beatra.videos.generate_from_references` (with `image` + `audio` references and `generate_audio: true`) for a single continuous take, or, under a segmented rebuild, `beatra.videos.animate`, `beatra.videos.interpolate`, `beatra.videos.generate_from_references` (image references), or `beatra.videos.extend`, each with its own stable `client_request_id`.
 
 ## Delivering and reviewing
 
@@ -298,6 +288,6 @@ Stop, say what is missing, and propose the smallest fix when:
 - a claim the user wants stated about their own subject has not been supplied;
 - a media fact cannot be established, or fails the live card;
 - for a single continuous take, the narration came back shorter than the selected card's minimum or longer than its longest supported duration — say so, rewrite the spoken fields to the live budget, and synthesize again rather than shortening the video to the ceiling; for a segmented rebuild, a unit's own slice of table 3 runs longer than the card allows — repack the unit boundaries, or use `beatra.videos.extend` to continue within that one shot, per [three rebuild routes](rebuild-routes.md), rather than truncating it;
-- for a single continuous take, no available model on the capability this take's call uses — `image_to_video` for `beatra.videos.animate`, `frames_to_video` for `beatra.videos.interpolate` — admits the narration alongside the frames that call supplies. Check both capabilities before stopping, since a take with both frames locked runs on the second one; never resolve it by switching to a call that cannot carry the narration.
+- for a single continuous take, no available model on `reference_to_video` (`beatra.videos.generate_from_references`) admits the ordered `image` reference(s) plus the `audio` narration reference within `reference_limits`. Never resolve it by switching to a call or setting that drops the narration.
 
 Do not guess a value, substitute a default silently, or submit to find out.

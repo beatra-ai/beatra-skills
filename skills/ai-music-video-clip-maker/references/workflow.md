@@ -70,34 +70,35 @@ A cover or opening still is not a hard input. When the visual direction exists a
 printf '%s' '{"prompt":"Album-cover keyframe of a neon-soaked night drive through rain, cinematic teal-and-magenta palette.","count":1,"client_request_id":"opaque-mv-cover-id"}' | python3 scripts/mcp_client.py call beatra.images.generate
 ```
 
-Poll that image task to terminal, deliver the still, and inspect it. This gift-sized stage does not authorize any video tool. After the still is approved, prefer `beatra.videos.animate` with driving audio when it should be the opening frame.
+Poll that image task to terminal, deliver the still, and inspect it. This gift-sized stage does not authorize any video tool. After the still is approved, prefer `beatra.videos.generate_from_references` (`references: [image, audio]`, `generate_audio: true`, explicit `aspect_ratio`) when the song excerpt should drive and play inside the clip (or `beatra.videos.animate` for a visual-only opening-frame clip).
 
 ## Preflight the live video card
 
 Before any paid clip, call `beatra.models.list` with the capability matching the chosen route and inspect the current typed model cards:
 
-- text plus compatible driving audio → `{"capability":"text_to_video"}`;
-- strict cover art or portrait opening → `{"capability":"image_to_video"}`;
-- strict opening and ending art → `{"capability":"frames_to_video"}`;
-- audio as loose mood reference → `{"capability":"reference_to_video"}`.
+- text plus compatible song audio → `{"capability":"text_to_video"}`;
+- cover art, portrait, or visual reference images paired with the song audio → `{"capability":"reference_to_video"}`;
+- visual-only strict opening frame → `{"capability":"image_to_video"}`;
+- visual-only strict opening and ending art → `{"capability":"frames_to_video"}`.
 
-Require a current card that admits the audio's actual MIME type, byte size, and real duration, and every source image's actual MIME type, dimensions, and byte size. Inspect the real audio duration and write the smallest admitted whole-second video `duration` at or above that length. Do not shorten the track to cheapen the clip. Do not omit `duration` on `model=auto` or hard-code 8 / 10 / 15 when a shorter admitted integer still contains the excerpt. Confirm the live duration behavior, aspect-ratio handling, driving-audio support, and price basis. Current cards may advertise particular accepted audio codecs, image codecs, reference counts, or duration maximums; these are live facts to read, not permanent constants or a reason to hard-code a model. If any actual fact is unavailable or no card admits a duration that contains the excerpt in full, stop before the paid call and request the smallest compatible source change, or, when this account has the music tools, offer a `trim` to that length and name the part kept.
+Require a current card that admits the audio's actual MIME type, byte size, and real duration (including `reference_limits.audio_total_seconds` on `reference_to_video`), and every source image's actual MIME type, dimensions, and byte size. Inspect the real audio duration and write the smallest admitted whole-second video `duration` at or above that length. Do not shorten the track to cheapen the clip. Do not omit `duration` on `model=auto` or hard-code 8 / 10 / 15 when a shorter admitted integer still contains the excerpt. Confirm the live duration behavior, aspect-ratio handling, audio support, and price basis. Current cards may advertise particular accepted audio codecs, image codecs, reference counts, or duration maximums; these are live facts to read, not permanent constants or a reason to hard-code a model. If any actual fact is unavailable or no card admits a duration that contains the excerpt in full, stop before the paid call and request the smallest compatible source change, or, when this account has the music tools, offer a `trim` to that length and name the part kept.
 
 Keep `model: "auto"` unless the user chose a concrete eligible model. Numeric cost estimates are provisional, require the current model card and stated assumptions, and never replace terminal billing.
 
 ## Build and submit the clip
 
-Omit `aspect_ratio` so the route uses its declared default unless an explicit user decision needs another value and the live model card supports it. The prompt should encode the visual response to the music for this single clip, and reference the audio-visual map implicitly through the frozen mood, motif, and palette.
+On `reference_to_video` and `text_to_video`, pass `aspect_ratio` matching the cover art or target canvas (`"1:1"`, `"9:16"`, `"16:9"`, `"3:4"`, `"4:3"`, or `"adaptive"` when advertised on the live card); on visual-only `animate` or `interpolate`, omit `aspect_ratio` so the source frame governs unless the user asked for another ratio and the live card supports it. The prompt should encode the visual response to the music for this single clip, and reference the audio-visual map implicitly through the frozen mood, motif, and palette.
 
-Before creating a video `client_request_id` or submitting `beatra.videos.generate`, `beatra.videos.animate`, `beatra.videos.interpolate`, or `beatra.videos.generate_from_references`, show the admission card with every field: route, tool, duration, resolution if set, aspect if set, provisional estimate, the fact that the 600-credit signup gift usually cannot start this video, and what happens if the balance is short. Do not submit until the user confirms they have topped up or already have enough credits for this estimate.
+Before creating a video `client_request_id` or submitting `beatra.videos.generate`, `beatra.videos.animate`, `beatra.videos.interpolate`, or `beatra.videos.generate_from_references`, show the admission card with every field: route, tool, duration, resolution if set, aspect if set, provisional estimate, what the user keeps if they stop here, and what happens if the balance is short. Wait for explicit user approval of this card before minting the request ID or submitting (never ask the user to pre-confirm their balance before submitting).
 
-### Text plus driving audio — generate
+### Text plus song audio — generate
 
 The normal generate payload is:
 
 ```json
 {
   "prompt": "A neon-soaked night drive through a rain-streaked city, reflections shimmering on the windshield, the beat syncing with passing streetlights, cinematic teal-and-magenta palette.",
+  "model": "auto",
   "audio": {
     "type": "artifact",
     "artifact_id": "art_song"
@@ -107,7 +108,40 @@ The normal generate payload is:
 }
 ```
 
-### Strict cover art or portrait with driving audio — animate
+### Cover art, portrait, or visual references paired with song audio — generate from references
+
+Include at least one `kind: "image"` reference alongside the `kind: "audio"` song excerpt, set `generate_audio: true` and an explicit `aspect_ratio` matching the visual frame, and refer to the ordered references in the prompt:
+
+```json
+{
+  "references": [
+    {
+      "kind": "image",
+      "media": {
+        "type": "artifact",
+        "artifact_id": "art_cover"
+      }
+    },
+    {
+      "kind": "audio",
+      "media": {
+        "type": "artifact",
+        "artifact_id": "art_song"
+      }
+    }
+  ],
+  "model": "auto",
+  "prompt": "The cover art in image 1 comes alive in time with audio 1: light blooms across the frame, particles drift upward, and the subject moves rhythmically with the music.",
+  "aspect_ratio": "1:1",
+  "generate_audio": true,
+  "duration": 8,
+  "client_request_id": "opaque-mv-references-id"
+}
+```
+
+### Visual-only strict opening frame (or strict opening and ending art) — animate / interpolate
+
+When generating silent or model-audio visuals without embedding the song track inside the video call itself:
 
 ```json
 {
@@ -115,17 +149,12 @@ The normal generate payload is:
     "type": "artifact",
     "artifact_id": "art_cover"
   },
-  "prompt": "The cover art comes alive: light blooms across the frame, particles drift upward, the subject's eyes slowly open in time with the music.",
-  "driving_audio": {
-    "type": "artifact",
-    "artifact_id": "art_song"
-  },
+  "model": "auto",
+  "prompt": "The cover art comes alive: light blooms across the frame, particles drift upward, and the subject slowly turns toward the light.",
   "duration": 8,
   "client_request_id": "opaque-mv-animate-id"
 }
 ```
-
-### Strict opening and ending art — interpolate
 
 ```json
 {
@@ -137,41 +166,10 @@ The normal generate payload is:
     "type": "artifact",
     "artifact_id": "art_end"
   },
-  "prompt": "A surreal transition from a desolate moonlit shore to a vibrant sunrise festival, the energy building with the music.",
-  "driving_audio": {
-    "type": "artifact",
-    "artifact_id": "art_song"
-  },
+  "model": "auto",
+  "prompt": "A surreal transition from a desolate moonlit shore to a vibrant sunrise festival, the energy building across the cut.",
   "duration": 10,
   "client_request_id": "opaque-mv-interpolate-id"
-}
-```
-
-### Audio as loose mood reference — generate from references
-
-When audio is used as a loose mood reference alongside visual references, include them in the typed `references` array as the live card requires. Show the ordered references in the prompt so the model understands each one's role:
-
-```json
-{
-  "references": [
-    {
-      "kind": "audio",
-      "media": {
-        "type": "artifact",
-        "artifact_id": "art_song"
-      }
-    },
-    {
-      "kind": "image",
-      "media": {
-        "type": "artifact",
-        "artifact_id": "art_mood"
-      }
-    }
-  ],
-  "prompt": "A dreamlike sequence of a dancer moving through shifting colored smoke, the visuals guided by the song's energy and the mood reference palette.",
-  "duration": 10,
-  "client_request_id": "opaque-mv-references-id"
 }
 ```
 
@@ -185,7 +183,7 @@ If the create response is lost, retry only the identical frozen payload with the
 
 On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up.
 
-Any change to music excerpt, visual direction, cover, prompt, model, duration, aspect ratio, or another control creates new logical paid work. Assign a new request ID and show that stage's new card; for the video clip, that is a new admission card (including the 600-credit fact and what happens if the balance is short), with fresh top-up or balance confirmation.
+Any change to music excerpt, visual direction, cover, prompt, model, duration, aspect ratio, or another control creates new logical paid work. Assign a new request ID and show that stage's new card; for the video clip, that is a new admission card (including what happens if the balance is short) and fresh user approval.
 
 Cancel only at the user's request. Call `beatra.tasks.cancel` once for the known task and confirm a terminal state with `beatra.tasks.get`. If cancellation returns 409, continue polling the same task; cancellation remains unconfirmed and does not authorize another cancel or replacement work.
 

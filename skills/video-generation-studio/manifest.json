@@ -1,5 +1,5 @@
 {
-  "changelog": "Updated the Chinese name.",
+  "changelog": "Audio-guided portrait and reference-image clips now hold subject identity and framing more steadily alongside frame-locked animation.",
   "display_name": "Video Generation Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/video-generation-studio",
@@ -75,5 +75,5 @@
   },
   "name": "video-generation-studio",
   "schema_version": 1,
-  "version": "0.2.8"
+  "version": "0.2.9"
 }

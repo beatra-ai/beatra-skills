@@ -1,5 +1,5 @@
 {
-  "changelog": "Clearer first-time setup, verbatim lecture wording protection, and segment duration checks before lesson video creation.",
+  "changelog": "Instructor talking-head lesson clips now preserve facial identity, framing, and lip sync more steadily on every lecture segment.",
   "display_name": "Course Video Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/course-video-studio",
@@ -66,5 +66,5 @@
   },
   "name": "course-video-studio",
   "schema_version": 1,
-  "version": "0.3.3"
+  "version": "0.3.4"
 }

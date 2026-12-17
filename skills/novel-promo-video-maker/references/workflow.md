@@ -28,7 +28,7 @@ printf '%s' '{"capability":"speech_script"}' | python3 scripts/mcp_client.py cal
 printf '%s' '{"capability":"text_to_speech"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"text_to_dialogue"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"sound_effects"}' | python3 scripts/mcp_client.py call beatra.models.list
-printf '%s' '{"capability":"image_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
+printf '%s' '{"capability":"reference_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 `text_to_image` prices the cast references and any character-free shot,
@@ -36,7 +36,7 @@ printf '%s' '{"capability":"image_to_video"}' | python3 scripts/mcp_client.py ca
 `speech_script` prices optional Smart Voice Director (`beatra.speech.prepare_script`),
 `text_to_speech` prices single-voice narration, `text_to_dialogue` prices
 multi-speaker dialogue beats, `sound_effects` prices optional atmospheric foley
-(`beatra.audio.generate_sfx`), and `image_to_video` prices the animated beats. For each image stage, inspect `pricing.options` and match every option
+(`beatra.audio.generate_sfx`), and `reference_to_video` prices the narrated video beats. For each image stage, inspect `pricing.options` and match every option
 dimension against the admitted request. A preset canvas tier supplies a returned
 `resolution` dimension; an empty dimensions object is the default. If a target
 canvas or request-dependent model cannot resolve to one option before admission,
@@ -121,8 +121,8 @@ voices), run free `beatra.speech.validate_dialogue` first, then synthesize with
 keeping `subtitle_enable: true`). For optional atmospheric foley (`0.5–30 s`,
 `loop: true` optional), call confirmed `beatra.audio.generate_sfx`
 (`{"capability": "sound_effects"}`) and deliver those ambient tracks alongside the
-beats for post-cut mixing, because `beatra.videos.animate` takes one
-`driving_audio`. See [speech and audio](speech-and-audio.md).
+beats for post-cut mixing, because `beatra.videos.generate_from_references` uses the
+narration track as the beat's spoken audio reference. See [speech and audio](speech-and-audio.md).
 
 Read the actual returned duration, size, and MIME type from the terminal task.
 That real duration, not the drafted line length, decides the video duration for
@@ -136,23 +136,27 @@ Animate the beat image with its own narration as the driving audio:
 
 ```json
 {
-  "image": {"type": "artifact", "artifact_id": "art_beat_03_image"},
-  "driving_audio": {"type": "artifact", "artifact_id": "art_beat_03_speech"},
-  "prompt": "Slow push in on the kneeling figure as embers drift past, rain streaking the frame.",
-  "model": "<a model whose card admits [image, driving_audio]>",
+  "references": [
+    {"kind": "image", "media": {"type": "artifact", "artifact_id": "art_beat_03_image"}},
+    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "art_beat_03_speech"}}
+  ],
+  "model": "auto",
+  "prompt": "Slow push in on the kneeling figure in image 1 as embers drift past and rain streaks the frame, synchronized to the narration in audio 1.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 9,
+  "generate_audio": true,
   "client_request_id": "opaque-beat-03-video-id"
 }
 ```
 
-Omit `aspect_ratio`. The 9:16 shot image governs the frame, and the
-narration-capable cards do not advertise it.
+Pass `aspect_ratio: "9:16"` explicitly matching the 9:16 shot image, and keep
+`generate_audio: true` so the beat narration renders in the MP4.
 
-Select the video model explicitly rather than leaving it to `auto`: read the
-current `image_to_video` cards and keep only models whose `input_combinations`
-admits `[image, driving_audio]`. Most models on this capability do not, and the
-advertised `auto` default is a model that refuses driving audio. Confirm the
-chosen card admits the image, the driving audio, and the duration you need.
+Keep `model: "auto"` unless the user chose a concrete eligible model: read the
+current `reference_to_video` cards and verify `reference_limits` admits ordered
+`image` and `audio` references (`audio_total_seconds`, currently 15 seconds)
+and the duration you need.
 
 Set `duration` to the smallest admitted whole second at or above the real
 narration length returned by the terminal speech task — not the drafted line's
@@ -167,12 +171,9 @@ discovery lists them for the selected model; unsupported controls are rejected
 rather than ignored.
 
 Before creating a video `client_request_id` or submitting
-`beatra.videos.animate` or `beatra.videos.extend`, show the admission card:
+`beatra.videos.generate_from_references` or `beatra.videos.extend`, show the admission card:
 route and MCP tool name, audio-led or extend duration, resolution if set,
-provisional estimate, the fact that the signup gift usually cannot
-start this video, and what happens if the balance is short. Do not submit until
-the user confirms they have topped up or already have enough credits for this
-estimate. Approved stills or narration do not authorize the video. A request to
+provisional estimate, what the user keeps if they stop here, and what happens if the balance is short. Wait for explicit user approval of this card before minting the request ID or submitting (never ask the user to pre-confirm their balance before submitting). Approved stills or narration do not authorize the video. A request to
 make the clip is not approval.
 
 ## Carry motion across a cut
@@ -219,8 +220,8 @@ call. Never reuse one ID across stages.
 
 Any changed passage, beat, cast reference, narration line, canvas, model,
 or control is new paid work with a new ID and a fresh approval. A
-video-stage change also needs a new admission card and fresh top-up or
-balance confirmation. On `insufficient_balance`, relay the returned
+video-stage change also needs a new admission card and fresh user
+approval. On `insufficient_balance`, relay the returned
 message, keep the top-up URL inside the balance error exact, and retry the
 same frozen `client_request_id` only after the user says they have topped
 up.

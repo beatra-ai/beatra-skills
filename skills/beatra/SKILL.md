@@ -131,15 +131,17 @@ fill the gap with another tool or service.
   `consent_attested: true` and `consent_subject`: `"self"` or
   `"authorized_other"`). Prepare and validate narration cleanly (`beatra.speech.prepare_script`
   when helpful, then free `beatra.speech.validate`, then `beatra.speech.synthesize`),
-  then animate a portrait with `beatra.videos.animate`, passing that narration
-  as `driving_audio` (and join several clips, ducked music, and subtitles with
-  `beatra.videos.compose` on the same card, per
-  [deliver one file](references/deliver-one-file.md)). The video
-  card's admitted formats and durations both constrain what you synthesize, so
-  read `{"capability":"image_to_video"}` and `{"capability":"text_to_speech"}`
+  then render the talking-head take with `beatra.videos.generate_from_references`,
+  passing ordered `image` + `audio` `references`, `model: "auto"`, `generate_audio: true`,
+  explicit `aspect_ratio` matching the portrait, and the smallest admitted integer
+  `duration` at or above the speech length (and join several clips, ducked music,
+  and subtitles with `beatra.videos.compose` on the same card, per
+  [deliver one file](references/deliver-one-file.md)). The reference-video
+  card's admitted audio formats and durations both constrain what you synthesize, so
+  read `{"capability":"reference_to_video"}` and `{"capability":"text_to_speech"}`
   before the speech call. Those two free reads surface every conflict this route
   can raise before the first paid call — the audio format both cards must
-  accept, the spoken length against an admitted duration, and the portrait's own
+  accept, the spoken length against the per-clip audio reference ceiling, and the portrait's own
   fit. Raise all of them in a single message before the
   first paid call rather than one at a time. The returned audio's real duration
   and format still have to be re-checked against the card after synthesis.

@@ -32,16 +32,16 @@ Before paid work, read the current cards:
 printf '%s' '{"capability":"image_to_image"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"speech_script"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"text_to_speech"}' | python3 scripts/mcp_client.py call beatra.models.list
-printf '%s' '{"capability":"image_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
+printf '%s' '{"capability":"reference_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
 ```
 
-For the first frame, select a live image-to-image route that admits the real ordered image inputs and the confirmed vertical canvas. For narration, verify the requested language, output format, voice, controls, and current price when they affect the selection. For the final video, keep only live image-to-video cards that admit `[image, driving_audio]`, the first-frame facts, the actual narration MIME type and size, and an integer duration that can contain all of the narration.
+For the first frame, select a live image-to-image route that admits the real ordered image inputs and the confirmed vertical canvas. For narration, verify the requested language, output format, voice, controls, and current price when they affect the selection. For the final video, confirm a live `reference_to_video` card admits ordered `image` and `audio` `references` (`reference_limits.audio_total_seconds`, currently 15 seconds), the first-frame facts, the actual narration MIME type and size, explicit `aspect_ratio` (`"9:16"`), `generate_audio: true`, and an integer duration that can contain all of the narration.
 
-Do not rely on a model name, format, duration, control, input combination, canvas, or price that is absent from the current card. Do not leave video selection to `auto` when the default does not demonstrably accept the required driving audio.
+Do not rely on a model name, format, duration, control, input combination, canvas, or price that is absent from the current card. Keep `model: "auto"` so Beatra routes to the primary reference-video model unless the user explicitly selected a concrete eligible model.
 
 ## Prepare the first frame and narration
 
-Show the complete product claims, creator direction, script, canvas, selected models, voice, and each paid preparation call with its maximum live estimate and stable opaque request ID. This is the preparation confirmation. A clear request to proceed authorizes only the frozen frame, optional focused edit, and narration calls shown in that confirmation.
+Show the complete product claims, creator direction, script, canvas, selected models, voice, and each paid preparation call with its maximum live estimate (minting each call's stable opaque request ID in your notes after approval, never printing raw IDs on the card). This is the preparation confirmation. A clear request to proceed authorizes only the frozen frame, optional focused edit, and narration calls shown in that confirmation.
 
 The normal first-frame request uses the product first. This 9:16 payload is an example; replace the canvas with the confirmed destination before submission:
 
@@ -95,24 +95,29 @@ Submit each frozen paid request once. Poll each task with `beatra.tasks.get` to 
 
 ## Admit and confirm the final video
 
-Refresh the live `image_to_video` cards after preparation. Re-admit the exact approved first frame and narration. Verify all source facts, including first-frame MIME type, dimensions, aspect ratio, byte size, alpha channel, narration MIME type, duration, and size. The selected card must still admit `[image, driving_audio]` and a duration that contains the entire message.
+Refresh the live `reference_to_video` cards after preparation. Re-admit the exact approved first frame and narration. Verify all source facts, including first-frame MIME type, dimensions, aspect ratio, byte size, alpha channel, narration MIME type, duration, and size. The selected card must still admit ordered `image` and `audio` `references` within `reference_limits` and a duration that contains the entire message.
 
 Choose the smallest integer duration at or above the actual narration duration that the selected live model card supports. A fractional narration can leave the shortest unavoidable tail pause or held frame, so include that in the review after delivery.
 
-Show an admission card before any video `client_request_id` or `beatra.videos.animate` call: route `image_to_video`, tool `beatra.videos.animate`, approved frame and narration, product and creator must-keeps, motion direction, selected model, audio-led duration, resolution if set, live credit estimate, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Approved preparation does not authorize the video. Do not submit until the user confirms they have topped up or already have enough credits for this estimate. Then freeze a new opaque request ID.
+Show an admission card before any video `client_request_id` or `beatra.videos.generate_from_references` call: route `reference_to_video`, tool `beatra.videos.generate_from_references`, approved frame and narration, product and creator must-keeps, motion direction, `model` (`"auto"` unless explicitly requested), `aspect_ratio` (`"9:16"`), audio-led duration, resolution if set, live credit estimate, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Approved preparation does not authorize the video. Wait for explicit user approval of this card (never ask the user to pre-confirm their balance before submitting), then mint a new opaque request ID in your notes.
 
 ```json
 {
-  "image": {"type": "artifact", "artifact_id": "art_ugc_first_frame"},
-  "driving_audio": {"type": "artifact", "artifact_id": "art_ugc_narration"},
-  "prompt": "The creator speaks directly to the phone camera while naturally holding or using the product. Keep product visibility, product shape, colour, label, simple everyday setting, conversational energy, subtle hand motion, restrained facial expression, stable framing, and a clean ending.",
-  "model": "the live admitted image-to-video model with driving-audio support",
+  "references": [
+    {"kind": "image", "media": {"type": "artifact", "artifact_id": "art_ugc_first_frame"}},
+    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "art_ugc_narration"}}
+  ],
+  "model": "auto",
+  "prompt": "The creator in image 1 speaks audio 1 directly to the phone camera with natural lip sync while naturally holding or using the product. Keep product visibility, product shape, colour, label, simple everyday setting, conversational energy, subtle hand motion, restrained facial expression, stable framing, and a clean ending.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 10,
+  "generate_audio": true,
   "client_request_id": "opaque-ugc-video-id"
 }
 ```
 
-Do not set `aspect_ratio` here: the approved first frame governs the source-derived canvas. Submit `beatra.videos.animate` once.
+Set `aspect_ratio` explicitly to match the approved vertical frame (`"9:16"`) and keep `generate_audio: true` so the spoken pitch renders in the MP4. Submit `beatra.videos.generate_from_references` once.
 
 ## Poll, deliver, and refine
 
@@ -122,7 +127,7 @@ When the host can inspect the video, review product visibility and recognizabili
 
 ## Changes, recovery, and cancellation
 
-The first frame, focused edit, narration, and final video have separate IDs and paid boundaries. A changed product image, creator reference, source order, claim, prompt, script, voice, language, format, model, canvas, duration, or control is new paid work with new approval and a new ID. A video-stage change also needs a new admission card and fresh top-up or balance confirmation. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up.
+The first frame, focused edit, narration, and final video have separate IDs and paid boundaries. A changed product image, creator reference, source order, claim, prompt, script, voice, language, format, model, canvas, duration, or control is new paid work with new approval and a new ID. A video-stage change also needs a new admission card and fresh user approval. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up.
 
 If a creation response is genuinely unknown, retry only the byte-identical frozen payload with the same ID. If a task ID is lost, call `beatra.tasks.list` for the relevant capability, inspect plausible candidates with `beatra.tasks.get`, and match them against the private request ledger before considering an identical retry. Recover the original stage before planning replacement work; never duplicate a paid submission or infer a charge, refund, or artifact.
 

@@ -55,7 +55,7 @@ Write a music brief: mood, tempo, two or three instruments, and "no vocals". The
 
 The presenter comes from, in this order:
 
-1. **The user's own photo**, when they bring one and confirm they are the person pictured or have that person's consent. Upload it with the bundled client and check it against the live `image_to_video` card before it goes on a card, per [hot topic workflow](workflow.md). Once its video is delivered, offer to save it as an avatar for later posts, with the consent sentence given there.
+1. **The user's own photo**, when they bring one and confirm they are the person pictured or have that person's consent. Upload it with the bundled client and check it against the live `reference_to_video` card before it goes on a card, per [hot topic workflow](workflow.md). Once its video is delivered, offer to save it as an avatar for later posts, with the consent sentence given there.
 2. **A saved avatar**, from `beatra.avatars.list`, with the voice paired to it. When the list returns a `default_avatar_id`, put that avatar on the first approval card as the proposed presenter, named, with the virtual presenter as the alternative: the user chose it as their default.
 3. **A virtual presenter** made for this post: the default when no avatar is saved, or when the avatar list cannot be read. Describe a fictional presenter who resembles no real person, chest-up, facing the camera, plain or studio background, 9:16. It is made for one post and is not saved as an avatar, because saving asks the user to vouch for the person pictured.
 

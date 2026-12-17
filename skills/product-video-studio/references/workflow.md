@@ -5,7 +5,7 @@ One product photo and the merchant's own product details become one vertical vid
 Invoke every remote Beatra tool through the bundled client only. The tool name is the CLI argument; the arguments are JSON on standard input:
 
 ```text
-printf '%s' '{"capability":"image_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
+printf '%s' '{"capability":"reference_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 Upload a local file with the bundled helper, and keep the returned reference:
@@ -22,7 +22,7 @@ Inspect the photo and prepare the frame plan per [the first frame](first-frame.m
 
 Read the live cards with `beatra.models.list` for `image_to_image`,
 `speech_script` (when Smart Voice Director is used), `text_to_speech`,
-`sound_effects` (when product foley/SFX hits are planned), and `image_to_video`.
+`sound_effects` (when product foley/SFX hits are planned), and `reference_to_video`.
 The image-to-image card admits the opening-frame transform; the speech card
 admits the selected voice and language; the sound-effects card admits any SFX
 duration (`0.5–30.0 s`) and format; the video card admits the returned image and
@@ -39,13 +39,7 @@ preparation confirmation.
 
 ## Selecting the video model
 
-This route has one hard requirement that is easy to miss: **the model must accept supplied narration.**
-
-Read the current `image_to_video` cards and keep only models whose `input_combinations` admits `[image, driving_audio]`. Most models on this capability do not. Among those that do not, several would accept an explicit `aspect_ratio` — which is why it is tempting to choose one and why doing so silently discards the merchant's narration.
-
-Do not leave selection to `model: "auto"` on this route. Its advertised default is a model that refuses driving audio. Select a model whose live card admits the combination, and pass it explicitly.
-
-Also read that model's `duration` behaviour. Current cards advertise `supports_auto: false`, so an explicit integer duration is always required.
+Read the current `reference_to_video` cards and confirm `reference_limits` admits ordered `image` and `audio` references (`audio_requires_image_or_video: true`, `audio_total_seconds`, currently 15 seconds). Keep `model: "auto"` unless the merchant explicitly picked a concrete eligible model, pass `generate_audio: true` and `aspect_ratio: "9:16"` matching the prepared product frame, and pass an explicit integer `duration` (`supports_auto: false`).
 
 ## Approval gate 1 — preparation
 
@@ -55,7 +49,7 @@ Show the selected route in one block, then freeze:
 - the 9:16 canvas, **with the statement that changing the ratio later means producing every paid artifact again**;
 - the ready voice ID, language, selected speech model behavior, and controls;
 - every paid preparation call on the selected route, each with its current
-  model, maximum price, and stable request ID;
+  model and maximum price (minting each call's stable request ID in your notes after approval, never printing raw IDs on the card);
 - that the video itself is confirmed separately.
 
 A clear instruction to proceed counts as approval. Planning, comparing options, or an unresolved voice choice does not.
@@ -109,7 +103,7 @@ When optional product foley or reveal sound effects strengthen the clip (for exa
 }
 ```
 
-Note that `beatra.videos.animate` takes the single `driving_audio` narration artifact; deliver generated SFX hits as standalone cut-ready product audio assets alongside the clip (never pass them instead of narration or claim a combined mix inside `videos.animate`).
+Note that `beatra.videos.generate_from_references` uses the narration artifact as the clip's spoken `audio` reference; deliver generated SFX hits as standalone cut-ready product audio assets alongside the clip (never pass them instead of narration or claim a combined mix inside `videos.generate_from_references`).
 
 The transform call and the synthesis call are independent; either order is fine.
 For a two-frame route, the paid last-frame `images.edit` call is prepared only
@@ -133,50 +127,60 @@ Re-admit against the current card before continuing:
 2. the smallest integer second at or above the real duration is within the model's supported durations;
 3. audio size within the card's `max_size_bytes`;
 4. audio MIME accepted by the card;
-5. the card still admits `[image, driving_audio]`.
+5. the `reference_to_video` card still admits ordered `image` and `audio` `references` within `reference_limits`.
 
 Any failure stops here. Shortening an over-long script and synthesizing again costs the cheapest call; discovering the same problem after the video call costs the most expensive one.
 
 ## Approval gate 2 — the shoot
 
-Show an admission card before any video `client_request_id` or `beatra.videos.animate` / `beatra.videos.interpolate` call: route and MCP tool name, approved frame and narration artifacts, motion direction, selected model, audio-led duration, resolution if set, live credit estimate, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Approved preparation does not authorize the video. Do not submit until the user confirms they have topped up or already have enough credits for this estimate. Then freeze the exact payload under a new stable `client_request_id`.
+Show an admission card before any video `client_request_id` or `beatra.videos.generate_from_references` call: route `reference_to_video`, MCP tool `beatra.videos.generate_from_references`, approved frame(s) and narration artifacts, motion direction, `model` (`"auto"` unless explicitly requested), `aspect_ratio` (`"9:16"`), audio-led duration, resolution if set, live credit estimate, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Approved preparation does not authorize the video. Wait for explicit user approval of this card (never ask the user to pre-confirm their balance before submitting), then freeze the exact payload under a new stable `client_request_id` kept in your notes.
 
 ## The shoot — one paid call
 
 ```json
 {
-  "image": { "type": "artifact", "artifact_id": "art_first_frame" },
-  "driving_audio": { "type": "artifact", "artifact_id": "art_narration" },
-  "model": "the model selected above",
-  "prompt": "A slow push-in on the product with steady lighting and a stable background.",
+  "references": [
+    { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_first_frame" } },
+    { "kind": "audio", "media": { "type": "artifact", "artifact_id": "art_narration" } }
+  ],
+  "model": "auto",
+  "prompt": "A slow push-in on the product in image 1 with steady lighting and a stable background, synchronized to the narration in audio 1.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 13,
+  "generate_audio": true,
   "client_request_id": "opaque-video-id"
 }
 ```
 
-Omit `aspect_ratio`. The frame governs it, and the narration-capable models do not accept it.
+Pass `aspect_ratio: "9:16"` explicitly matching the prepared vertical frame, and keep `generate_audio: true` so the narration renders in the MP4.
 
 Set `duration` to the smallest integer second at or above the real narration length. Smaller truncates the last words; larger leaves a silent hold at the end. A fractional narration always leaves the shortest unavoidable tail — mention it and check the ending after delivery.
 
-Submit `beatra.videos.animate` exactly once.
+Submit `beatra.videos.generate_from_references` exactly once.
 
 ## Two-frame route
 
-When the merchant wants a camera move or a second face of the product, produce the last frame with `images.edit` on the accepted first frame — never as an independent generation — then:
+When the merchant wants a camera move or a second face of the product, produce the second frame with `images.edit` on the accepted first frame — never as an independent generation — and pass both visual frames in order ahead of the narration audio on `beatra.videos.generate_from_references`:
 
 ```json
 {
-  "first_frame": { "type": "artifact", "artifact_id": "art_first_frame" },
-  "last_frame": { "type": "artifact", "artifact_id": "art_last_frame" },
-  "driving_audio": { "type": "artifact", "artifact_id": "art_narration" },
-  "model": "a model whose card admits first_frame, last_frame, and driving_audio",
-  "prompt": "A measured move from the close detail to the wider setting.",
+  "references": [
+    { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_first_frame" } },
+    { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_last_frame" } },
+    { "kind": "audio", "media": { "type": "artifact", "artifact_id": "art_narration" } }
+  ],
+  "model": "auto",
+  "prompt": "A measured move from the close product detail in image 1 to the wider setting in image 2, synchronized to the narration in audio 1.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 13,
+  "generate_audio": true,
   "client_request_id": "opaque-video-id"
 }
 ```
 
-Submit `beatra.videos.interpolate` exactly once. This route costs one paid call more than the default, so disclose it at gate 1 rather than after approval.
+Submit `beatra.videos.generate_from_references` exactly once. This route costs one paid image-edit call more than the default, so disclose it at gate 1 rather than after approval.
 
 ## Delivering and reviewing
 
@@ -203,7 +207,7 @@ Each paid artifact stands alone. Redoing one never means regenerating the others
 | --- | --- | --- |
 | The first frame is not right | `images.transform` | The narration |
 | The narration is too long or mispronounced | Shorten or polish (`prepare_script`), re-verify free via `speech.validate`, then `speech.synthesize` | The first frame |
-| The video is not right | `videos.animate` | The first frame and the narration |
+| The video is not right | `videos.generate_from_references` | The first frame and the narration |
 | The canvas ratio must change | Everything | Nothing — the ratio lives in the frame |
 
 ## Recovery
@@ -223,6 +227,6 @@ Stop, say what is missing, and propose the smallest fix when:
 - a media fact cannot be established, or fails the live card;
 - a claim the merchant wants stated has not been supplied;
 - the narration is shorter than the card minimum, or longer than the longest video that can contain it;
-- no available model admits `[image, driving_audio]`.
+- no available `reference_to_video` model admits ordered `image` and `audio` `references` within `reference_limits`.
 
 Do not guess a value, substitute a default silently, or submit to find out.

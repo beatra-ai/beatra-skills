@@ -50,6 +50,7 @@ printf '%s' '{"capability":"speech_script"}' | python3 scripts/mcp_client.py cal
 printf '%s' '{"capability":"text_to_speech"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"text_to_music"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"audio_process"}' | python3 scripts/mcp_client.py call beatra.models.list
+printf '%s' '{"capability":"reference_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"image_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
 printf '%s' '{"capability":"video_compose"}' | python3 scripts/mcp_client.py call beatra.models.list
 ```
@@ -68,9 +69,9 @@ When the user brings their own photo for the presenter, and has confirmed they a
 python3 scripts/mcp_client.py upload ./presenter.jpg --mime-type image/jpeg
 ```
 
-Keep the returned artifact reference; it is the presenter image and, later, the artifact an avatar is saved from. Before the photo goes on a card, check it against the `image_to_video` card you will select: its MIME type, byte size, and dimensions or aspect ratio must be within what that card admits for `image`. A photo that fails stops there with the reason and the smallest fix, such as a crop or a smaller export, or the virtual presenter.
+Keep the returned artifact reference; it is the presenter image and, later, the artifact an avatar is saved from. Before the photo goes on a card, check it against the `reference_to_video` card: its MIME type, byte size, and dimensions or aspect ratio must be within what that card admits for `image` references. A photo that fails stops there with the reason and the smallest fix, such as a crop or a smaller export, or the virtual presenter.
 
-The video takes the photo's shape: the models this route admits derive the output from the frame. A photo that is not 9:16 therefore makes a video at the photo's own ratio, even though the card admits it. Before gate 1, say so and let the user choose: they crop it to 9:16 and you upload the crop, or the card states the ratio the video will actually have.
+Pass `aspect_ratio` on `reference_to_video` matching the photo's shape (`"9:16"`, `"3:4"`, `"1:1"`, or `"16:9"`). A photo that is not 9:16 makes a video in its own ratio unless reframed or cropped first; before gate 1, say so and let the user choose whether to crop it to 9:16 first or produce the video in the photo's measured ratio.
 
 Everything in this stage is free and revisable. Angles and text are cheap to regenerate; a rendered image is not, and a lookup already run cannot be un-run.
 
@@ -80,10 +81,10 @@ For images, speech, and music, omit `model` unless the user asked for a specific
 
 Only when a video is included.
 
-- **A single take or a presenter take carries the narration, so the model must accept it.** Read the current `image_to_video` cards and keep only models whose `input_combinations` admits `[image, driving_audio]`. Most models on this capability do not, and several that do not would accept an explicit `aspect_ratio`, which is why choosing one silently discards the narration. Pass an admitted model explicitly and read its `duration` behaviour; current cards advertise `supports_auto: false`, so an explicit integer duration is always required.
-- **A per-shot clip carries no narration** (the narration is its own track), so `model: "auto"` is fine. Set `duration` to the shot's share of the narration, rounded up to a whole second the card admits.
+- **A single take or a presenter take carries the narration, so route it to `beatra.videos.generate_from_references` (`{"capability": "reference_to_video"}`).** Keep `model: "auto"` (unless the user chose a concrete eligible model), verify `reference_limits` admits ordered `image` and `audio` references (`audio_total_seconds` currently 15 seconds), pass `generate_audio: true` and explicit `aspect_ratio` matching the frame (`"9:16"` by default), and pass an explicit integer `duration` (`supports_auto: false`).
+- **A per-shot clip or cutaway carries no narration** (the narration is its own track), so use `beatra.videos.animate` (`{"capability": "image_to_video"}`) with `model: "auto"`. Set `duration` to the shot's share of the narration, rounded up to a whole second the card admits.
 
-When the `image_to_video` card read in this conversation carries a `free_first_video` offer, the first video call that fits its `applies_to` limits may be free. Say so on that call's card in plain words, together with the live estimate for the same request: when the service cannot apply the offer at submission, it charges the normal price instead. Never call a video free without that offer on the card.
+When the `reference_to_video` or `image_to_video` card read in this conversation carries a `free_first_video` offer, the first video call that fits its `applies_to` limits may be free. Say so on that call's card in plain words, together with the live estimate for the same request: when the service cannot apply the offer at submission, it charges the normal price instead. Never call a video free without that offer on the card.
 
 ## Approval gate 1 — the materials card
 
@@ -228,33 +229,38 @@ Before any video call, re-admit against the current card. For a single take or a
 2. the smallest integer second at or above the real duration is within the model's supported durations;
 3. audio size within the card's `max_size_bytes`;
 4. audio MIME accepted by the card;
-5. the card still admits `[image, driving_audio]`;
-6. for the user's own photo, the uploaded image still fits what that card admits for `image`.
+5. the `reference_to_video` card still admits ordered `image` and `audio` references within `reference_limits` (`audio_total_seconds` and any `source_plus_output_max_seconds`);
+6. for the user's own photo, the uploaded image still fits what that card admits for `image` references.
 
 For per-shot clips, each shot's duration is within the card's supported durations. Any failure stops here.
 
 ## Approval gate 2 — the video card
 
-Only when a video is included. Show one card before any video `client_request_id` or `beatra.videos.animate` call, listing every video call: route `image_to_video`, tool `beatra.videos.animate`, the still or presenter it animates, the narration it carries (if any), motion direction, selected model, duration, the provisional live estimate per call, and a total that includes the join below, for each call whether the live card's `free_first_video` offer applies to it (per the rule under Selecting the video model). The card ends with the joining step: once every clip has succeeded, one `beatra.videos.compose` call joins them with the narration (for per-shot clips), the music, and the subtitles into the finished video; it is a paid call at the live `video_compose` price (`beatra.models.list` with `{"capability": "video_compose"}`), listed on this card as its own line and counted in the card's total, with its own `client_request_id` kept in the private ledger, so it needs no card of its own. A cutaway between presenter takes, when planned, is one more video call on this card. When the clips' ratio matches none of the compose canvases, the card says the finished video will show bars. The card also says what happens if they stop here (the approved images, narration, and music stay theirs to use), and what happens if the balance is short: the batch stops at the call that meets it with the official message and top-up URL relayed exactly, finished clips are delivered, and the unfinished calls resume under their original request IDs only after the user says they have topped up. Planning, comparison, or "make the video" is not approval. Approved images, narration, or music do not authorize the video. Read `beatra.wallet.get` once just before showing this card, so it can say how much of the video calls and the join the current balance covers. Do not submit until the user approves this card. Then freeze each call under its own new stable `client_request_id`, kept in the private ledger and never shown to the user.
+Only when a video is included. Show one card before any video `client_request_id` or `beatra.videos.generate_from_references` / `beatra.videos.animate` call, listing every video call: route (`reference_to_video` / `beatra.videos.generate_from_references` for presenter takes and single audio-led takes; `image_to_video` / `beatra.videos.animate` for silent per-shot scene clips and cutaways), the still or presenter it uses, the narration it carries (if any), motion direction, `model` (`"auto"` unless the user chose a concrete eligible model), duration, aspect, the provisional live estimate per call, and a total that includes the join below, for each call whether the live card's `free_first_video` offer applies to it (per the rule under Selecting the video model). The card ends with the joining step: once every clip has succeeded, one `beatra.videos.compose` call joins them with the narration (for per-shot clips), the music, and the subtitles into the finished video; it is a paid call at the live `video_compose` price (`beatra.models.list` with `{"capability": "video_compose"}`), listed on this card as its own line and counted in the card's total, with its own `client_request_id` kept in the private ledger, so it needs no card of its own. A cutaway between presenter takes, when planned, is one more video call on this card. When the clips' ratio matches none of the compose canvases, the card says the finished video will show bars. The card also says what happens if they stop here (the approved images, narration, and music stay theirs to use), and what happens if the balance is short: the batch stops at the call that meets it with the official message and top-up URL relayed exactly, finished clips are delivered, and the unfinished calls resume under their original request IDs only after the user says they have topped up. Planning, comparison, or "make the video" is not approval. Approved images, narration, or music do not authorize the video. Read `beatra.wallet.get` once just before showing this card, so it can say how much of the video calls and the join the current balance covers. Do not submit until the user approves this card. Then freeze each call under its own new stable `client_request_id`, kept in the private ledger and never shown to the user.
 
-A single take (scene video that fits one take) or a presenter take:
+A single take (scene video that fits one take) or a presenter take (`beatra.videos.generate_from_references`):
 
 ```json
 {
-  "image": { "type": "artifact", "artifact_id": "art_opening_still_or_presenter" },
-  "driving_audio": { "type": "artifact", "artifact_id": "art_narration_for_this_take" },
-  "model": "the model selected above",
-  "prompt": "A steady hold with unhurried natural motion; the presenter speaks to camera with small, natural head movement.",
+  "references": [
+    { "kind": "image", "media": { "type": "artifact", "artifact_id": "art_opening_still_or_presenter" } },
+    { "kind": "audio", "media": { "type": "artifact", "artifact_id": "art_narration_for_this_take" } }
+  ],
+  "model": "auto",
+  "prompt": "A steady hold with unhurried natural motion; the presenter in image 1 speaks audio 1 to camera with natural lip sync and small, natural head movement.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 13,
+  "generate_audio": true,
   "client_request_id": "opaque-video-take-1-id"
 }
 ```
 
-That prompt is for a presenter take. For a scene video's single take, describe the opening still's one motion instead, such as "A slow push-in on the scene; steam rises from the cup; the composition stays."
+That prompt is for a presenter take. For a scene video's single take, describe the opening still's one motion instead, such as "A slow push-in on image 1 synced to audio 1; steam rises from the cup; the composition stays."
 
-Omit `aspect_ratio`. The models this route admits derive the output shape from the frame and reject an explicit value — read that off the card you actually selected rather than carrying it as a rule. Set `duration` to the smallest integer second at or above the real narration length.
+Set `aspect_ratio` explicitly on `reference_to_video` to match the still or presenter photo (`"9:16"` by default), keep `generate_audio: true`, and set `duration` to the smallest integer second at or above the real narration length.
 
-A per-shot clip (scene video longer than one take):
+A per-shot clip (scene video longer than one take, silent `beatra.videos.animate`):
 
 ```json
 {
@@ -266,7 +272,7 @@ A per-shot clip (scene video longer than one take):
 }
 ```
 
-Submit each `beatra.videos.animate` exactly once. When the balance runs out partway through the video calls, stop the rest, deliver what finished, and resume only the unfinished calls, each under its original request ID, after the user says they have topped up. Once every clip has succeeded, the clips are joined as usual (per Joining the finished video).
+Submit each `beatra.videos.generate_from_references` or `beatra.videos.animate` call exactly once. When the balance runs out partway through the video calls, stop the rest, deliver what finished, and resume only the unfinished calls, each under its original request ID, after the user says they have topped up. Once every clip has succeeded, the clips are joined as usual (per Joining the finished video).
 
 ## Joining the finished video
 
@@ -389,7 +395,7 @@ Say with it that every video made from the avatar is AI-generated and is posted 
 | The narration is too long or mispronounced | Shorten the spoken field, check `estimated_duration_seconds` via free `speech.validate`, run optional `speech.prepare_script` (48h voice/model swap on identical script free), then `speech.synthesize` | The images and the music |
 | The standalone BGM track needs trimming, fading, or loudness leveling (music mood itself works) | One paid `audio.process` call (`trim`/`fade`/`normalize_loudness`) on its own card | Generated music, images, narration, clips |
 | The music does not fit the mood | `music.generate` with a revised brief (plus `audio.process` if standalone finishing was requested) | Everything else |
-| One shot or take is not right | That one `videos.animate`, then a new join on its own card | Every other clip, the narration, and the music |
+| One shot or take is not right | That one `videos.generate_from_references` (presenter/single take) or `videos.animate` (scene shot), then a new join on its own card | Every other clip, the narration, and the music |
 | A subtitle line in the finished video is wrong | Correct that cue, then a new join on its own card | Every clip, the narration, and the music |
 | The angle was wrong | The plan, free, then whatever paid artifacts it changes | Anything the new angle still uses |
 

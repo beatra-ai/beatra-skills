@@ -20,14 +20,14 @@ Keep an existing HTTPS URL or Beatra artifact reference as its typed media input
 For every other Beatra tool, invoke only the bundled `scripts/mcp_client.py`. Put the MCP tool name after `call` as the CLI argument and pass its JSON arguments on standard input:
 
 ```text
-printf '%s' '{"capability":"image_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
+printf '%s' '{"capability":"reference_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 Do not configure or use a host Beatra Connector and do not use a REST/OpenAPI fallback.
 
 ## Prepare a new song or clean/trim the singing excerpt first
 
-When the user does not have a singing excerpt yet, route the new-song stage to personalized-song-maker or ai-song-cover-studio. Before paying for that upstream music, prove the singing-photo video is reachable: call `beatra.models.list` with `{"capability":"image_to_video"}` and confirm a current card admits the portrait plus the planned audio format and a duration envelope the route can contain (or trim to after generation). An audio-accepting model card proves only that submission is allowed, not that the full audio will be present in the returned video, so verify duration bounds now.
+When the user does not have a singing excerpt yet, route the new-song stage to personalized-song-maker or ai-song-cover-studio. Before paying for that upstream music, prove the singing-photo video is reachable: call `beatra.models.list` with `{"capability":"reference_to_video"}` and confirm a current card admits the portrait plus the planned audio format and a duration envelope the route can contain (or trim to after generation). An audio-accepting model card proves only that submission is allowed, not that the full audio will be present in the returned video, so verify duration bounds now.
 
 When the user supplies a full song or a singing track mixed with heavy backing instrumentation, prepare the driving vocal excerpt first using `beatra.audio.process` (see [music editing and audio](music-editing-and-audio.md)):
 
@@ -35,7 +35,7 @@ When the user supplies a full song or a singing track mixed with heavy backing i
 - **Isolate singing vocals (`operation: "isolate_voice"` or `operation: "separate_stems"`):**
   - For single-track noise/backing cleanup (`4.6 s – 5 min` input, default WAV output), query `{"capability": "audio_voice_isolation"}` and run `operation: "isolate_voice"`.
   - For two-stem `[vocals, accompaniment]` separation (or six-stem `"multi_stem"`), query `{"capability": "audio_stem_separation"}`, pick the pricing entry whose `pricing[].dimensions.stem_mode` equals the requested `mode` (`"two_stem"` or `"multi_stem"`), or fall back to the option without `dimensions` when no option names that mode, and submit ONLY `operation: "separate_stems"`, `source`, `mode`, and `client_request_id` (never pass `format` to `separate_stems`).
-- **Format check & conversion:** stem separation and voice isolation return in their own output format, and faint backing bleed may remain audible. Always inspect the resulting excerpt's real MIME type, duration, and byte size against `image_to_video` `driving_audio` constraints before video animation, running `operation: "convert_format"` (`{"capability": "audio_process"}`) on its own paid card if format adaptation is needed.
+- **Format check & conversion:** stem separation and voice isolation return in their own output format, and faint backing bleed may remain audible. Always inspect the resulting excerpt's real MIME type, duration, and byte size against `reference_to_video` audio constraints before video generation, running `operation: "convert_format"` (`{"capability": "audio_process"}`) on its own paid card if format adaptation is needed.
 
 Every audio-preparation call is paid on its own six-field card (`Work`, live `Credits`, `Count`, new opaque `client_request_id`, `If we stop here`, `If balance fails`) — never free and never silently bundled onto the video card. Example trim payload:
 
@@ -65,41 +65,53 @@ Pass the JSON on standard input to `python3 scripts/mcp_client.py call beatra.au
 
 ## Preflight the complete media chain
 
-For the singing-photo video, call `beatra.models.list` with `{"capability":"image_to_video"}` and inspect current typed model cards. Require a current card whose `input_combinations` admits `[image, driving_audio]`. Compare the portrait's actual MIME type, width and height, aspect ratio, byte size, and alpha-channel presence against every image constraint currently advertised by that card. Compare the singing audio's actual MIME type, duration, and byte size against every driving-audio constraint. Current cards may, for example, advertise no PNG alpha support, an image maximum of 20 MiB, and a driving-audio maximum of 15 MiB; these are examples of live facts to read, not permanent constants or a reason to hard-code a model.
+For the singing-photo video, call `beatra.models.list` with `{"capability":"reference_to_video"}` and inspect current typed model cards. Require a current card whose `reference_limits` admits ordered `image` and `audio` references (`audio_requires_image_or_video: true`, `audio_total_seconds`, currently 15 seconds). Compare the portrait's actual MIME type, width and height, aspect ratio, byte size, and alpha-channel presence against every image constraint currently advertised by that card. Compare the singing audio's actual MIME type, duration, and byte size against every audio reference constraint. Current cards may, for example, advertise no PNG alpha support, an image maximum of 20 MiB, and an audio maximum of 15 MiB and 15 seconds; these are examples of live facts to read, not permanent constants or a reason to hard-code a model.
 
-The audio duration must be at least the card's live minimum duration, currently 2 seconds, and no longer than either its live audio maximum or the longest eligible video duration that can contain the complete excerpt. If terminal audio size is absent, obtain it from trusted artifact metadata; if it remains unavailable, stop before video submission. If any actual fact is unavailable or incompatible, stop before the paid call and request the smallest compatible source change.
+The audio duration must be at least the card's live minimum duration, currently 2 seconds, and no longer than either `reference_limits.audio_total_seconds` or an eligible video duration (within `source_plus_output_max_seconds`) that can contain the complete excerpt. If terminal audio size is absent, obtain it from trusted artifact metadata; if it remains unavailable, stop before video submission. If any actual fact is unavailable or incompatible, stop before the paid call and request the smallest compatible source change.
 
 ## Fit the singing audio to the video
 
-Choose the smallest supported integer video duration at or above the actual audio length so the singing is not clipped, using the selected live model card's duration range as the authority. Driving-audio behavior can truncate audio longer than the video and leave silence when audio is shorter. Do not truncate or speed up approved audio or add silence merely to force a match. A fractional excerpt can leave the shortest unavoidable tail pause or held frame in an integral-duration video; disclose that possibility and inspect the ending after delivery.
+Choose the smallest supported integer video duration at or above the actual audio length so the singing is not clipped, using the selected live model card's duration range as the authority. Audio longer than `duration` would be truncated and audio shorter than `duration` leaves a brief held tail. Do not truncate or speed up approved audio or add silence merely to force a match. A fractional excerpt can leave the shortest unavoidable tail pause or held frame in an integral-duration video; disclose that possibility and inspect the ending after delivery.
 
-Keep `model: "auto"` unless the user chose a concrete eligible model. The portrait is the strict first frame. Omit `aspect_ratio` so the route uses its declared source-derived ratio. If a destination needs another frame, ask for a first-frame image already composed for that target or explicitly route through a suitable preprocessing workflow before returning with the new image; `beatra.videos.animate` is not a crop or canvas-override step. Never silently crop, stretch, or change the canvas. Omit resolution and all other optional fields unless the destination or an explicit user decision needs them and the live model card supports them.
+Keep `model: "auto"` unless the user chose a concrete eligible model. Pass `aspect_ratio` matching the portrait's measured framing (`"9:16"`, `"16:9"`, `"1:1"`, `"3:4"`, or `"4:3"`), and keep `generate_audio: true` so the singing audio renders in the clip. If a destination needs another framing, ask for a portrait image already composed for that target or route through a suitable preprocessing workflow before returning with the new image; never silently stretch or crop the portrait. Omit optional controls unless the destination or an explicit user decision needs them and the live model card supports them.
 
-Build a concise performance prompt from engaged facial energy, natural mouth movement, a stable background, and named must-keeps. The normal video payload is:
+Build a concise performance prompt referring to `image 1` and `audio 1` from engaged facial energy, natural mouth movement, a stable background, and named must-keeps. The normal video payload is:
 
 ```json
 {
-  "image": {
-    "type": "artifact",
-    "artifact_id": "art_portrait"
-  },
-  "driving_audio": {
-    "type": "artifact",
-    "artifact_id": "art_song"
-  },
-  "prompt": "An expressive singing performance with natural mouth movement and engaged facial energy, keeping the portrait identity and background stable.",
+  "references": [
+    {
+      "kind": "image",
+      "media": {
+        "type": "artifact",
+        "artifact_id": "art_portrait"
+      }
+    },
+    {
+      "kind": "audio",
+      "media": {
+        "type": "artifact",
+        "artifact_id": "art_song"
+      }
+    }
+  ],
+  "model": "auto",
+  "prompt": "The person in image 1 performs audio 1 with expressive singing mouth movement and engaged facial energy, keeping the portrait identity and background stable.",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
   "duration": 10,
+  "generate_audio": true,
   "client_request_id": "opaque-singing-video-id"
 }
 ```
 
-Before creating `client_request_id` or submitting `beatra.videos.animate`, show the admission card with every field: route, tool, portrait, prepared singing audio, audio-led duration, resolution if set, output count, provisional live estimate, that starter gift credits alone usually cannot cover video animation, what the user keeps if they stop here, and what happens if the balance is short (`insufficient_balance` top-up link). Do not submit until the user confirms the card and confirms they have topped up or already have enough credits for this estimate. A request to make the clip is not approval. Freeze all arguments and one opaque stable request ID. Submit `beatra.videos.animate` exactly once.
+Before creating `client_request_id` or submitting `beatra.videos.generate_from_references`, show the admission card with every field: route, tool, portrait, prepared singing audio, `aspect_ratio`, audio-led duration, resolution if set, output count, provisional live estimate, what the user keeps if they stop here, and what happens if the balance is short (`insufficient_balance` top-up link). A request to make the clip is not approval. Wait for explicit user approval of this card (never ask the user to pre-confirm their balance before submitting), then freeze all arguments and mint one opaque stable request ID in your notes. Submit `beatra.videos.generate_from_references` exactly once.
 
 ## Poll, recover, and cancel each stage
 
 Keep a private ledger entry for each music and video stage: logical label, full frozen arguments, stable request ID, approval, creation time, create response, task ID, and terminal result. Record each returned task ID immediately and call `beatra.tasks.get` until `succeeded`, `failed`, or `canceled`. `queued` and `running` mean wait, not retry.
 
-If a stage's create response is lost, retry only its identical frozen payload with its same ID. If the task ID is lost, call `beatra.tasks.list` with the relevant capability, call `beatra.tasks.get` for plausible candidates, and match returned facts against that stage's private ledger. Recover the original before planning changed work. Never reuse a music ID for video, reuse an ID after any argument changes, or replace a slow task with a duplicate. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up. A changed video payload needs a new ID, a new admission card, and fresh top-up or balance confirmation.
+If a stage's create response is lost, retry only its identical frozen payload with its same ID. If the task ID is lost, call `beatra.tasks.list` with the relevant capability, call `beatra.tasks.get` for plausible candidates, and match returned facts against that stage's private ledger. Recover the original before planning changed work. Never reuse a music ID for video, reuse an ID after any argument changes, or replace a slow task with a duplicate. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up. A changed video payload needs a new ID, a new admission card, and fresh user approval.
 
 Cancel only at the user's request. Call `beatra.tasks.cancel` once for the known task and confirm a terminal state with `beatra.tasks.get`. If cancellation returns 409, continue polling the same task; cancellation remains unconfirmed and does not authorize another cancel or replacement work.
 

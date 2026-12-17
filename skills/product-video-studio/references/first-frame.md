@@ -4,7 +4,7 @@ The first frame decides two things that cannot be changed later: what the produc
 
 ## Inspect before spending
 
-Establish the photo's real facts, then compare each against the live image constraints on the selected video model card. Read the card with `beatra.models.list` for `image_to_video`; do not rely on remembered numbers.
+Establish the photo's real facts, then compare each against the live image constraints on the `reference_to_video` model card. Read the card with `beatra.models.list` for `reference_to_video`; do not rely on remembered numbers.
 
 Record and check:
 
@@ -41,7 +41,7 @@ Treat the product's shape, colour, finish, label text, and logo as must-keeps. V
 
 ### The canvas is bound here
 
-Of the live `image_to_video` models, only the one that accepts supplied narration derives its aspect ratio from the image. Every model that would take an explicit ratio refuses supplied audio. So the shape of the finished video is decided entirely by this frame, and changing it later means producing a new frame and a new video — every paid call again.
+Compose the opening product frame in the target aspect ratio (`9:16` by default) and pass that exact `aspect_ratio` on `beatra.videos.generate_from_references`. Feeding a square or horizontal frame into a vertical `9:16` clip forces reframing or cropping, so changing the destination ratio later still means producing a new frame and a new video — every paid visual call again.
 
 Say this to the merchant before the first paid call, not after the video arrives.
 

@@ -88,7 +88,7 @@ Slides are read, drafted, and assembled on this computer with
    `beatra.voices.preview` before committing (or clone the teacher's own voice
    first via `beatra.voices.clone` on its own card with explicit consent). Read `beatra.models.list`
    (`{"capability": "text_to_speech"}`, `{"capability": "speech_script"}`, and
-   for on-camera clips `{"capability": "image_to_video"}`). Optionally shape
+   for on-camera clips `{"capability": "reference_to_video"}`). Optionally shape
    pauses and phrasing without altering spoken wording via **Smart Voice
    Director** (`beatra.speech.prepare_script`, paid; max 2 concurrent; 48-hour
    reuse only by re-calling with identical arguments changing `voice`/`model`;
@@ -102,8 +102,8 @@ Slides are read, drafted, and assembled on this computer with
 4. **Finish the lesson** after one card for the remaining slides, narrated
    page by page. When adding an on-camera opening (and closing), always run
    free `beatra.speech.validate` first and verify `estimated_duration_seconds`
-   fits the live `{"capability": "image_to_video"}` clip ceiling **before**
-   paying to synthesize or animate (`beatra.videos.animate`; each clip gets two cards of its own: its
+   fits the live `{"capability": "reference_to_video"}` audio reference ceiling **before**
+   paying to synthesize or render video (`beatra.videos.generate_from_references`; each clip gets two cards of its own: its
    narration, then the clip). On `insufficient_balance` at any paid step, stop
    the whole run, relay Beatra's official message and verbatim top-up URL
    without altering it, and resume only after the user says they topped up. If
@@ -167,8 +167,8 @@ memory.
 - Read [Deck files](references/deck-files.md) when reading slides, building
   the deck from the outline, exporting slide images, or installing the
   optional helpers.
-- Read [Lesson video assembly](references/lesson-video.md) for the course
-  project, readings, subtitles, layouts, the AI badge, and rendering.
+- Read [Lesson video assembly](references/lesson-video.md) strictly for the local course
+  project, readings, subtitles, layouts, AI badge, and rendering commands (create any on-camera teacher clip itself via `beatra.videos.generate_from_references` per this Skill's workflow, ignoring any legacy image-animation note in that shared pipeline reference).
 - Read [Installation and authentication](references/installation-and-auth.md)
   only when authorization needs attention.
 - Read [Installation registration](references/installation-registration.md)

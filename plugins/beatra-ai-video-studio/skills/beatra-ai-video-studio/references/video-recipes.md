@@ -100,7 +100,7 @@ Use when one image must be frame zero:
 }
 ```
 
-`image` is the strict first frame, not a loose reference. Omit `aspect_ratio` for the source-derived canvas unless the user approves another ratio and a live card accepts it. `driving_audio` is optional only for cards that admit `[image, driving_audio]`; its actual MIME, duration, and byte size must also pass admission.
+`image` is the strict first frame, not a loose reference. Omit `aspect_ratio` for the source-derived canvas unless the user approves another ratio and a live card accepts it. When supplied speech or music audio must drive an image or portrait, route to `beatra.videos.generate_from_references` (`{"capability":"reference_to_video"}`, `model: "auto"`, ordered `image` + `audio` `references`, `generate_audio: true`, explicit `aspect_ratio`, and the smallest admitted integer `duration` at or above the real audio length) rather than passing audio on `animate`.
 
 ## Generate toward a strict closing frame
 
@@ -118,8 +118,10 @@ matter:
 ```
 
 `last_frame` is required; `first_frame` is optional. When both are supplied,
-admit their relationship and any optional driving audio, then check ratio and
-composition compatibility before spend. The inputs define endpoints, not a
+admit their relationship and check ratio and composition compatibility before
+spend (if supplied speech or music audio must drive two visual frames, route to
+`beatra.videos.generate_from_references` with ordered `image`, `image`, and
+`audio` references and `generate_audio: true`). The inputs define endpoints, not a
 guarantee about every generated intermediate frame.
 
 ## Generate from ordered references
@@ -135,6 +137,9 @@ Use when media guides a new clip without dictating frame boundaries:
   ],
   "prompt": "Reference 1 defines the product; reference 2 guides camera energy; reference 3 guides pacing.",
   "model": "auto",
+  "aspect_ratio": "16:9",
+  "duration": 6,
+  "generate_audio": true,
   "client_request_id": "opaque-reference-video-id"
 }
 ```
