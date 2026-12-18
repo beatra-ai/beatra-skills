@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-sound-effects-generator",
+  "version": "0.1.1",
+  "description": "Describe the sounds you need and get a named set of sound effects: UI clicks, whooshes, foley, game SFX, loopable ambience, and white noise beds up to an hour.",
+  "author": {
+    "name": "Beatra AI",
+    "url": "https://github.com/beatra-ai"
+  },
+  "homepage": "https://beatra.ai/skills/ai-sound-effects-generator",
+  "repository": "https://github.com/beatra-ai/ai-sound-effects-generator-skill",
+  "license": "MIT-0",
+  "keywords": [
+    "AI sound effects generator",
+    "sound effects generator",
+    "SFX generator",
+    "text to sound effects",
+    "AI foley generator",
+    "white noise generator",
+    "ambient sound generator",
+    "game sound effects",
+    "UI sound effects",
+    "sound effects pack",
+    "looping ambience",
+    "AI SFX"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AI Sound Effects Generator",
+        "shortDescription": "SFX, foley, and ambient loops",
+        "longDescription": "Generate a named set of sound effects from a plain-language cue list. This AI sound effects generator makes UI clicks, whooshes and transitions, impacts, footsteps, doors, cloth and other foley, game sound effects, and loopable ambience beds such as rain, cafe, forest, and city. Use it for short-video SFX, game audio and UI sounds, film and animation foley, podcast and audio-drama spot effects, and white, pink, or brown noise for sleep and focus. Give a shot list or a list of game events and every line becomes its own named file, with a cue sheet of file, cue, length, and use. Each effect runs 0.5 to 30 seconds in MP3, WAV, or Opus, and ambience or white-noise beds extend to 10 minutes, 1 hour, or any length up to 60 minutes.",
+        "developerName": "Beatra AI",
+        "category": "Creativity",
+        "websiteURL": "https://beatra.ai/skills/ai-sound-effects-generator",
+        "supportURL": "https://github.com/beatra-ai/.github/blob/main/SUPPORT.md",
+        "privacyPolicyURL": "https://beatra.ai/privacy",
+        "termsOfServiceURL": "https://beatra.ai/terms"
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "changelog": "Make named sound effects, foley, and loopable ambience or white-noise beds from a text cue list, with a cue sheet for every pack.",
+  "display_name": "AI Sound Effects Generator",
+  "entry": "SKILL.md",
+  "homepage": "https://beatra.ai/skills/ai-sound-effects-generator",
+  "icon": "https://beatra.ai/textures/icons/ai-sound-effects-generator-0.1.1.png",
+  "localized": {
+    "en": {
+      "description": "Generate a named set of sound effects from a plain-language cue list. This AI sound effects generator makes UI clicks, whooshes and transitions, impacts, footsteps, doors, cloth and other foley, game sound effects, and loopable ambience beds such as rain, cafe, forest, and city. Use it for short-video SFX, game audio and UI sounds, film and animation foley, podcast and audio-drama spot effects, and white, pink, or brown noise for sleep and focus. Give a shot list or a list of game events and every line becomes its own named file, with a cue sheet of file, cue, length, and use. Each effect runs 0.5 to 30 seconds in MP3, WAV, or Opus, and ambience or white-noise beds extend to 10 minutes, 1 hour, or any length up to 60 minutes.",
+      "display_name": "AI Sound Effects Generator",
+      "summary": "Describe the sounds you need and get a named set of sound effects: UI clicks, whooshes, foley, game SFX, loopable ambience, and white noise beds up to an hour.",
+      "tags": [
+        "AI sound effects generator",
+        "sound effects generator",
+        "SFX generator",
+        "text to sound effects",
+        "AI foley generator",
+        "white noise generator",
+        "ambient sound generator",
+        "game sound effects",
+        "UI sound effects",
+        "sound effects pack",
+        "looping ambience",
+        "AI SFX"
+      ],
+      "title": "AI Sound Effects Generator: SFX Packs, Foley & White Noise"
+    },
+    "ja": {
+      "description": "欲しい音を文章で書くと、番号付きの効果音セットをまとめて作れるAI効果音生成ツールです。UIのクリック音、シュッという切り替え音、衝撃音、足音・ドア・衣擦れなどのフォーリー、ゲーム効果音に加え、雨・カフェ・森・街の環境音をループ向けの素材として生成します。ショート動画の効果音、ゲームのSEやUI音、映像やアニメの動作音、ポッドキャストやオーディオドラマの効果音、睡眠や集中のためのホワイトノイズ・ピンクノイズ・ブラウンノイズに使えます。カット表やゲームのイベント一覧を渡すと1行ごとに別ファイルとなり、ファイル名・内容・長さ・用途をまとめた効果音リストも付きます。効果音は1つ0.5〜30秒でMP3・WAV・Opusに対応し、環境音とホワイトノイズは10分や1時間など最長60分まで延長できます。",
+      "display_name": "AI効果音生成",
+      "summary": "欲しい音を文章で書くだけで、番号付きの効果音セットを作成。UIクリック音、フォーリー、ゲームSE、ループ環境音、最長1時間のホワイトノイズまで。",
+      "tags": [
+        "AI効果音生成",
+        "効果音 生成",
+        "AI効果音",
+        "効果音作成",
+        "環境音 生成",
+        "ホワイトノイズ",
+        "ゲーム効果音",
+        "UI効果音",
+        "フォーリー",
+        "効果音素材",
+        "ループ環境音",
+        "ショート動画 効果音"
+      ],
+      "title": "AI効果音生成：ゲームSE・環境音・ホワイトノイズ"
+    },
+    "zh": {
+      "description": "用文字描述想要的声音，AI音效生成器按镜头清单或游戏事件清单，一次做出整套音效素材：游戏音效、转场音效、UI音效，脚步声、开关门、衣物摩擦等拟音音效，以及雨声、咖啡厅、森林、城市的环境音效和助眠白噪音，粉红噪音、棕噪音也可以。每条音效单独成文件，按序号命名成音效包，并附一份写明文件名、内容、时长和用途的音效清单。适合游戏音效库、短视频音效、影视动画拟音、播客和有声剧音效、直播间氛围音，也适合睡眠、学习和专注时播放的白噪音。单条音效0.5到30秒，导出MP3、WAV 或 Opus；环境音和白噪音可延长成10分钟、1小时，最长60分钟的连续音频，需要循环播放时还能做成首尾衔接的版本，挂机播放或垫在视频底下都方便。省下逐条找素材的时间，把音效制作交给一份清单。",
+      "display_name": "音效生成器·AI音效·游戏音效",
+      "summary": "描述想要的声音，生成一整套按序号命名的音效：游戏音效、转场和UI按键音效、脚步和开关门等拟音，以及可循环的环境音和最长1小时的白噪音。",
+      "tags": [
+        "AI音效生成器",
+        "AI音效生成",
+        "音效生成器",
+        "拟音",
+        "白噪音",
+        "助眠白噪音",
+        "环境音",
+        "游戏音效",
+        "短视频音效",
+        "转场音效",
+        "音效库",
+        "音效素材"
+      ],
+      "title": "AI音效生成器：游戏音效、短视频拟音与循环环境音"
+    }
+  },
+  "mcp": {
+    "authentication": "device-bearer",
+    "credential_file": "~/.beatra/credentials.json",
+    "name": "beatra",
+    "transport": "streamable-http",
+    "url": "https://mcp.beatra.ai/mcp"
+  },
+  "name": "ai-sound-effects-generator",
+  "schema_version": 1,
+  "version": "0.1.1"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "ai-sound-effects-generator",
+  "displayName": "AI Sound Effects Generator",
+  "description": "Describe the sounds you need and get a named set of sound effects: UI clicks, whooshes, foley, game SFX, loopable ambience, and white noise beds up to an hour.",
+  "version": "0.1.1",
+  "author": {
+    "name": "Beatra AI"
+  },
+  "homepage": "https://beatra.ai/skills/ai-sound-effects-generator",
+  "repository": "https://github.com/beatra-ai/ai-sound-effects-generator-skill",
+  "license": "MIT-0",
+  "keywords": [
+    "AI sound effects generator",
+    "sound effects generator",
+    "SFX generator",
+    "text to sound effects",
+    "AI foley generator",
+    "white noise generator",
+    "ambient sound generator",
+    "game sound effects",
+    "UI sound effects",
+    "sound effects pack",
+    "looping ambience",
+    "AI SFX"
+  ],
+  "logo": "assets/icon.png"
+}

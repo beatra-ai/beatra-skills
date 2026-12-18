@@ -131,6 +131,11 @@
       "name": "nano-banana-3-studio",
       "source": "plugins/nano-banana-3-studio",
       "description": "Make Nano Banana 3 images from a text prompt, or edit and combine up to four of your photos, with transparent PNGs and sizes from 1K to 8K."
+    },
+    {
+      "name": "ai-sound-effects-generator",
+      "source": "plugins/ai-sound-effects-generator",
+      "description": "Describe the sounds you need and get a named set of sound effects: UI clicks, whooshes, foley, game SFX, loopable ambience, and white noise beds up to an hour."
     }
   ]
 }

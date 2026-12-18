@@ -303,6 +303,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Creativity"
+    },
+    {
+      "name": "ai-sound-effects-generator",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ai-sound-effects-generator"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
     }
   ]
 }

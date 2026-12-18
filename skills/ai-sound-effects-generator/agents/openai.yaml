@@ -1,0 +1,8 @@
+interface:
+  display_name: "AI Sound Effects Generator"
+  short_description: "Describe the sounds you need and get a named set of sound effects: UI clicks, whooshes, foley, game SFX, loopable ambience, and white noise beds up to an hour."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "Use $ai-sound-effects-generator to make 10 UI and battle sounds for my mobile game as named MP3 files with a cue sheet."
+policy:
+  allow_implicit_invocation: true
