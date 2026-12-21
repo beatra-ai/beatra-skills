@@ -36,11 +36,11 @@ Leave the model at `auto` unless the user chose a concrete eligible model. Alway
 
 Every numeric cost estimate is provisional and requires a fresh live model lookup. State the returned pricing basis and assumptions. The terminal task's actual `billing.net_charged_credits`, not the estimate, is final.
 
-Before creating `client_request_id` or submitting `beatra.videos.animate`, show the admission card with every field: route, tool, duration, resolution if set, provisional estimate, the fact that the 600-credit signup gift usually cannot start this video, and what happens if the balance is short. Do not submit until the user confirms they have topped up or already have enough credits for this estimate. Do not generate a replacement still.
+Before creating `client_request_id` or submitting `beatra.videos.animate`, show the admission card with every field: route, tool, duration, resolution if set, provisional estimate, what the user keeps if they stop here (their source image and motion brief), and what happens if the balance is short (`insufficient_balance` message and exact top-up URL). Wait for explicit user approval before submitting; never ask the user to confirm their balance before submitting. Do not generate a replacement still.
 
 ## Freeze the paid payload
 
-`beatra.videos.animate` requires `image` and `client_request_id`. `prompt` is optional. Model, duration, aspect ratio, resolution, driving audio, generated audio, negative prompt, seed, prompt enhancement, watermark, web search, last-frame return, and all other controls are optional and capability-dependent. Send an optional field only when the destination or an explicit user choice requires it and the live model card supports it.
+`beatra.videos.animate` requires `image` and `client_request_id`. `prompt` is optional. Model, duration, aspect ratio, resolution, generated audio, negative prompt, seed, prompt enhancement, watermark, web search, last-frame return, and all other controls are optional and capability-dependent. Send an optional field only when the destination or an explicit user choice requires it and the live model card supports it. To make a person in a photo speak or sing to an audio track, use `beatra.videos.generate_from_references` with ordered image and audio references instead of `animate`; to add voiceover over an animated poster, product, or slide while keeping the strict opening frame, animate without audio and lay narration in `beatra.videos.compose`.
 
 The smallest normal payload includes the admitted duration. Replace `5` with the shortest integer the current card actually admits:
 
@@ -56,7 +56,7 @@ The smallest normal payload includes the admitted duration. Replace `5` with the
 }
 ```
 
-The supplied `image` is the strict first frame, not a loose reference. Omit `prompt` if the user wants no added motion instruction. Before submission, show the admission card. A request to make the clip is not approval until the user confirms top-up or sufficient credits.
+The supplied `image` is the strict first frame, not a loose reference. Omit `prompt` if the user wants no added motion instruction. Before submission, show the admission card and wait for explicit user approval. A request to make the clip is not approval.
 
 Store the source reference, prompt presence/value, model, every optional field, stable request ID, approval, create response, and task ID in a private execution ledger. Submit the frozen JSON exactly once:
 
@@ -72,7 +72,7 @@ If the task ID is lost, call `beatra.tasks.list` with `{"capability":"image_to_v
 
 On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up.
 
-Any change to source, prompt, model, duration, aspect ratio, resolution, audio, or another control creates new logical paid work. Assign a new request ID, show a new admission card (including the 600-credit fact and what happens if the balance is short), and obtain fresh top-up or balance confirmation. A request to make the changed clip is not approval. Recover the original work before offering that changed submission.
+Any change to source, prompt, model, duration, aspect ratio, resolution, audio, or another control creates new logical paid work. Assign a new request ID, show a new admission card, and obtain fresh user approval. A request to make the changed clip is not approval. Recover the original work before offering that changed submission.
 
 Cancel only at the user's request by calling `beatra.tasks.cancel` once for the known task. Confirm the resulting terminal state with `beatra.tasks.get`. If cancellation returns 409, continue polling the same task; do not promise a stop, repeat cancellation automatically, or create replacement work.
 

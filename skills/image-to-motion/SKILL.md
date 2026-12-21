@@ -9,7 +9,7 @@ Turn one still image the user supplied into one purposeful image-to-video clip. 
 
 ## Scope and adjacent routes
 
-The trigger is one supplied still becoming one short clip. Route a text-only request to text-to-video; route strict first and last frames to a frames-to-video workflow; route changes or extensions to an existing video to video edit or extend; and route a speaking, lip-synced, or audio-driven presenter to a talking-avatar workflow. Keep a viable motion or video-edit request on its appropriate video route; never replace it with image generation.
+The trigger is one supplied still becoming one short clip. Route a text-only request to text-to-video; route strict first and last frames to a frames-to-video workflow; route changes or extensions to an existing video to video edit or extend; route a person in a photo speaking or singing to an audio track to `beatra.videos.generate_from_references` (or a talking-avatar workflow); and when a still poster, product, or slide needs voiceover while keeping its exact opening frame, animate it silently without driving audio and lay narration in `beatra.videos.compose`. Keep a viable motion or video-edit request on its appropriate video route; never replace it with image generation.
 
 ## Inputs and defaults
 
@@ -27,7 +27,7 @@ Default to one clip, `model: "auto"`, and the supplied image as the strict first
 
 1. Inspect the visible image. Identify the subject, framing, protected details, destination, one subject action, one camera move, and pacing. Express them as a compact motion brief. Do not replace the supplied still with `beatra.images.generate` or `beatra.videos.enhance_prompt`.
 2. Call `beatra.models.list` with `{"capability":"image_to_video"}` before naming compatibility, duration, resolution, or a numeric estimate. Keep `model: "auto"` unless the user chose a concrete eligible model. Admit the complete payload against one current card. Write the shortest admitted integer `duration`. Omit aspect ratio and other optional controls unless a user choice or destination requires them. Any numeric estimate is provisional; never quote a remembered price. The terminal task's `billing.net_charged_credits` is final.
-3. Show an admission card before any `client_request_id` or `beatra.videos.animate` call: route `image_to_video`, tool `beatra.videos.animate`, source, brief, duration, resolution if set, output count, provisional live estimate, the fact that the 600-credit signup gift usually cannot start this video, and what happens if the balance is short. Planning, comparison, or “make the clip” is not approval. Do not submit until the user confirms they have topped up or already have enough credits for this estimate.
+3. Show an admission card before any `client_request_id` or `beatra.videos.animate` call: route `image_to_video`, tool `beatra.videos.animate`, source, brief, duration, resolution if set, output count, provisional live estimate, what the user keeps if they stop here (their source image and motion brief), and what happens if the balance is short (`insufficient_balance` message and exact top-up URL). Planning, comparison, or “make the clip” is not approval. Wait for explicit user approval of this card before minting `client_request_id` in your notes or submitting; never ask the user to confirm their balance before submitting.
 4. Freeze the image reference, prompt if used, model, duration, aspect ratio, resolution, audio, every optional control, and one opaque stable `client_request_id` in a private execution ledger. Invoke the bundled `scripts/mcp_client.py` only: the MCP tool name is the CLI argument and its tool arguments are JSON on standard input. For example:
 
    ```text
@@ -40,7 +40,7 @@ Default to one clip, `model: "auto"`, and the supplied image as the strict first
 
 ## Paid changes, recovery, and cancellation
 
-A changed source, prompt, model, duration, aspect ratio, resolution, audio, or other control is new logical paid work: create a new ID, show the changed admission card, and obtain fresh top-up or balance confirmation. Never reuse an ID across changed arguments. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen ID only after the user says they have topped up.
+A changed source, prompt, model, duration, aspect ratio, resolution, audio, or other control is new logical paid work: create a new ID, show the changed admission card, and obtain fresh user approval. Never reuse an ID across changed arguments. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen ID only after the user says they have topped up.
 
 If the create response is lost, an identical retry is allowed only with the same frozen arguments and same ID. If the task ID is lost, call `beatra.tasks.list` with `{"capability":"image_to_video"}`, call `beatra.tasks.get` for plausible candidates, and match their returned facts against the private ledger before considering that identical retry. Recover the original task before planning changed work. Failures and timeouts do not authorize a duplicate submission or a guessed refund.
 

@@ -1,0 +1,73 @@
+{
+  "changelog": "Initial release: single-pass 1080p HeyGen Avatar 6 talking-avatar videos up to 5 minutes (300 seconds) from one portrait photo and a script or recording.",
+  "display_name": "HeyGen Talking Avatar",
+  "entry": "SKILL.md",
+  "homepage": "https://beatra.ai/skills/heygen-talking-avatar",
+  "icon": "https://beatra.ai/textures/icons/heygen-talking-avatar-0.1.1.png",
+  "localized": {
+    "en": {
+      "description": "Generate a single-pass HeyGen Avatar 6 talking-avatar video up to 5 minutes (300 seconds) at 1080p from one portrait photo and a script or speech recording. Built as a dedicated HeyGen talking avatar and long talking avatar video workflow, it delivers a single-pass avatar video with no cuts, no stitched seams, and no posture jumps between lines — a 5 minute AI presenter and 1080p talking photo for lip sync video up to 5 minutes. Ideal as an AI course presenter and corporate explainer avatar for long knowledge lectures, course lessons, corporate updates, training explainers, and personal introductions, with preset voices, a talking photo with cloned voice option, saved avatars, calm gesture control, and aligned SRT/VTT subtitle files.",
+      "display_name": "HeyGen Talking Avatar",
+      "summary": "Turn one portrait photo and a script or recording into a single-pass 1080p HeyGen Avatar 6 video up to 5 minutes long, with zero cuts or seams.",
+      "tags": [
+        "HeyGen Avatar 6",
+        "HeyGen talking avatar",
+        "long talking avatar video",
+        "5 minute AI presenter",
+        "single-pass avatar video",
+        "1080p talking photo",
+        "AI course presenter",
+        "corporate explainer avatar",
+        "lip sync video up to 5 minutes",
+        "talking photo with cloned voice"
+      ],
+      "title": "HeyGen Avatar 6 Talking-Avatar Video (Up to 5 Min)"
+    },
+    "ja": {
+      "description": "HeyGen Avatar 6 による長時間トーキングアバター制作の専用ワークフローです。1枚の人物写真と台本または音声録音から、最長5分（300秒）の HeyGen アバター動画を1回の処理で生成します。5分 AIプレゼンターとして写真を喋らせる長尺解説を実現し、分割・結合がないため継ぎ目や姿勢の戻りもなく、画角は写真に自動追従します。講義動画アバター、社内研修 AI動画、お知らせ、自己紹介に最適で、リップシンク 5分・クローン音声アバター・控えめなジェスチャー制御に対応し、音声合成時は 1080p 解説動画 AI と合わせて SRT/VTT 字幕ファイルを無料で添付します。",
+      "display_name": "HeyGenアバター解説",
+      "summary": "ポートレート1枚と台本または録音から、HeyGen Avatar 6 で最長5分の 1080p 解説動画を一発生成。継ぎ目や姿勢ジャンプなし。",
+      "tags": [
+        "HeyGen Avatar 6",
+        "HeyGen アバター動画",
+        "長時間 トーキングアバター",
+        "5分 AIプレゼンター",
+        "1080p 解説動画 AI",
+        "写真 喋らせる 長尺",
+        "講義動画 アバター",
+        "社内研修 AI動画",
+        "リップシンク 5分",
+        "クローン音声 アバター"
+      ],
+      "title": "HeyGen アバター動画（最長5分・1080p）"
+    },
+    "zh": {
+      "description": "使用 HeyGen Avatar 6 打造 HeyGen 数字人长讲解工作流：将一张真人照片和一段讲稿或录音，一次生成最长 5 分钟（300 秒）的 1080p 数字人视频。这款长讲解数字人视频工具实现一镜到底数字人出片，支持 5 分钟数字人讲解与照片说话长视频，全程没有切段、拼缝和姿势回跳，画幅自动跟随照片横竖比例。适合知识课程数字人、企业培训讲解视频、企业通知与个人介绍等场景，支持预设音色、克隆声音讲解视频与已保存数字人，提供克制手势控制，合成配音时免费附带对齐 SRT/VTT 字幕文件。",
+      "display_name": "HeyGen数字人·长讲解",
+      "summary": "一张真人照片配一段讲稿或录音，用 HeyGen Avatar 6 一次生成最长 5 分钟的 1080p 数字人讲解视频，不分段、不拼接、无姿势回跳。",
+      "tags": [
+        "HeyGen Avatar 6",
+        "HeyGen 数字人",
+        "长讲解数字人视频",
+        "5 分钟数字人讲解",
+        "1080p 数字人视频",
+        "照片说话长视频",
+        "知识课程数字人",
+        "企业培训讲解视频",
+        "一镜到底数字人",
+        "克隆声音讲解视频"
+      ],
+      "title": "HeyGen 数字人 · 长讲解视频（最长 5 分钟）"
+    }
+  },
+  "mcp": {
+    "authentication": "device-bearer",
+    "credential_file": "~/.beatra/credentials.json",
+    "name": "beatra",
+    "transport": "streamable-http",
+    "url": "https://mcp.beatra.ai/mcp"
+  },
+  "name": "heygen-talking-avatar",
+  "schema_version": 1,
+  "version": "0.1.1"
+}

@@ -47,7 +47,7 @@ Plan 3 to 5 shots, 15 to 30 seconds in total, with one narration running across 
 
 Budget the spoken fields at roughly four to five Chinese characters or two to three English words per second, and write to that rather than trimming after synthesis. The first shot carries the hook that names the topic; the last carries the one ask.
 
-When the whole narration fits one take that the selected model admits (15 seconds or less on current cards), make a single take: the opening still is animated with the narration as its driving audio, and the other shots' stills are delivered as stills. Otherwise make one clip per shot, each as long as its share of the narration. Either way, the take or the per-shot clips are then joined into one finished video with the music and the subtitles (and, for per-shot clips, the narration), per [hot topic workflow](workflow.md).
+When the whole narration fits one clip duration that the selected `image_to_video` model admits (15 seconds or less on current cards), make a single silent clip animated from the opening still with `beatra.videos.animate` (strict first frame, without driving audio), and deliver the other shots' stills as stills. Otherwise make one silent clip per shot, each as long as its share of the narration. Either way, the single silent clip or the per-shot silent clips are then joined into one finished video with the narration, the music, and the subtitles in `beatra.videos.compose`, per [hot topic workflow](workflow.md).
 
 Write a music brief: mood, tempo, two or three instruments, and "no vocals". The music is generated without lyrics and arrives as its own track.
 
@@ -102,4 +102,4 @@ A presenter take already carries its narration, lip-synced inside the clip, so t
 | 2 | take-2.mp4 | 0.0 | 9.8  | in the clip | 5–7 | keep | fade out over the last 1.5 s, cut at 22.4 |
 ```
 
-A single take, scene or presenter, keeps its own sound for the same reason: its narration is inside it.
+A single presenter take keeps its own sound for the same reason: its narration is inside it. (A single scene clip is rendered silently and gets its narration track in `beatra.videos.compose`.)

@@ -23,8 +23,8 @@ presenter that is not a car walkaround to `talking-avatar-video`.
 Route a silent tool demo to `tool-demo-clip`. Route a generic still
 that is not a named listing to `image-to-motion`.
 
-One car is one clip. Remaining stock is a later pack with a new card.
-Do not stitch clips.
+One car is one clip; remaining stock is a later pack with a new card.
+Do not stitch multiple cars together.
 
 ## Collect the condition sheet
 
@@ -62,22 +62,24 @@ Safe defaults:
 - one 16:9 2K listing hero still (`model: "auto"`, `count: 1`);
 - one walkaround speech track, `model: "auto"` unless the dealer chose
   a concrete compatible speech model;
-- one 2–15s walkaround clip via `beatra.videos.generate_from_references`
-  with ordered `image` still + `audio` speech `references`, `generate_audio: true`,
-  and `aspect_ratio: "16:9"` matching the 16:9 listing hero still. Keep
-  `model: "auto"` unless the dealer chose a concrete eligible
-  `reference_to_video` card. Never silently swap the model.
+- one 2–15s walkaround clip made in two clean steps: silent strict-first-frame
+  animation via `beatra.videos.animate` (`image_to_video`, `model: "auto"`, no
+  driving audio, `generate_audio: false` when supported) so the car and printed
+  condition-sheet lines stay locked on frame 1, followed by `beatra.videos.compose`
+  (`video_compose`, `canvas: "16:9"`, `keep_audio: false`, `narration` set to the
+  approved speech track and optional aligned subtitles). Never silently swap an
+  explicitly requested model.
 
 Before setting a concrete still, speech, or video model, canvas,
 format, duration, or price, read the current `beatra.models.list`
-cards for `text_to_image`, `text_to_speech`, and `reference_to_video` (plus
-`{"capability": "speech_script"}` when using Smart Voice Director for
-spoken pacing). Filter ready voices with `beatra.voices.list` (bilingual
+cards for `text_to_image`, `text_to_speech`, `image_to_video`, and
+`video_compose` (plus `{"capability": "speech_script"}` when using Smart Voice
+Director for spoken pacing). Filter ready voices with `beatra.voices.list` (bilingual
 `search` and `supports_direction`, `supports_emotion`,
 `supports_performance_tags`, `supports_context`, inspecting all 11
 `capabilities.*` metadata fields) and optionally audition candidates
 free with `beatra.voices.preview`. Never put a display name in `voice`.
-Use `mp3` only when the live speech card supports it and the live video
+Use `mp3` only when the live speech card supports it and the live `video_compose`
 card accepts the expected `audio/mpeg`.
 
 When pacing, pauses, or pronunciation cues help delivery, run
@@ -128,31 +130,34 @@ play the real audio when the host can do so. A script preview is not
 an audio review.
 
 After that lead is accepted, refresh the current `beatra.models.list`
-card for `reference_to_video`. Admit the actual still and audio against a
-card whose `reference_limits` accepts ordered `image` and `audio` references (`audio_total_seconds`, currently 15 seconds). Compare every still and
-audio fact with advertised constraints. Choose the smallest supported
-integer duration in the 2–15s range that is at least the actual speech
-length. Do not add silence to force a match. Lead acceptance is not
+cards for `image_to_video` and `video_compose`. Admit the actual still against
+the `image_to_video` card and compare the actual speech duration against
+`video_compose` limits (up to 120 seconds, overrun tolerance 0.75 s). Choose the
+smallest supported integer duration in the 2–15s range that is at least the
+actual speech length. Do not add silence to force a match. Lead acceptance is not
 video approval.
 
-Then show a fresh six-field video card and wait:
+Read `beatra.wallet.get` once just before showing this two-call card, then wait:
 
-1. Work — one walkaround clip for this named car, a reference-video call
-   (`beatra.videos.generate_from_references`) with ordered `image` hero still
-   and `audio` walkaround speech `references`, `aspect_ratio: "16:9"`, and `generate_audio: true`.
-2. Credits — the live `reference_to_video` price just read. Do not reuse a
-   remembered number.
-3. Count — one paid call for this car. Do not stitch. Do not batch
-   remaining stock into this submit.
-4. Identity — one new opaque `client_request_id`. A changed still,
-   audio, prompt, duration, or model mints a new ID.
+1. Work — one walkaround clip for this named car in two steps: silent
+   strict-first-frame animation (`beatra.videos.animate`, `model: "auto"`, no
+   driving audio), then narration overlay (`beatra.videos.compose`, `canvas: "16:9"`,
+   `keep_audio: false`, `narration` set to the accepted speech track, optional
+   aligned subtitles).
+2. Credits — the live `image_to_video` and `video_compose` prices just read,
+   listed separately with their estimated total. Do not reuse a remembered number.
+3. Count — two paid calls (`animate` and `compose`) for this one car. Do not
+   batch remaining stock into this submit.
+4. Identity — one new opaque `client_request_id` per call. A changed still,
+   audio, prompt, duration, or model mints a new ID only for the affected call.
 5. If we stop here — the accepted still and speech remain usable.
 6. If the balance is insufficient — relay the official message and its
    top-up URL exactly. Do not retry until the dealer says they have
    topped up.
 
-After the dealer approves that card, submit `beatra.videos.generate_from_references`
-once.
+After the dealer approves that card, submit `beatra.videos.animate` once, poll
+until succeeded, then submit `beatra.videos.compose` once with `end` trimmed to
+the real speech length (never past the clip's returned duration).
 
 Remaining named cars are a later pack. Show a fresh six-field pack
 card. Do not treat acceptance of the first car as approval of the
@@ -210,7 +215,15 @@ python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 ```json
-{"capability": "reference_to_video"}
+{"capability": "image_to_video"}
+```
+
+```bash
+python3 scripts/mcp_client.py call beatra.models.list
+```
+
+```json
+{"capability": "video_compose"}
 ```
 
 ```bash
@@ -246,7 +259,11 @@ printf '%s' '{"voice":"voice_selected","input":"The speakable walkaround with ve
 ```
 
 ```text
-printf '%s' '{"references":[{"kind":"image","media":{"type":"artifact","artifact_id":"art_listing_still"}},{"kind":"audio","media":{"type":"artifact","artifact_id":"art_walkaround_speech"}}],"model":"auto","prompt":"A restrained walkaround hold on the listing car in image 1 synchronized to audio 1. Keep the car identity stable. Do not add unstated mileage or accident claims.","aspect_ratio":"16:9","resolution":"720p","duration":8,"generate_audio":true,"client_request_id":"opaque-used-car-video-01"}' | python3 scripts/mcp_client.py call beatra.videos.generate_from_references
+printf '%s' '{"image":{"type":"artifact","artifact_id":"art_listing_still"},"model":"auto","prompt":"A restrained walkaround push-in on the listing car. Keep the car identity and printed text stable. Do not add unstated mileage or accident claims.","duration":8,"generate_audio":false,"client_request_id":"opaque-used-car-video-01"}' | python3 scripts/mcp_client.py call beatra.videos.animate
+```
+
+```text
+printf '%s' '{"clips":[{"source":{"type":"artifact","artifact_id":"art_listing_clip"},"start":0,"end":7.6,"keep_audio":false}],"narration":{"type":"artifact","artifact_id":"art_walkaround_speech"},"canvas":"16:9","client_request_id":"opaque-used-car-compose-01"}' | python3 scripts/mcp_client.py call beatra.videos.compose
 ```
 
 Do not configure or call a host Beatra Connector, and do not use

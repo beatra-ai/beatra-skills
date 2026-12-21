@@ -1,5 +1,5 @@
 {
-  "changelog": "Narrated vertical story beats now keep recurring character designs and spoken pacing steadier across every illustrated scene.",
+  "changelog": "Narrated vertical story beats now use clearer guidance for keeping recurring characters and spoken lines in sync.",
   "display_name": "Novel Promo Video Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/novel-promo-video-maker",
@@ -76,5 +76,5 @@
   },
   "name": "novel-promo-video-maker",
   "schema_version": 1,
-  "version": "0.3.3"
+  "version": "0.3.4"
 }

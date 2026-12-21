@@ -1,5 +1,5 @@
 {
-  "changelog": "Presenter broadcasts and single-take spoken hot-topic clips now hold facial likeness, lip sync, and vertical framing more steadily.",
+  "changelog": "Scene videos now animate each still cleanly with narration layered on top, while presenter clips keep natural lip sync and vertical framing.",
   "display_name": "Hot Topic Content Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/hot-topic-content-maker",
@@ -88,5 +88,5 @@
   },
   "name": "hot-topic-content-maker",
   "schema_version": 1,
-  "version": "0.4.2"
+  "version": "0.4.3"
 }

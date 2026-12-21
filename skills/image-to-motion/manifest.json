@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Still-to-video guidance now separates silent image motion from speaking portraits and narrated posters, with clearer upfront approval details.",
   "display_name": "Image to Video & Photo Animator",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/image-to-motion",
-  "icon": "https://beatra.ai/textures/icons/image-to-motion-0.2.7.png",
+  "icon": "https://beatra.ai/textures/icons/image-to-motion-0.2.9.png",
   "localized": {
     "en": {
       "description": "Turn a single photo, product image, portrait, illustration, or AI artwork into a short image-to-video clip. This AI photo animator and picture-to-video workflow helps you bring a still image to life with directed subject motion, camera movement, pacing, duration, and aspect ratio while treating recognizable faces, product shape, logos, and composition as must-keep priorities. Use it for product photo animation, social video hooks, cinematic motion, animated portraits, storyboard shots, and moving artwork, then review the delivered video for visual drift and motion quality.",
@@ -72,5 +72,5 @@
   },
   "name": "image-to-motion",
   "schema_version": 1,
-  "version": "0.2.9"
+  "version": "0.3.0"
 }

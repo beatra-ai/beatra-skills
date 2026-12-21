@@ -1,0 +1,8 @@
+interface:
+  display_name: "HeyGen Talking Avatar"
+  short_description: "Turn one portrait photo and a script or recording into a single-pass 1080p HeyGen Avatar 6 video up to 5 minutes long, with zero cuts or seams."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "Use $heygen-talking-avatar to turn this portrait and 2-minute script into one continuous 1080p video."
+policy:
+  allow_implicit_invocation: true

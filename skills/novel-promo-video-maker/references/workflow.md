@@ -132,7 +132,7 @@ so a request below 1,000 is charged for its actual weighted characters.
 
 ## Set each beat to its narration
 
-Animate the beat image with its own narration as the driving audio:
+Render the beat clip from ordered image and narration audio references with `beatra.videos.generate_from_references`:
 
 ```json
 {

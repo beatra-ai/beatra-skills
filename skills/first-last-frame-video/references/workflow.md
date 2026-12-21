@@ -15,7 +15,6 @@ The bundled upload helper is only for a local file the host Agent has already in
 ```text
 python3 scripts/mcp_client.py upload ./first-frame.png --mime-type image/png
 python3 scripts/mcp_client.py upload ./last-frame.png --mime-type image/png
-python3 scripts/mcp_client.py upload ./driving-audio.mp3 --mime-type audio/mpeg
 ```
 
 Keep an existing HTTPS URL or Beatra artifact reference as its typed media input instead. Preserve every returned artifact reference. Never send a local path to a remote tool, and never describe upload as creative review.
@@ -36,9 +35,9 @@ A transition that depends on a not-yet-created frame cannot be submitted until t
 
 ## Preflight the live frames-to-video card
 
-Before any paid transition, call `beatra.models.list` with `{"capability":"frames_to_video"}` and inspect the current typed model cards. Require a current card that admits both endpoint images' actual MIME types, dimensions, and byte sizes. Confirm the live duration behavior, aspect-ratio handling, whether driving audio is admitted for this exact image/audio combination, and the price basis. Write the shortest integer `duration` that card admits. Do not omit duration on `model=auto` hoping a default will admit, and do not hard-code 8 / 10 / 15 when the card allows a shorter integer.
+Before any paid transition, call `beatra.models.list` with `{"capability":"frames_to_video"}` and inspect the current typed model cards. Require a current card that admits both endpoint images' actual MIME types, dimensions, and byte sizes. Confirm the live duration behavior, aspect-ratio handling, and the price basis. Write the shortest integer `duration` that card admits. Do not omit duration on `model=auto` hoping a default will admit, and do not hard-code 8 / 10 / 15 when the card allows a shorter integer.
 
-Optional driving audio belongs only on a live frames-to-video card that admits the exact image/audio combination. Because Beatra does not trim audio, match the real audio duration to a supported video duration so the requested audio excerpt fits in full; when the audio would be generated first, prove at least one downstream card can admit the planned images plus target audio format and duration before paying for the upstream call, then repeat admission with the terminal audio's real MIME type, bytes, and duration before proposing the video call.
+To put voiceover on a transition clip, render the transition silently with `beatra.videos.interpolate` and lay narration over it in `beatra.videos.compose`; to make a person in a photo speak or sing to an audio track, use `beatra.videos.generate_from_references` (`reference_to_video`) instead.
 
 Keep `model: "auto"` unless the user chose a concrete eligible model. Numeric cost estimates are provisional, require the current model card and stated assumptions, and never replace terminal billing.
 
@@ -62,13 +61,13 @@ Submit strict `first_frame` and `last_frame`. Encode the transition map in one p
 }
 ```
 
-Replace `5` with the shortest integer the current card actually admits. When driving audio is admitted and used, include it as typed audio media and choose the smallest admitted whole second at or above the real audio length so the excerpt fits in full. Before creating `client_request_id` or submitting `beatra.videos.interpolate`, show the admission card with every field: route, tool, duration, resolution if set, provisional estimate, the fact that the 600-credit signup gift usually cannot start this video, and what happens if the balance is short. Do not submit until the user confirms they have topped up or already have enough credits for this estimate. A request to make the clip is not approval. A separately created endpoint image does not authorize the interpolate call.
+Replace `5` with the shortest integer the current card actually admits. Before creating `client_request_id` or submitting `beatra.videos.interpolate`, show the admission card with every field: route, tool, duration, resolution if set, provisional estimate, what the user keeps if they stop here (both endpoint images and the transition map), and what happens if the balance is short (`insufficient_balance` message and exact top-up URL). Wait for explicit user approval before submitting; never ask the user to confirm their balance before submitting. A request to make the clip is not approval. A separately created endpoint image does not authorize the interpolate call.
 
 ## Poll, recover, and cancel
 
 Keep a private ledger entry for the transition stage: logical label, full frozen arguments, stable request ID, approval, creation time, create response, task ID, and terminal result. (A separately created endpoint image keeps its own stage entry.) Record the returned task ID immediately and call `beatra.tasks.get` until `succeeded`, `failed`, or `canceled`. `queued` and `running` mean wait, not retry.
 
-If the create response is lost, retry only the identical frozen payload with the same ID. If the task ID is lost, call `beatra.tasks.list` with the relevant capability, call `beatra.tasks.get` for plausible candidates, and match returned facts against that stage's private ledger. Recover the original before planning changed work. Never reuse an ID after any argument changes or replace a slow task with a duplicate. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up. Any change to frames, prompt, model, duration, or another control creates new logical paid work: assign a new request ID, show a new admission card, and obtain fresh top-up or balance confirmation.
+If the create response is lost, retry only the identical frozen payload with the same ID. If the task ID is lost, call `beatra.tasks.list` with the relevant capability, call `beatra.tasks.get` for plausible candidates, and match returned facts against that stage's private ledger. Recover the original before planning changed work. Never reuse an ID after any argument changes or replace a slow task with a duplicate. On `insufficient_balance`, relay the returned message, keep the top-up URL inside the balance error exact, and retry the same frozen `client_request_id` only after the user says they have topped up. Any change to frames, prompt, model, duration, or another control creates new logical paid work: assign a new request ID, show a new admission card, and obtain fresh user approval.
 
 Cancel only at the user's request. Call `beatra.tasks.cancel` once for the known task and confirm a terminal state with `beatra.tasks.get`. If cancellation returns 409, continue polling the same task; cancellation remains unconfirmed and does not authorize another cancel or replacement work.
 

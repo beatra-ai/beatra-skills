@@ -30,8 +30,8 @@ facts. Never pass a local path to a remote tool.
 
 ## Read the live model cards
 
-Call `beatra.models.list` with `text_to_image`, `text_to_speech`, and
-`reference_to_video` (plus `{"capability": "speech_script"}` when Smart
+Call `beatra.models.list` with `text_to_image`, `text_to_speech`,
+`image_to_video`, and `video_compose` (plus `{"capability": "speech_script"}` when Smart
 Voice Director is used) before choosing model, canvas, format, duration,
 or price:
 
@@ -56,7 +56,15 @@ python3 scripts/mcp_client.py call beatra.models.list
 ```
 
 ```json
-{"capability": "reference_to_video"}
+{"capability": "image_to_video"}
+```
+
+```bash
+python3 scripts/mcp_client.py call beatra.models.list
+```
+
+```json
+{"capability": "video_compose"}
 ```
 
 ```bash
@@ -101,12 +109,11 @@ extra credits; max 2 concurrent; never hand-author braced tags or strip
 free `beatra.speech.validate` to inspect `valid`, `weighted_characters`,
 live `price_credits`, and **`estimated_duration_seconds`**: ensure the
 estimated walkaround length fits comfortably inside the 2–15s walkaround
-clip cut window *before* spending a credit. Use `mp3` only when the
-live speech card supports it and the live video card accepts the expected
-`audio/mpeg`. Require a current video card whose `input_combinations`
-admits ordered `image` and `audio` `references` (`reference_limits.audio_total_seconds`). If `estimated_duration_seconds` exceeds
-one containable clip, stop and ask which verbatim lines belong in this
-clip before paying. Do not invent a stitch.
+clip cut window *before* spending a credit. Use `mp3` when the live speech card supports it and `video_compose` accepts
+the expected audio format. Require a current `image_to_video` card that admits
+the listing hero still for silent first-frame motion. If `estimated_duration_seconds`
+exceeds one 2–15s clip, stop and ask which verbatim lines belong in this clip
+before paying. Do not stitch multiple cars.
 
 ```bash
 python3 scripts/mcp_client.py call beatra.speech.validate
@@ -161,49 +168,53 @@ preview is not an audio review. Lead acceptance is not video approval.
 
 ## Fit accepted speech to the walkaround clip
 
-Refresh or re-read the current `reference_to_video` cards after the lead
-succeeds. Recheck the still's actual MIME, dimensions, aspect ratio,
-byte size, and alpha-channel presence, then compare the accepted
-audio's actual MIME type, duration, and byte size with the current
-card. If terminal audio size is absent, obtain it from trusted
-artifact metadata; if it remains unavailable, stop before video
-submission.
+Refresh or re-read the current `image_to_video` and `video_compose` cards after
+the lead succeeds. Recheck the still's actual MIME, dimensions, aspect ratio,
+byte size, and alpha-channel presence, then confirm the accepted audio fits
+inside one 2–15s clip and `video_compose` limits (up to 120 seconds, overrun
+tolerance 0.75 s).
 
-The accepted audio must be at least the card's live minimum duration,
-currently 2 seconds, and no longer than either its live audio maximum
-or the longest eligible video duration that can contain the complete
-speech. Choose the smallest supported integer video duration at or
-above the actual speech length. Do not truncate, speed up, or add
-silence merely to force a match. A fractional narration may leave the
-shortest unavoidable tail pause or held frame; disclose it and inspect
-the ending.
+The accepted audio must be at least the video card's live minimum duration,
+currently 2 seconds, and no longer than the longest eligible silent clip
+duration that can contain the complete speech. Choose the smallest supported
+integer video duration at or above the actual speech length. Do not truncate,
+speed up, or add silence merely to force a match.
 
-Keep `model: "auto"` unless the dealer chose a concrete eligible
-`reference_to_video` card. Never silently swap the model. Pass
-`aspect_ratio: "16:9"` matching the 16:9 listing hero still, and set
-`generate_audio: true` so the walkaround speech track renders in the clip.
+Keep `model: "auto"` on `image_to_video` unless the dealer chose a concrete
+eligible card. Never silently swap the model. Omit `driving_audio` and pass
+`generate_audio: false` when the live card advertises it so the hero car still
+and printed condition-sheet lines stay locked as frame 1.
 
-Show the six-field video card from the root before creating a video
-`client_request_id`. After approval, submit once:
+Read `beatra.wallet.get` once, show the two-call video card from the root before
+creating each call's `client_request_id`, and after approval submit
+`beatra.videos.animate` once, poll until succeeded, then submit
+`beatra.videos.compose` once (trimming `end` to the actual speech duration,
+never past the returned clip length):
 
 ```text
 printf '%s' '{
-  "references": [
-    {"kind": "image", "media": {"type": "artifact", "artifact_id": "art_listing_still"}},
-    {"kind": "audio", "media": {"type": "artifact", "artifact_id": "art_walkaround_speech"}}
-  ],
+  "image": {"type": "artifact", "artifact_id": "art_listing_still"},
   "model": "auto",
-  "prompt": "A restrained walkaround hold on the listing car in image 1 synchronized to audio 1. Keep the car identity stable. Do not add unstated mileage or accident claims.",
-  "aspect_ratio": "16:9",
-  "resolution": "720p",
+  "prompt": "A restrained walkaround push-in on the listing car. Keep the car identity and printed text stable. Do not add unstated mileage or accident claims.",
   "duration": 8,
-  "generate_audio": true,
+  "generate_audio": false,
   "client_request_id": "opaque-used-car-video-01"
-}' | python3 scripts/mcp_client.py call beatra.videos.generate_from_references
+}' | python3 scripts/mcp_client.py call beatra.videos.animate
+```
+
+```text
+printf '%s' '{
+  "clips": [
+    {"source": {"type": "artifact", "artifact_id": "art_listing_clip"}, "start": 0, "end": 7.6, "keep_audio": false}
+  ],
+  "narration": {"type": "artifact", "artifact_id": "art_walkaround_speech"},
+  "canvas": "16:9",
+  "client_request_id": "opaque-used-car-compose-01"
+}' | python3 scripts/mcp_client.py call beatra.videos.compose
 ```
 
 A changed still, audio, prompt, duration, or model is new work: new
-card, new ID. Do not invent a stitch, concat, or editor tool.
+card, new ID for the affected call.
 
 ## Recover and review
 

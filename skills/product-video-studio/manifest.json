@@ -1,5 +1,5 @@
 {
-  "changelog": "Narrated single-frame and two-frame vertical product videos now preserve product shape, labels, and spoken pacing more steadily.",
+  "changelog": "Vertical product videos now lock product shape, logos, and packaging text onto frame 1 with silent motion and a clean narration overlay.",
   "display_name": "Product Video Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/product-video-studio",
@@ -76,5 +76,5 @@
   },
   "name": "product-video-studio",
   "schema_version": 1,
-  "version": "0.3.2"
+  "version": "0.3.3"
 }
