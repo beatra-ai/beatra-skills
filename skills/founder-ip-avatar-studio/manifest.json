@@ -1,5 +1,5 @@
 {
-  "changelog": "Talking-head founder videos now hold facial identity and lip sync more steadily, match your portrait's framing directly, and stitch multi-part scripts over 15 seconds cleanly with wrapped subtitles.",
+  "changelog": "Updated the Chinese name.",
   "display_name": "Founder IP Avatar Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/founder-ip-avatar-studio",
@@ -40,7 +40,7 @@
     },
     "zh": {
       "description": "用一张授权人像和每周文稿，做成创始人或专家本人音色的数字人分身和数字人口播视频。这个创始人数字分身和数字人主播工作室可以先做声音克隆，再把更新稿配成旁白，最后做成稳定的口播视频，适合创始人更新、专家讲解和品牌公告，也就是专家数字人、品牌数字人、虚拟主播、AI主播和可复用的创始人出镜系列。",
-      "display_name": "数字人分身·创始人口播",
+      "display_name": "AI数字人分身·AI数字人口播",
       "summary": "用一张授权人像和每周文稿，做成创始人或专家本人音色的数字人口播视频。",
       "tags": [
         "创始人数字分身",
@@ -66,5 +66,5 @@
   },
   "name": "founder-ip-avatar-studio",
   "schema_version": 1,
-  "version": "0.2.7"
+  "version": "0.2.8"
 }
