@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-sound-effects-generator",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Describe the sounds you need and get a named set of sound effects: UI clicks, whooshes, foley, game SFX, loopable ambience, and white noise beds up to an hour.",
   "author": {
     "name": "Beatra AI",

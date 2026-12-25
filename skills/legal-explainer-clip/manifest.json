@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Legal Explainer Clip",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/legal-explainer-clip",
-  "icon": "https://beatra.ai/textures/icons/legal-explainer-clip-0.2.3.png",
+  "icon": "https://beatra.ai/textures/icons/legal-explainer-clip-0.2.6.png",
   "localized": {
     "en": {
       "description": "Turn one public-education legal topic into a labeled digital-human still, a speakable explainer script, and one talking clip. This Legal Explainer Clip studio writes lawyer explainer and public-education talking clips for firm marketing. Use it for a legal explainer video, legal explainer clips, lawyer explainer videos, and public-education talking-head shorts.",
@@ -57,5 +57,5 @@
   },
   "name": "legal-explainer-clip",
   "schema_version": 1,
-  "version": "0.2.6"
+  "version": "0.2.7"
 }

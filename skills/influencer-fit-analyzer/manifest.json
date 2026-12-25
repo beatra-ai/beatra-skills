@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Influencer Fit Analyzer",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/influencer-fit-analyzer",
-  "icon": "https://beatra.ai/textures/icons/influencer-fit-analyzer-0.2.3.png",
+  "icon": "https://beatra.ai/textures/icons/influencer-fit-analyzer-0.2.6.png",
   "localized": {
     "en": {
       "description": "Build an influencer shortlist from a category, budget, and market, or from account links and handles you already have. This influencer analysis and creator matching workflow reads public creator profiles and recent posts on TikTok, Douyin, Xiaohongshu, Instagram, YouTube, and X, or works from bios, follower counts, and posts you paste, then writes an 8-12 person memo with followers, recent play, interaction, content pillars, and a talk-or-not call. Use it for influencer analysis, creator matching, influencer shortlist, and creator research when you need who to approach for a campaign or collab.",
@@ -52,5 +52,5 @@
   },
   "name": "influencer-fit-analyzer",
   "schema_version": 1,
-  "version": "0.2.6"
+  "version": "0.2.7"
 }

@@ -1,5 +1,5 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup, authentication, and audio guidance.",
   "display_name": "AI Voiceover for Short Videos",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/short-form-voiceover-audio",
@@ -75,5 +75,5 @@
   },
   "name": "short-form-voiceover-audio",
   "schema_version": 1,
-  "version": "0.3.3"
+  "version": "0.3.4"
 }

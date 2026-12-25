@@ -1,5 +1,5 @@
 {
-  "changelog": "First-to-last-frame transitions now focus on clean silent motion, clearly separating narrated transitions and speaking portraits, with streamlined confirmation.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "First & Last Frame Video",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/first-last-frame-video",
@@ -71,5 +71,5 @@
   },
   "name": "first-last-frame-video",
   "schema_version": 1,
-  "version": "0.3.0"
+  "version": "0.3.1"
 }

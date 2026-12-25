@@ -1,12 +1,12 @@
 {
-  "changelog": "Updated the Chinese name and one use case.",
+  "changelog": "Updated the English description and clarified setup and authentication guidance.",
   "display_name": "AI Product Photo Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/product-photo-studio",
   "icon": "https://beatra.ai/textures/icons/product-photo-studio-0.3.2.png",
   "localized": {
     "en": {
-      "description": "Transform a real product photo into a studio-quality ecommerce image, lifestyle scene, or marketplace-ready hero shot. This AI product photography tool replaces backgrounds, improves lighting, and stages scenes while using the source photo and confirmed product details as the visual anchor. Create clean white-background listings, contextual lifestyle compositions, and premium ad visuals from a single phone snap for Amazon, Taobao, Shopify, and social media. Start from one product photo, combine several references, or refine a selected draft toward a polished listing image.",
+      "description": "Transform a real product photo into a studio-quality ecommerce image, lifestyle scene, or marketplace-ready hero shot. This AI product photography tool and product photo generator replaces backgrounds, improves lighting, and stages scenes while using the source photo and confirmed product details as the visual anchor. Create clean white-background listings, contextual lifestyle compositions, and premium ad visuals from a single phone snap for Amazon, Taobao, Shopify, and social media. Start from one product photo, combine several references, or refine a selected draft toward a polished listing image.",
       "display_name": "AI Product Photo Studio",
       "summary": "Transform a real product photo into a studio-quality ecommerce image, lifestyle scene, or marketplace-ready hero shot with clean backgrounds, professional lighting, and composition guided by confirmed product details.",
       "tags": [
@@ -76,5 +76,5 @@
   },
   "name": "product-photo-studio",
   "schema_version": 1,
-  "version": "0.3.3"
+  "version": "0.3.4"
 }

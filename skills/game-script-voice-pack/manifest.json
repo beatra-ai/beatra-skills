@@ -1,9 +1,9 @@
 {
-  "changelog": "Starting a voice clone takes fewer steps.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Game Script Voice Pack",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/game-script-voice-pack",
-  "icon": "https://beatra.ai/textures/icons/game-script-voice-pack-0.2.2.png",
+  "icon": "https://beatra.ai/textures/icons/game-script-voice-pack-0.2.5.png",
   "localized": {
     "en": {
       "description": "Turn a murder-mystery or indie-game script into a labeled multi-character voice pack. This AI game voice pack and character dialogue studio casts one consistent voice per role, records every line in script order, and delivers numbered clips with character IDs ready for an engine or tabletop production. Use it for game voice acting, indie game dialogue, murder mystery voiceover, multi character TTS, NPC voice acting, interactive story audio, tabletop voice pack work, and scripted game audio.",
@@ -67,5 +67,5 @@
   },
   "name": "game-script-voice-pack",
   "schema_version": 1,
-  "version": "0.2.5"
+  "version": "0.2.6"
 }

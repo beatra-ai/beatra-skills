@@ -171,7 +171,7 @@ Before calling `beatra.voices.clone`, obtain **explicit confirmation from the us
 
 Call `beatra.models.list` with `{"capability": "voice_clone"}`. Each card describes a clone model currently offered; its `pricing`, `constraints` and `constraints.limitations` are authoritative. Answer questions about price, samples or limits from the card, never from memory.
 
-Omit `model` (`auto`) by default; the live clone price is then the price on the card that `auto.default_for_omitted_request` names. Select a specific card only when the job needs multi-speaker dialogue, speech-to-speech conversion or expressive delivery and that card states it and lists the job's language; if no card does, tell the user before cloning. Describe the choice by what it does for the job. On the production card, describe the clone the same way and show the live clone price; add no model ID, provider name, balance figure or free-preview offer.
+Omit `model` (`auto`) by default; the live clone price is then the price on the card that `auto.default_for_omitted_request` names. Select a specific card only when the job needs multi-speaker dialogue, speech-to-speech conversion or expressive delivery and that card states it and lists the job's language; if no card does, tell the user before cloning. Describe the choice by what it does for the job. On the production card, describe the clone the same way and show the live clone price; omit internal model IDs, provider names, balance figures, and unsolicited free-preview offers from the default card. If the user asks about the model, the provider, their balance, or a free preview, answer directly from the live card or read-only wallet tools.
 
 ### Step D — Free Preview Before Purchase
 

@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "AI Video Restyler",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ai-video-restyler",
-  "icon": "https://beatra.ai/textures/icons/ai-video-restyler-0.2.3.png",
+  "icon": "https://beatra.ai/textures/icons/ai-video-restyler-0.2.7.png",
   "localized": {
     "en": {
       "description": "Restyle one short video into a new visual treatment while carrying forward the source subject, action, composition, and camera intent. This AI video restyler and video style transfer workflow turns live action into anime, illustration, Chinese comic, ink, clay, paper-cut, or cyberpunk looks from one source clip and a chosen art direction, and reviews style match, subject identity, motion continuity, and source-audio result. Use it for live action to anime, brand visual refresh, Chinese-comic looks, fashion films, music visuals, and creator experiments, with one dominant visual change per run and honest post-result review.",
@@ -71,5 +71,5 @@
   },
   "name": "ai-video-restyler",
   "schema_version": 1,
-  "version": "0.2.7"
+  "version": "0.2.8"
 }

@@ -1,9 +1,9 @@
 {
-  "changelog": "First release: Nano Banana 3 pictures from a text prompt, edits of your own photos, and up to four images combined into one, as PNGs from 1K to 8K with a transparent background when you want one.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Nano Banana 3 Image Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/nano-banana-3-studio",
-  "icon": "https://beatra.ai/textures/icons/nano-banana-3-studio-0.1.1.png",
+  "icon": "https://beatra.ai/textures/icons/nano-banana-3-studio-0.1.3.png",
   "localized": {
     "en": {
       "description": "Make and edit images with Nano Banana 3, Google's Gemini image model: say 'make this with Nano Banana 3' or 'edit this photo', and get one finished PNG from 1K to 8K, with a transparent background when asked. Use it as a Nano Banana 3 image generator and AI photo editor for text to image, image to image, and combining up to four reference images into one scene: product photos on a clean or transparent background, stickers and logos as transparent PNGs, and posters with your own words on them, or when someone says 'remove the background', 'change the background', or 'put my product in this scene'. Choose square, portrait, landscape, ultrawide, or tall banner shapes in 14 aspect ratios, for social posts, ecommerce listings, ads, thumbnails, and prints.",
@@ -74,5 +74,5 @@
   },
   "name": "nano-banana-3-studio",
   "schema_version": 1,
-  "version": "0.1.3"
+  "version": "0.1.4"
 }

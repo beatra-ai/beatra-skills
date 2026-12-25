@@ -1,5 +1,5 @@
 {
-  "changelog": "First release: convert finished articles, newsletters, essays, and study passages word for word into natural MP3, WAV, or Opus audio with time-aligned SRT and VTT subtitles, transparent formatting cleanup, optional author voice cloning, and -16 LUFS loudness matching.",
+  "changelog": "Clarified setup, authentication, and audio guidance.",
   "display_name": "Verbatim Article to Audio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/article-verbatim-to-audio",
@@ -69,5 +69,5 @@
   },
   "name": "article-verbatim-to-audio",
   "schema_version": 1,
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

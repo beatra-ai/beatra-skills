@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "WeChat Moments Poster Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/wechat-moments-poster-maker",
-  "icon": "https://beatra.ai/textures/icons/wechat-moments-poster-maker-0.2.1.png",
+  "icon": "https://beatra.ai/textures/icons/wechat-moments-poster-maker-0.2.4.png",
   "localized": {
     "en": {
       "description": "Create WeChat Moments posters and campaign graphics from a product photo, event brief, promotion, recruitment message, seasonal greeting, brand assets, or accepted draft. Produce square or vertical social visuals with a clear focal point and headline-safe space for WeChat Moments, customer-community updates, launches, invitations, and marketing campaigns; refine the selected image while preserving the brand direction.",
@@ -64,5 +64,5 @@
   },
   "name": "wechat-moments-poster-maker",
   "schema_version": 1,
-  "version": "0.2.4"
+  "version": "0.2.5"
 }

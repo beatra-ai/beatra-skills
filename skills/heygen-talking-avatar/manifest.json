@@ -1,5 +1,5 @@
 {
-  "changelog": "Initial release: single-pass 1080p HeyGen Avatar 6 talking-avatar videos up to 5 minutes (300 seconds) from one portrait photo and a script or recording.",
+  "changelog": "Clarified setup, authentication, and audio guidance.",
   "display_name": "HeyGen Talking Avatar",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/heygen-talking-avatar",
@@ -69,5 +69,5 @@
   },
   "name": "heygen-talking-avatar",
   "schema_version": 1,
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

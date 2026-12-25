@@ -1,5 +1,5 @@
 {
-  "changelog": "Updated the Chinese name.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "AI Ecommerce Listing Image Set",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ecommerce-listing-image-set",
@@ -77,5 +77,5 @@
   },
   "name": "ecommerce-listing-image-set",
   "schema_version": 1,
-  "version": "0.3.3"
+  "version": "0.3.4"
 }

@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "AI Song Cover Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ai-song-cover-studio",
-  "icon": "https://beatra.ai/textures/icons/ai-song-cover-studio-0.2.2.png",
+  "icon": "https://beatra.ai/textures/icons/ai-song-cover-studio-0.2.6.png",
   "localized": {
     "en": {
       "description": "Turn a song recording into a newly interpreted cover or rearranged song from a reference performance and a fresh genre, arrangement, and vocal direction. This AI song cover studio and reference-audio cover generator reinterprets a classic song as rock, acoustic, folk, jazz, Chinese-style, ballad, or a new vocal character, and reviews recognizable reference influence, arrangement freshness, vocal delivery, lyrics, pronunciation, and structure. Use it for classic-song reinterpretation, genre swaps, creator demos, tribute performances, and personal practice recordings, with one cover generation per run and honest post-result review.",
@@ -71,5 +71,5 @@
   },
   "name": "ai-song-cover-studio",
   "schema_version": 1,
-  "version": "0.2.6"
+  "version": "0.2.7"
 }

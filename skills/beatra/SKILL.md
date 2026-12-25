@@ -7,7 +7,7 @@ description: "Create AI images, videos, music, and voice, look up public social 
 
 **What you end up with.** Per run, one of:
 
-- **Images** — one to four, one by default.
+- **Images** — one to four per request, one by default.
 - **Video** — a generated, animated, edited, extended, or composed clip, plus a separate last-frame still you can ask for on the models that offer one. Several clips made as one piece arrive joined into one video.
 - **Music** — a song or instrumental, delivered as every clip the model returns.
 - **Speech & dialogue** — single-speaker narration or multi-speaker dialogue audio with optional free aligned subtitles (`output.subtitles`), converted speech, or generated sound effects.
@@ -15,6 +15,17 @@ description: "Create AI images, videos, music, and voice, look up public social 
 - **A reusable cloned voice or saved presenter avatar.**
 - **A rewritten production prompt or Smart Voice Director reading script.**
 - **Public social data**, returned as JSON.
+
+**Everyday requests and where they start.**
+
+- **Poster** — `beatra.images.generate` from a description alone, `beatra.images.transform` when the user gives a picture to use or follow, such as a photo, product, logo, or a poster whose style they like, or `beatra.images.edit` when the user's own poster or photo stays and only part of it changes. Quote every line of text the poster must show, word for word, and set a new poster's canvas to where it will be used, such as `3:4` or `9:16`; use `3:4` when the user does not say.
+- **Article cover or video cover** — the same choice of tool as a poster: `7:3` for a WeChat article cover, `16:9` for another article or a landscape video, the video's own shape such as `9:16` or `3:4` for a vertical one, with the title and subject near the center so a tighter crop still reads.
+- **Profile picture** — `beatra.images.transform` from the user's photo on a `1:1` canvas, naming what must stay recognizable; `beatra.images.generate` when there is only a description.
+- **Product main image** — `beatra.images.edit` with the user's real product photo as the base, on a `1:1` canvas unless the user names another: change the background, keep the shape, label, and color.
+- **Short-drama storyboard** — write the beats first. Take the user's own character picture when there is one; for three or more beats without one, make one character image and show it. Then make one `9:16` still per beat with `beatra.images.transform`, passing that picture every time so the face and outfit stay the same. With one or two beats and no picture, make the first still with `beatra.images.generate` and pass it to `beatra.images.transform` for the second. When it takes more than 3 paid calls, [price the whole job](references/price-a-whole-job.md) before making the first image.
+- **Lip-synced video** — a portrait plus narration, through the talking-presenter route below.
+- **Spring Festival or New Year greeting video** — the talking-presenter route when someone in the video, a person or a character, says the greeting. For a festive scene where no one speaks, animate the user's own picture when there is one; without one, make one `beatra.images.generate` keyframe first and animate it once the user accepts it. Show the production card before `beatra.videos.animate`; when music or narration is added, [price the whole job](references/price-a-whole-job.md) on one card.
+- **Annual-meeting opening video** — a few short clips in one style and one instrumental, joined with `beatra.videos.compose`; with no picture to start from, make one opening keyframe first, then [price the whole job](references/price-a-whole-job.md) before the clips.
 
 A returned file is delivered with whichever of its real dimensions, duration,
 format, and size the finished task actually reports. The exact rendered format

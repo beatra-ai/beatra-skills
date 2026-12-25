@@ -1,5 +1,5 @@
 {
-  "changelog": "Updated the Chinese name and keywords.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "WeChat Official Account Cover Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/wechat-cover-maker",
@@ -78,5 +78,5 @@
   },
   "name": "wechat-cover-maker",
   "schema_version": 1,
-  "version": "0.3.4"
+  "version": "0.3.5"
 }

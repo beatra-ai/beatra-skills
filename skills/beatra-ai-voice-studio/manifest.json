@@ -1,5 +1,5 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup, authentication, and audio guidance.",
   "display_name": "Beatra AI Voice Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/beatra-ai-voice-studio",
@@ -80,5 +80,5 @@
   },
   "name": "beatra-ai-voice-studio",
   "schema_version": 1,
-  "version": "0.4.1"
+  "version": "0.4.2"
 }

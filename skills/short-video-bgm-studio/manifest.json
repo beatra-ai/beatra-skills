@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Short Video BGM Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/short-video-bgm-studio",
-  "icon": "https://beatra.ai/textures/icons/short-video-bgm-studio-0.2.5.png",
+  "icon": "https://beatra.ai/textures/icons/short-video-bgm-studio-0.3.2.png",
   "localized": {
     "en": {
       "description": "Describe the footage and get an original instrumental track written for it, yours to keep and use commercially. This AI background music generator turns a scene, mood, and tempo feel into royalty-free BGM for short videos, vlogs, product clips, tutorials, livestream and store loops, podcast intros, and slideshow recaps, with an energy arc you choose — a calm or immediate opening, a lift at the moment that matters, a clean ending — room left for narration, and a result you can listen to before you publish.",
@@ -75,5 +75,5 @@
   },
   "name": "short-video-bgm-studio",
   "schema_version": 1,
-  "version": "0.3.2"
+  "version": "0.3.3"
 }

@@ -1,5 +1,5 @@
 {
-  "changelog": "First release: HappyWan videos of 2 to 45 seconds with sound, from a text prompt, a photo, first and last frames, references, or a clip you already have.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "HappyWan AI Video",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/happywan-ai-video",
@@ -75,5 +75,5 @@
   },
   "name": "happywan-ai-video",
   "schema_version": 1,
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

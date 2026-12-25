@@ -1,5 +1,5 @@
 {
-  "changelog": "Sound-effect descriptions now stay within the length the sound-effects model accepts.",
+  "changelog": "Clarified setup, authentication, and audio guidance.",
   "display_name": "Audio Drama Voice Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/audio-drama-voice-studio",
@@ -97,5 +97,5 @@
   },
   "name": "audio-drama-voice-studio",
   "schema_version": 1,
-  "version": "0.3.1"
+  "version": "0.3.2"
 }

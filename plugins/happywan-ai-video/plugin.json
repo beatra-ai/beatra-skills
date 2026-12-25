@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "happywan-ai-video",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Make HappyWan AI videos from text, a photo, first and last frames, or references: 2 to 45 seconds with sound, up to 1080p, for stories, ads, and social posts.",
   "author": {
     "name": "Beatra AI",

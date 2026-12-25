@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "WeChat Article Visual Story",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/wechat-article-visual-story",
-  "icon": "https://beatra.ai/textures/icons/wechat-article-visual-story-0.2.5.png",
+  "icon": "https://beatra.ai/textures/icons/wechat-article-visual-story-0.2.8.png",
   "localized": {
     "en": {
       "description": "Write the WeChat article and make its pictures in one pass. Give a topic, what you are promoting, and who it is for — this WeChat Official Account article generator returns title candidates written for the feed, the digest line, a full article body structured for how people actually read on a phone, then renders the 2.35:1 cover and a set of in-body images that hold one look from top to bottom. Use it for WeChat Official Account posts, brand and product articles, promotional long-form, founder and expert columns, case studies, content marketing programmes, and any long-form post where the writing and the pictures have to be produced together rather than handed between two people.",
@@ -76,5 +76,5 @@
   },
   "name": "wechat-article-visual-story",
   "schema_version": 1,
-  "version": "0.2.8"
+  "version": "0.2.9"
 }

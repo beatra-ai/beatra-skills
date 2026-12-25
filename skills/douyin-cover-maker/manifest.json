@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Douyin Cover Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/douyin-cover-maker",
-  "icon": "https://beatra.ai/textures/icons/douyin-cover-maker-0.2.3.png",
+  "icon": "https://beatra.ai/textures/icons/douyin-cover-maker-0.2.6.png",
   "localized": {
     "en": {
       "description": "Create a Douyin cover or vertical short-video cover from a video topic, hook, script, portrait, product photo, or reference image. This AI cover maker builds a clear focal visual and headline-safe composition for Douyin short-video covers, creator series, product demos, tutorials, food, lifestyle, and knowledge content, then refines an accepted draft into a consistent account-cover direction.",
@@ -66,5 +66,5 @@
   },
   "name": "douyin-cover-maker",
   "schema_version": 1,
-  "version": "0.2.6"
+  "version": "0.2.7"
 }

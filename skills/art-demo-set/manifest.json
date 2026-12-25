@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Art Demo Page",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/art-demo-set",
-  "icon": "https://beatra.ai/textures/icons/art-demo-set-0.2.3.png",
+  "icon": "https://beatra.ai/textures/icons/art-demo-set-0.2.6.png",
   "localized": {
     "en": {
       "description": "Turn user-supplied drawing steps into one still per art demo page. This classroom art still studio lays out each step-by-step art demo from the supplied demo points. Use it for art demonstration stills, drawing step pages, and an art demo set.",
@@ -57,5 +57,5 @@
   },
   "name": "art-demo-set",
   "schema_version": 1,
-  "version": "0.2.6"
+  "version": "0.2.7"
 }

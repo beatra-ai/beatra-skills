@@ -1,9 +1,9 @@
 {
-  "changelog": "Shared guidance refreshed across Beatra Skills.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "Amazon A+ Module Stills",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/amazon-a-plus-module-pack",
-  "icon": "https://beatra.ai/textures/icons/amazon-a-plus-module-pack-0.2.3.png",
+  "icon": "https://beatra.ai/textures/icons/amazon-a-plus-module-pack-0.2.6.png",
   "localized": {
     "en": {
       "description": "Turn seller-supplied selling points into one Amazon A+ module still per point. This A+ page still studio lays out each seller-supplied benefit as an Amazon A+ Content module for the A+ page. Use it for Amazon A+ modules, selling-point modules, and a brand-story A+ graphic.",
@@ -57,5 +57,5 @@
   },
   "name": "amazon-a-plus-module-pack",
   "schema_version": 1,
-  "version": "0.2.6"
+  "version": "0.2.7"
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "hidden": [
+    "ai-video-continuation",
+    "bilibili-publishing-pack",
+    "live-commerce-script-studio",
+    "publish-preflight-studio",
+    "rednote-beauty-note-maker",
+    "rednote-carousel-maker",
+    "rednote-cover-maker",
+    "rednote-food-note-maker",
+    "rednote-local-business-note-maker",
+    "rednote-note-copywriter",
+    "rednote-ootd-lookbook-maker",
+    "tiktok-shop-product-video-maker",
+    "video-realism-retoucher",
+    "wechat-channels-script-studio",
+    "youtube-caption-studio",
+    "youtube-thumbnail-maker",
+    "zhongcao-beauty-note-maker"
+  ]
+}

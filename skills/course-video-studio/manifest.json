@@ -1,5 +1,5 @@
 {
-  "changelog": "Instructor talking-head lesson clips now preserve facial identity, framing, and lip sync more steadily on every lecture segment.",
+  "changelog": "Clarified setup, authentication, and audio guidance.",
   "display_name": "Course Video Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/course-video-studio",
@@ -66,5 +66,5 @@
   },
   "name": "course-video-studio",
   "schema_version": 1,
-  "version": "0.3.4"
+  "version": "0.3.5"
 }
