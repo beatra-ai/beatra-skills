@@ -17,12 +17,13 @@ all `11` `capabilities.*` metadata fields (`supports_direction`,
 (`preview_url`, `kind`) for zero-cost auditions before paid synthesis. A display
 name or prose preference is never a valid submission value.
 
-Before choosing a model, language, or price, call `beatra.models.list` with the
-relevant capability filter (`"text_to_speech"`, `"text_to_dialogue"`,
-`"speech_script"`, `"voice_clone"`, `"sound_effects"`, `"audio_process"`,
-`"audio_voice_isolation"`, or `"text_to_music"`). For an explicit single-speaker
-model, require a current available card in `compatible_models` supporting the
-requested BCP-47 language. For `model: "auto"`, build the candidate set as
+Before choosing a model, language, or price, call `beatra.models.list` with
+exactly one capability, such as `{"capability": "text_to_speech"}`. The others
+are `"text_to_dialogue"`, `"speech_script"`, `"voice_clone"`,
+`"sound_effects"`, `"audio_process"`, `"audio_voice_isolation"`, and
+`"text_to_music"`. For an explicit single-speaker model, require a current
+available card in `compatible_models` supporting the requested BCP-47 language.
+For `model: "auto"`, build the candidate set as
 `models.list.auto.candidate_order ∩ frozen_voice.compatible_models ∩ live_available_cards`,
 preserving `candidate_order`. The auto set must be nonempty; a live compatible
 card outside `candidate_order` is explicit-only. If any auto candidate lacks
@@ -127,7 +128,8 @@ Every paid card states:
   plainly nothing paid yet on the first paid step; and
 - that a short balance is relayed with Beatra's official message and exact
   top-up URL verbatim, and nothing is submitted until the user says they have
-  topped up (do not require `beatra.wallet.get` before submitting).
+  topped up (do not require `beatra.wallet.get` before a first submission; after
+  a top-up, read it once).
 
 Wait for explicit approval of the current card. Sample approval never approves
 an episode; speech never approves music, SFX, or finishing; and music/SFX/
@@ -198,9 +200,10 @@ sample rate when present, `speech_start_seconds` / `speech_end_seconds` /
 `segments[]`), resolved model, usage, and returned billing facts. When returned
 audio is the sample, divide sample character count (not weighted total) by
 `duration_seconds / 60` to store `words_per_minute` on the show profile (before
-that, estimate at ~225 chars/min; leave unset if `duration_seconds` is
-missing). Never claim unmixed dialogue, music, and SFX artifacts are one mixed
-episode; if the host cannot play audio, state listening review is pending.
+that, estimate at ~225 chars/min in Chinese or ~900 chars/min, about 150 words,
+in English; leave unset if `duration_seconds` is missing). Never claim unmixed
+dialogue, music, and SFX artifacts are one mixed episode; if the host cannot
+play audio, state listening review is pending.
 
 ## Balance and error recovery
 
@@ -216,8 +219,9 @@ candidates with `beatra.tasks.get`; never claim a remote task proved a local ID.
   replayed under the same `client_request_id`. Any parameter change requires a
   new card and new ID. Never auto-retry paid steps.
 - `insufficient_balance`: relay official message + verbatim `topup_url`, wait
-  until user confirms top-up, then replay identical payload + ID. If the refusal
-  names another way forward, present it too and follow
+  until user confirms top-up, read `beatra.wallet.get` once so the client sees
+  the new balance, then replay identical payload + ID. If the refusal names
+  another way forward, present it too and follow
   [billing, errors, and recovery](billing-errors-and-recovery.md).
 - `voice_pending_activation`: activate per §5 Step E of the speech guide (live
   price on the card, then one `beatra.voices.activate` call after the user

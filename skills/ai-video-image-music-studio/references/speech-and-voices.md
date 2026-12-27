@@ -59,16 +59,17 @@ silently.
 `language` is an optional provider-neutral BCP-47 tag. Use it only when the
 user requests a language or context establishes one clearly; otherwise omit it
 for automatic detection. When language support matters, use
-`beatra.models.list` with the text-to-speech capability and read the exact
+`beatra.models.list` with `{"capability": "text_to_speech"}` and read the exact
 model card's current `constraints.supported_languages`. Do not maintain a
 static language list or expose a supplier-private language parameter.
 
 Speech pricing uses weighted characters: each Han ideograph counts as two and
 every other character counts as one. Credits are linear per 1,000 weighted
 characters, so a request with less than 1,000 is charged for its actual weighted
-characters rather than a full block. Use current model discovery for the live
-rate. The request estimate is prepaid; failed tasks are refunded. Terminal
-usage and billing are final truth.
+characters rather than a full block. Read the live rate from
+`beatra.models.list` with `{"capability": "text_to_speech"}`. The request
+estimate is prepaid; failed tasks are refunded. Terminal usage and billing are
+final truth.
 
 ## Clone an authorized voice
 
@@ -81,7 +82,7 @@ owner's permission. Possession of an audio file is not consent.
    `python3 scripts/mcp_client.py upload <path> --mime-type <type>` and reuse the
    returned artifact. An already returned artifact or supported direct HTTPS
    media value does not need another upload.
-3. Call `beatra.models.list` for the voice-clone capability, admit the sample,
+3. Call `beatra.models.list` with `{"capability": "voice_clone"}`, admit the sample,
    select the clone model as described in
    [speech and audio](speech-and-audio.md) §5, and show the clone admission
    card with the live clone price before any `client_request_id`: route, tool
@@ -91,9 +92,10 @@ owner's permission. Possession of an audio file is not consent.
    display name and one new stable `client_request_id`.
 5. Submit exactly once and poll the same task with `beatra.tasks.get`. Do not
    create another clone while it is queued or running. On
-   `insufficient_balance`, keep the URL exact and retry the same frozen ID only
-   after the user says they have topped up. If the refusal names another way
-   forward, present it too and follow
+   `insufficient_balance`, keep the URL exact. Only after the user says they have
+   topped up, read `beatra.wallet.get` once so the client sees the new balance,
+   then retry the same frozen ID. If the refusal names another way forward,
+   present it too and follow
    [billing, errors, and recovery](billing-errors-and-recovery.md).
 
 A one-step clone is ready for use as soon as its task succeeds. When a clone
@@ -102,5 +104,5 @@ result or a listed voice has status `pending_activation`, follow §5 Step E of
 returned `voice_id`, display name, and any other returned voice fields. Voice
 cloning is charged once: when a one-step clone succeeds, or when a previewed
 voice is activated. Later speech usage is separate. Failed tasks are refunded.
-Use `beatra.models.list` with the voice-clone capability for current constraints
+Use `beatra.models.list` with `{"capability": "voice_clone"}` for current constraints
 and price.

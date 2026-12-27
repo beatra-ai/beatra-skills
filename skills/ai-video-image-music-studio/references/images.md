@@ -50,16 +50,20 @@ model. Inputs are never silently dropped or merged.
 Treat an explicit model as a compatibility commitment: reject unsupported
 input counts or controls instead of changing the request.
 
-Use `beatra.models.list` before making model, control, canvas, compatibility, or
-cost claims. The returned interface card is current truth. Do not invent a
-control or silently remove one that the chosen model cannot honor.
+Use `beatra.models.list` (`{"capability": "text_to_image"}`,
+`{"capability": "image_to_image"}`, or `{"capability": "image_edit"}`) before
+making model, control, canvas, compatibility, or cost claims. The returned
+interface card is current truth. Do not invent a control or silently remove one
+that the chosen model cannot honor.
 
 ## Price, submission, and recovery
 
 Image prices are whole credits per successful image. Query
-`beatra.models.list` for the live `pricing.options`, estimate formula, and
-billing basis. Match an option only when every entry in its `dimensions` agrees
-with the admitted request; an empty dimensions object is the default option.
+`beatra.models.list` with the chosen action's capability, such as
+`{"capability": "text_to_image"}`, for the live `pricing.options`, estimate
+formula, and billing basis. Match an option only when every entry in its
+`dimensions` agrees with the admitted request; an empty dimensions object is the
+default option.
 For a preset canvas, its tier supplies the `resolution` dimension. If a target
 canvas or request-dependent `auto` route does not identify one option uniquely,
 do not invent a tier: show the live range and use the highest eligible option as

@@ -3,6 +3,36 @@
 Prefer Beatra's automatic routing. Omit `model`, or leave it as `auto`, unless
 the user explicitly names a model or asks to choose, compare, or change models.
 
+Every `beatra.models.list` call needs exactly one capability:
+
+```bash
+echo '{"capability": "text_to_image"}' | python3 scripts/mcp_client.py call beatra.models.list
+```
+
+| Work | `capability` |
+| --- | --- |
+| `beatra.images.generate` | `text_to_image` |
+| `beatra.images.transform` | `image_to_image` |
+| `beatra.images.edit` | `image_edit` |
+| `beatra.videos.enhance_prompt` | `video_prompt_enhancement` |
+| `beatra.videos.generate` | `text_to_video` |
+| `beatra.videos.animate` | `image_to_video` |
+| `beatra.videos.generate_from_references` | `reference_to_video` |
+| `beatra.videos.interpolate` | `frames_to_video` |
+| `beatra.videos.edit` | `video_edit` |
+| `beatra.videos.extend` | `video_extend` |
+| `beatra.music.generate` | `text_to_music`, or `reference_audio_to_music` with reference audio |
+| `beatra.music.edit`: extend, replace a section | `music_extend`, `music_replace_section` |
+| `beatra.music.edit`: add vocals or accompaniment | `music_add_vocals`, `music_add_instrumental` |
+| `beatra.music.edit` `create_persona`, `beatra.music.personas.create_from_song`: save a song's singer | `music_persona` |
+| `beatra.music.personas.enroll_voice`, `beatra.music.personas.verify_voice`: a singer from the user's own voice | `music_voice_enrollment` (free), `music_voice_persona` |
+| `beatra.music.edit`: lyric timing, cover art, song video, WAV | `music_lyrics_timing`, `music_cover_image`, `music_video`, `music_wav` |
+| `beatra.audio.process`: finishing, stems, voice isolation | `audio_process`, `audio_stem_separation`, `audio_voice_isolation` |
+| `beatra.speech.synthesize`, `beatra.speech.synthesize_dialogue` | `text_to_speech`, `text_to_dialogue` |
+| `beatra.speech.prepare_script` | `speech_script` |
+| `beatra.voices.clone` | `voice_clone` |
+| `beatra.audio.generate_sfx` | `sound_effects` |
+
 When model choice matters, call `beatra.models.list` for the exact generation
 capability. Present only the returned selectable models and use its current
 constraints, defaults, supported media combinations, and customer price inputs.
@@ -46,8 +76,7 @@ Requests below 1,000 are not rounded to a full block. Smart Voice Director
 (`speech_script`) bills per call (48-hour identical `input`/`instructions`/`language`/`context`
 re-calls swapping only `voice` or `model` add zero charge), sound effects
 (`sound_effects`) bill per generated `0.5–30 s` clip, and audio finishing or
-music editing bills under its exact capability (`audio_process`,
-`audio_stem_separation`, `audio_voice_isolation`, `music_edit`). The
+music editing bills under its exact capability in the table above. The
 customer-facing task contract remains asynchronous while Beatra performs
 automatic execution routing internally. The exact TTS model card's
 `constraints.supported_languages` is the source of truth for the
@@ -71,5 +100,7 @@ success, use the task's returned usage and billing as truth:
 `charged_credits` includes all debits, `refunded_credits` includes any
 unused-estimate refund, and `net_charged_credits` is the final charge.
 
-Do not list model catalogs from memory and do not call model discovery as a
-routine prerequisite for generation.
+Do not list model catalogs from memory. Look up the live price before every step
+that waits for a confirmation card (the root Skill and the step's own reference
+name these steps); otherwise do not call model discovery as a routine
+prerequisite for generation.

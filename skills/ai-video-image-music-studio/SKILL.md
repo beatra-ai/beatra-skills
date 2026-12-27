@@ -28,8 +28,18 @@ use REST/OpenAPI as a fallback. For an ordinary call, run:
 python3 scripts/mcp_client.py call <tool-name>
 ```
 
-Provide exactly one JSON object on stdin. Do not put user content, local paths,
-or credentials in command arguments. The bundled client adds transport
+Provide exactly one JSON object on stdin. A price lookup, for example, names
+exactly one capability:
+
+```bash
+echo '{"capability": "text_to_video"}' | python3 scripts/mcp_client.py call beatra.models.list
+```
+
+This one-line form suits short lookups; for prompts, lyrics, or scripts, write
+the JSON to a UTF-8 file and run
+`python3 -X utf8 scripts/mcp_client.py call <tool-name> < request.json` (in
+PowerShell, inside `cmd /c "…"`). Do not put user content, local paths, or
+credentials in command arguments. The bundled client adds transport
 attribution itself and performs its cached, best-effort, non-billable
 `beatra.installations.register` step automatically; registration failure never
 blocks the user's requested work. Use
@@ -88,14 +98,18 @@ gap with another tool or service.
   `beatra.videos.interpolate`, `beatra.videos.edit`, or
   `beatra.videos.extend`. When the request is text-led and there is no usable
   still, the first paid stage is `beatra.videos.enhance_prompt` or one
-  `beatra.images.generate` keyframe, each with its own card. That gift-sized
+  `beatra.images.generate` keyframe (price lookup:
+  `{"capability": "text_to_image"}`), each with its own card. That gift-sized
   first win does not authorize any later video call. Before
   `beatra.videos.generate`, `beatra.videos.animate`,
   `beatra.videos.interpolate`, `beatra.videos.generate_from_references`,
-  `beatra.videos.edit`, or `beatra.videos.extend`, call `beatra.models.list`,
-  admit the complete payload, write the shortest admitted duration (audio-led
-  and extend rules unchanged), and show the video admission card. Without a
-  live card, do not name a model or a price. Choose with
+  `beatra.videos.edit`, or `beatra.videos.extend`, call `beatra.models.list`
+  with that action's capability: `{"capability": "text_to_video"}` (generate),
+  `image_to_video` (animate), `frames_to_video` (interpolate),
+  `reference_to_video` (generate_from_references), `video_edit`, or
+  `video_extend`. Then admit the complete payload, write the shortest admitted
+  duration (audio-led and extend rules unchanged), and show the video admission
+  card. Without a live card, do not name a model or a price. Choose with
   [videos](references/videos.md), then load
   [video controls](references/video-controls.md) or
   [video recipes](references/video-recipes.md) only when needed.
@@ -120,8 +134,12 @@ gap with another tool or service.
   a song, narration, or video, because a direct request has no card to add it
   to. It never uses the video or clone admission card. The card shows the work
   and which call, the live price from `beatra.models.list` for that step's
-  capability (`music_edit`, `audio_process`/`audio_stem_separation`/`audio_voice_isolation`,
-  `speech_script`, `text_to_dialogue`, or `sound_effects`), one paid call, one
+  own capability: `{"capability": "speech_script"}`, `text_to_dialogue`,
+  `sound_effects`, `audio_process`, `audio_stem_separation` for stems,
+  `audio_voice_isolation` to isolate a voice, or, for a song edit, that edit's
+  own capability, such as `music_extend` for a longer song or `music_wav` for a
+  WAV version
+  ([models](references/models.md) lists one for each step), one paid call, one
   new `client_request_id`, what the user keeps if they stop, and that a short
   balance is relayed with the returned message and its top-up link exactly, then
   the agent waits.
@@ -145,10 +163,13 @@ gap with another tool or service.
   voice-owner consent. Follow [speech and voices](references/speech-and-voices.md)
   and [speech and audio](references/speech-and-audio.md).
 - When model selection, compatibility, supported controls, or an estimate
-  matters, use `beatra.models.list` and treat its returned interface card as
+  matters, call `beatra.models.list` with exactly one capability, for example
+  `{"capability": "text_to_image"}`, and treat its returned interface card as
   current truth. Follow [models](references/models.md). Do not maintain model,
   price, language, default, or reference-limit lists from memory, and without
-  a live card do not name a model or a price.
+  a live card do not name a model or a price. When the user asked only about
+  models or prices, end the answer with one sentence offering to create what
+  they have in mind.
 - When the user asks how many credits remain or whether a live estimate fits,
   call `beatra.wallet.get`. When they ask what was charged, call
   `beatra.wallet.ledger`. Both are read-only.
@@ -240,9 +261,10 @@ with the saved payload before deciding that it is the same work. Never create a
 replacement because a response was lost or a task is still queued or running.
 
 On `insufficient_balance`, relay the returned public message, keep the top-up
-URL inside the balance error exact, translate the rest, and retry the same
-frozen `client_request_id` only after the user says they have topped up. If the
-refusal names another way forward, present it too and follow
+URL inside the balance error exact, and translate the rest. Only after the user
+says they have topped up, read `beatra.wallet.get` once so the client sees the
+new balance, then retry the same frozen `client_request_id`. If the refusal
+names another way forward, present it too and follow
 [billing, errors, and recovery](references/billing-errors-and-recovery.md).
 State that nothing was charged only when the error says so. Do not invent a
 top-up operation or an account mutation. Use the `topup_url` from

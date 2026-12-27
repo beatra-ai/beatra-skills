@@ -10,7 +10,7 @@ Agent Skills for creative production. Each skill runs in your agent and renders 
 | **What it does** | Agent Skills that plan, direct, and review AI images, video, music, and voice, then render them on Beatra. |
 | **Models** | GLM-5.3-Flash, MiniMax M3.1 Flash, MiniMax M3, Qwen Image 3.0, MiniMax H3 Image, Qwen Image 2.0 Fast, Qwen Image 3.0 Pro, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst, GPT Image 2, Wan Image 2.7 Fast, Qwen Image 2.0 Pro, Wan Image 2.7 Pro, Gemini Nano Banana 3, Wan 3.0 Video, Seedance 2.0 Mini, Wan 2.7, MiniMax H3, HappyHorse 1.1, Seedance 2.0 Fast, Seedance 2.0, Wan 3.0 Video Prime, Seedance 2.5, HappyWan, HappyWan Prime, Wan 2.7 Video Edit, HappyHorse 1.0 Video Edit, Suno 6, MiniMax Music 3.0, MiniMax Speech 2.8 HD, MiniMax Speech 2.8 Turbo, Doubao Seed TTS 3.0, Doubao Seed TTS 2.0, ElevenLabs v4 Turbo, ElevenLabs v4, MiniMax Voice Clone, ElevenLabs Voice Clone, ElevenLabs Sound Effects v3, Doubao Seed ASR 2.0, ElevenLabs Scribe v3, ElevenLabs Speech-to-Speech v2, Beatra Audio v1, Beatra Stems v1, ElevenLabs Audio Isolation |
 | **Requirements** | Python 3.10+ and an agent that loads `SKILL.md` |
-| **Cost** | Free to install. Each render uses credits on your Beatra account, and paid steps run only when you ask for that exact render or approve its card. |
+| **Cost** | Free to install. New Beatra accounts include 600 starter credits (no card required, non-expiring). One-time purchases with no auto-renewal: Starter $9.90 (17,000 credits, 30 days) or non-expiring top-up packs from $5 (7,500 credits). Paid steps run only when you ask for that render or approve its price card. |
 | **Works with** | Claude Code, Cursor, Codex, Windsurf, Cline, OpenClaw |
 
 Every skill here is the same package Beatra publishes to its official channels,
@@ -157,12 +157,12 @@ Facts checked on 2026-10-16. Corrections: open an issue in [beatra-ai/beatra-ski
 | [`ai-music-video-clip-maker`](skills/ai-music-video-clip-maker) | Create a short visual clip guided by a song's mood and rhythm — turn a music excerpt and visual direction into a cinematic promo clip, animate cover art in time with the music, or build a mood visual from loose references. | 0.3.1 |
 | [`ai-photo-cleanup-studio`](skills/ai-photo-cleanup-studio) | Point at what you want gone and get the photo back without it, with the space behind filled to match. | 0.2.6 |
 | [`ai-photo-restyler`](skills/ai-photo-restyler) | Turn a photo into anime, manga, comic, cartoon, watercolor, clay, or 3D character art while the subject stays recognisable, and repeat the same look across a whole set. | 0.2.8 |
-| [`ai-podcast-voiceover`](skills/ai-podcast-voiceover) | Turn an article, notes, or finished script into a listenable solo podcast episode with a consistent host voice, natural pacing, pronunciation control, and MP3 delivery. | 0.3.4 |
+| [`ai-podcast-voiceover`](skills/ai-podcast-voiceover) | Turn an article, notes, or finished script into a listenable solo podcast episode with a consistent host voice, natural pacing, pronunciation control, and MP3 delivery. | 0.3.5 |
 | [`ai-short-drama-shot-maker`](skills/ai-short-drama-shot-maker) | Generate one cinematic vertical micro-drama shot from a frozen beat and references — from text alone, an approved opening image, two endpoint images, or loose actor and location references. | 0.3.2 |
 | [`ai-song-cover-studio`](skills/ai-song-cover-studio) | Upload a reference song and reimagine it as a new cover — change the genre, arrangement, and vocal direction into rock, acoustic, folk, jazz, or Chinese-style. | 0.2.7 |
 | [`ai-sound-effects-generator`](skills/ai-sound-effects-generator) | Describe the sounds you need and get a named set of sound effects: UI clicks, whooshes, foley, game SFX, loopable ambience, and white noise beds up to an hour. | 0.1.2 |
 | [`ai-storyboard-generator`](skills/ai-storyboard-generator) | Turn a script, scene, or ad brief into a practical shot list and one to four storyboard key-frame images. | 0.3.2 |
-| [`ai-video-image-music-studio`](skills/ai-video-image-music-studio) | Generate AI video, images, music, and voice-over in one creative flow, edit visual results, and keep every finished piece easy to find. | 0.3.7 |
+| [`ai-video-image-music-studio`](skills/ai-video-image-music-studio) | Generate AI video, images, music, and voice-over in one creative flow, edit visual results, and keep every finished piece easy to find. | 0.3.8 |
 | [`ai-video-restyler`](skills/ai-video-restyler) | Restyle one short video into a new visual treatment — turn live action into anime, illustration, Chinese comic, ink, clay, or cyberpunk while keeping the subject, action, and camera. | 0.2.8 |
 | [`amazon-a-plus-module-pack`](skills/amazon-a-plus-module-pack) | Turn seller-supplied selling points into one Amazon A+ module still per point. | 0.2.7 |
 | [`art-demo-set`](skills/art-demo-set) | Turn user-supplied drawing steps into one still per art demo page. | 0.2.7 |
@@ -173,18 +173,11 @@ Facts checked on 2026-10-16. Corrections: open an issue in [beatra-ai/beatra-ski
 | [`beatra-ai-music-creator`](skills/beatra-ai-music-creator) | Turn a theme, lyric, scene, or reference audio into reviewable songs, instrumentals, BGM, and soundtracks with a clear creative direction and focused revisions. | 1.5.2 |
 | [`beatra-ai-video-studio`](skills/beatra-ai-video-studio) | Generate, animate, edit, and extend short AI videos for ads, product stories, social posts, b-roll, transitions, and cinematic concepts. | 1.4.2 |
 | [`beatra-ai-voice-studio`](skills/beatra-ai-voice-studio) | Choose or reuse a voice, turn scripts into ready-to-edit narration, plan ordered long-form or multilingual audio, and create a reusable custom voice. | 0.4.2 |
-| [`bilibili-thumbnail-maker`](skills/bilibili-thumbnail-maker) | Turn a Bilibili video topic, title, script, clip frame, portrait, product photo, or draft into a clear Bilibili video thumbnail with a strong visual hook and headline-safe space. | 0.2.7 |
-| [`bilibili-video-storyboard`](skills/bilibili-video-storyboard) | Turn a Bilibili topic, title, outline, or script into a chapter-led shot list and one to four key storyboard frames for an explainer, review, tutorial, vlog, gameplay, or creative video. | 0.2.8 |
 | [`comment-voc-miner`](skills/comment-voc-miner) | Give a post link, a category, or comments you already copied, and get objections, verbatim lines, FAQ answers, and spoken hooks written in the audience's own words. | 0.2.8 |
 | [`course-narration-studio`](skills/course-narration-studio) | Turn lecture manuscripts and course slides into a lecture-by-lecture narration pack with one consistent teacher voice. | 0.3.3 |
 | [`course-video-studio`](skills/course-video-studio) | Turn lecture scripts and one authorized teacher portrait into talking-head lesson videos. | 0.3.5 |
 | [`cover-performance-preflight`](skills/cover-performance-preflight) | Review an existing thumbnail or cover, optionally against what already ranks for the same topic, receive a practical improvement plan, and create two or three visual candidates ready to compare. | 0.2.6 |
 | [`creator-account-teardown`](skills/creator-account-teardown) | Read a creator account from a handle, or from the screenshots, bio, captions, and visible post metrics you have, diagnose its positioning, audience, content matrix, hook pattern, and cadence, then turn all of it into your own positioning, pillars, hook formula, opening plan, and a first post produced with its cover rendered and its script voiced. | 0.3.4 |
-| [`douyin-cover-maker`](skills/douyin-cover-maker) | Turn a short-video topic, hook, portrait, product photo, or reference image into a clear vertical Douyin cover with a bold focal visual and a headline-safe composition. | 0.2.7 |
-| [`douyin-data-brief`](skills/douyin-data-brief) | Give a Douyin link, a keyword, or counts you already copied, and get an attributed one-page brief. | 0.2.5 |
-| [`douyin-live-commerce-visual-kit`](skills/douyin-live-commerce-visual-kit) | Turn a live-selling theme, product details, product photos, and brand references into a coordinated Douyin live-commerce visual kit with a pre-live promo cover, product selling-point card, and live-room background or overlay visual. | 0.2.5 |
-| [`douyin-ugc-ad-creator`](skills/douyin-ugc-ad-creator) | Turn a product photo, selling point, and creator direction into a short vertical Douyin UGC ad with an AI presenter, natural spoken pitch, and a clear product moment. | 0.3.5 |
-| [`douyin-video-script-maker`](skills/douyin-video-script-maker) | Turn a video topic, product, service, or creator idea into three hooks and a ready-to-film Douyin script with spoken lines, shot beats, caption cues, a title, hashtags, and a comment prompt. | 0.3.2 |
 | [`ecommerce-detail-module-studio`](skills/ecommerce-detail-module-studio) | Create three to six coordinated ecommerce detail modules with a product story and layout guide. | 0.2.7 |
 | [`ecommerce-listing-image-set`](skills/ecommerce-listing-image-set) | Turn verified SKU facts and product photos into a cohesive ecommerce image set with a hero image, feature visuals, lifestyle scenes, size views, and in-box images. | 0.3.4 |
 | [`first-last-frame-video`](skills/first-last-frame-video) | Turn two approved images into one directed clip — generate a smooth transition from a first frame to a last frame for transformations, reveals, and scene changes. | 0.3.1 |
@@ -223,20 +216,33 @@ Facts checked on 2026-10-16. Corrections: open an issue in [beatra-ai/beatra-ski
 | [`suno-lyrics-to-song`](skills/suno-lyrics-to-song) | Turn complete lyrics, rough drafts, loose lines, or a hook into a structured Suno song with custom lyrics, clear sections, style, mood, arrangement, and vocal direction. | 0.3.6 |
 | [`talking-avatar-video`](skills/talking-avatar-video) | Turn one portrait and a short script or speech track into a directed talking-avatar video for explainers, announcements, lessons, and product messages. | 0.4.1 |
 | [`talking-pet-video`](skills/talking-pet-video) | Turn one clear pet photo and a short message or voice clip into a shareable talking-pet clip. | 0.3.1 |
-| [`taobao-main-video-maker`](skills/taobao-main-video-maker) | Turn product photos and selling points into a concise Taobao or Tmall product main-image video with a clear opening, product details, and a clean finish. | 0.3.0 |
 | [`used-car-walkaround`](skills/used-car-walkaround) | Turn one used-car condition sheet into a listing hero still and a speakable walkaround script, then turn that still into one used car walkaround clip. | 0.3.1 |
 | [`video-generation-studio`](skills/video-generation-studio) | Generate, animate, edit, and extend short AI videos for ads, product stories, social posts, b-roll, transitions, and cinematic concepts. | 0.3.0 |
 | [`viral-video-teardown-remake`](skills/viral-video-teardown-remake) | Paste the link or bring the file, break a short video that worked into its hook, beats, and call to action, then rebuild that structure around your own subject as a shot list, beat frames, and narration — delivered as one vertical clip animated from your opening frame, or, when the reference cuts too fast or runs too long for a single take, as segmented sources with captions and a timecoded edit list. | 0.5.2 |
 | [`voice-clone-series-studio`](skills/voice-clone-series-studio) | Clone one voice you own and keep using it for a series of episodes, updates, and lessons. | 0.2.8 |
-| [`voice-cloning-studio`](skills/voice-cloning-studio) | Create a reusable personal or brand voice from a clean audio sample, give it a memorable name, and hear it in a short test reading. | 0.3.5 |
+| [`voice-cloning-studio`](skills/voice-cloning-studio) | Create a reusable personal or brand voice from a clean audio sample, give it a memorable name, and hear it in a short test reading. | 0.3.6 |
 | [`voiceover-narration-studio`](skills/voiceover-narration-studio) | Choose or reuse a voice, turn scripts into ready-to-edit narration, plan ordered long-form or multilingual audio, and create a reusable custom voice. | 0.3.3 |
+| [`whiteboard-animation-maker`](skills/whiteboard-animation-maker) | Turn a concept, a script, or a benchmark video into a vertical black-and-white hand-drawn whiteboard film, with stroke-by-stroke Chinese and English words, cards and diagrams, and spoken narration. | 0.3.4 |
+
+<details>
+<summary>Mainland China platform skills (21)</summary>
+
+| Skill | What it does | Version |
+| --- | --- |
+| [`bilibili-thumbnail-maker`](skills/bilibili-thumbnail-maker) | Turn a Bilibili video topic, title, script, clip frame, portrait, product photo, or draft into a clear Bilibili video thumbnail with a strong visual hook and headline-safe space. | 0.2.7 |
+| [`bilibili-video-storyboard`](skills/bilibili-video-storyboard) | Turn a Bilibili topic, title, outline, or script into a chapter-led shot list and one to four key storyboard frames for an explainer, review, tutorial, vlog, gameplay, or creative video. | 0.2.8 |
+| [`douyin-cover-maker`](skills/douyin-cover-maker) | Turn a short-video topic, hook, portrait, product photo, or reference image into a clear vertical Douyin cover with a bold focal visual and a headline-safe composition. | 0.2.7 |
+| [`douyin-data-brief`](skills/douyin-data-brief) | Give a Douyin link, a keyword, or counts you already copied, and get an attributed one-page brief. | 0.2.5 |
+| [`douyin-live-commerce-visual-kit`](skills/douyin-live-commerce-visual-kit) | Turn a live-selling theme, product details, product photos, and brand references into a coordinated Douyin live-commerce visual kit with a pre-live promo cover, product selling-point card, and live-room background or overlay visual. | 0.2.5 |
+| [`douyin-ugc-ad-creator`](skills/douyin-ugc-ad-creator) | Turn a product photo, selling point, and creator direction into a short vertical Douyin UGC ad with an AI presenter, natural spoken pitch, and a clear product moment. | 0.3.5 |
+| [`douyin-video-script-maker`](skills/douyin-video-script-maker) | Turn a video topic, product, service, or creator idea into three hooks and a ready-to-film Douyin script with spoken lines, shot beats, caption cues, a title, hashtags, and a comment prompt. | 0.3.2 |
+| [`taobao-main-video-maker`](skills/taobao-main-video-maker) | Turn product photos and selling points into a concise Taobao or Tmall product main-image video with a clear opening, product details, and a clean finish. | 0.3.0 |
 | [`wechat-article-visual-pack`](skills/wechat-article-visual-pack) | Turn a WeChat Official Account article, outline, or brand imagery into a coordinated lead cover and supporting article-image set. | 0.2.7 |
 | [`wechat-article-visual-story`](skills/wechat-article-visual-story) | Give a topic and get title candidates, the digest line, a full article body written for phone reading, a 2.35:1 cover, and in-body images that answer specific paragraphs. | 0.2.9 |
 | [`wechat-channels-cover-maker`](skills/wechat-channels-cover-maker) | Turn a video topic, title, script, key frame, portrait, product photo, or reference image into a clear WeChat Channels cover with a focal visual and text-safe space. | 0.2.7 |
 | [`wechat-channels-product-video`](skills/wechat-channels-product-video) | Turn a real product photo and confirmed product details into a clear vertical WeChat Channels product showcase video, title, and publishing copy. | 0.3.2 |
 | [`wechat-cover-maker`](skills/wechat-cover-maker) | Turn an article title, topic, or reference image into a WeChat Official Account cover, article hero image, post cover, or supporting article visual with headline-safe space and focused refinement. | 0.3.5 |
 | [`wechat-moments-poster-maker`](skills/wechat-moments-poster-maker) | Turn a campaign message, event, offer, product photo, or brand reference into a share-ready WeChat Moments poster with a clear visual hook and text-safe composition. | 0.2.5 |
-| [`whiteboard-animation-maker`](skills/whiteboard-animation-maker) | Turn a concept, a script, or a benchmark video into a vertical black-and-white hand-drawn whiteboard film, with stroke-by-stroke Chinese and English words, cards and diagrams, and spoken narration. | 0.3.4 |
 | [`xiaohongshu-note-research`](skills/xiaohongshu-note-research) | Give a category, a note link, or notes you already copied, and get title patterns, structure, and followable angles. | 0.2.5 |
 | [`zhongcao-carousel-maker`](skills/zhongcao-carousel-maker) | Turn a post outline, product details, photo set, or style reference into an ordered 3:4 Xiaohongshu carousel with a hook cover and coherent supporting slides. | 0.2.6 |
 | [`zhongcao-cover-maker`](skills/zhongcao-cover-maker) | Turn a photo or a topic idea into a scroll-stopping vertical 3:4 Xiaohongshu cover with clean backgrounds, bold focal composition, and text-safe areas for beauty, food, fashion, and lifestyle notes. | 0.3.1 |
@@ -244,6 +250,8 @@ Facts checked on 2026-10-16. Corrections: open an issue in [beatra-ai/beatra-ski
 | [`zhongcao-local-business-note-maker`](skills/zhongcao-local-business-note-maker) | Turn a storefront photo, service image, merchant brief, or brand reference into a coordinated vertical 3:4 REDnote local-business note with a cover, store or service highlight, and a closing visual with room for visit details. | 0.2.6 |
 | [`zhongcao-note-copywriter`](skills/zhongcao-note-copywriter) | Turn a product, experience, topic, or audience brief into Xiaohongshu title options, a readable note body, cover text, hashtags, and a natural comment starter. | 0.3.0 |
 | [`zhongcao-ootd-lookbook-maker`](skills/zhongcao-ootd-lookbook-maker) | Turn outfit photos and styling ideas into a coordinated vertical 3:4 REDnote OOTD lookbook, with cover, full-look, detail, and lifestyle images plus a ready-to-post fashion story. | 0.2.7 |
+
+</details>
 
 ## Updates and security
 
@@ -261,11 +269,8 @@ Media generation runs on Beatra's cloud service under the [Beatra Terms of Servi
 
 ## Links
 
-- Beatra — https://beatra.ai?utm_source=github&utm_medium=collection&utm_campaign=beatra-skills
+- Beatra — https://beatra.ai?utm_source=github&utm_medium=collection&utm_campaign=beatra-skills · https://www.beatra.cn?utm_source=github&utm_medium=collection&utm_campaign=beatra-skills (China)
 - Skill catalog — https://beatra.ai/skills?utm_source=github&utm_medium=collection&utm_campaign=beatra-skills
-- Docs — https://docs.beatra.ai?utm_source=github&utm_medium=collection&utm_campaign=beatra-skills
+- Docs — https://docs.beatra.ai?utm_source=github&utm_medium=collection&utm_campaign=beatra-skills · https://docs.beatra.cn?utm_source=github&utm_medium=collection&utm_campaign=beatra-skills (China)
 - Console — https://console.beatra.ai
 - For AI agents — https://beatra.ai/llms.txt (index) · https://beatra.ai/llms-full.txt (every skill in one file)
-- WeChat mini program (mainland China) · 国内用户微信扫码使用
-
-<img src="assets/beatra-mini-program-qr.jpg" alt="Beatra WeChat mini program code" width="160">

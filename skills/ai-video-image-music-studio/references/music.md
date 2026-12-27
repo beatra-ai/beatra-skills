@@ -12,11 +12,11 @@ track guided by reference audio.
   preservation.
 
 Omit `model` unless the user explicitly chooses one. Use
-`beatra.models.list` with the text-to-music or reference-audio-to-music
-capability only when current compatibility, supported controls, constraints, or
-price matters. Model-specific options are accepted only when the returned
-interface card documents them; never move an option between model families or
-silently drop one.
+`beatra.models.list` with `{"capability": "text_to_music"}` or
+`{"capability": "reference_audio_to_music"}` only when current compatibility,
+supported controls, constraints, or price matters. Model-specific options are
+accepted only when the returned interface card documents them; never move an
+option between model families or silently drop one.
 
 For a local reference, use only:
 

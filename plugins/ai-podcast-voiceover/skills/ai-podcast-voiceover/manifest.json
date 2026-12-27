@@ -1,5 +1,5 @@
 {
-  "changelog": "Clarified setup, authentication, and audio guidance.",
+  "changelog": "Starting an episode takes fewer steps, and English episodes are planned at an English speaking pace.",
   "display_name": "AI Podcast Voiceover",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ai-podcast-voiceover",
@@ -72,5 +72,5 @@
   },
   "name": "ai-podcast-voiceover",
   "schema_version": 1,
-  "version": "0.3.4"
+  "version": "0.3.5"
 }

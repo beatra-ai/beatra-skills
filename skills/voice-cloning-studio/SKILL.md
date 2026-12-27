@@ -30,10 +30,9 @@ requested voice work. Only call tools exposed on this account and listed by
 When Allow is still pending at the end of a turn, finish and deliver
 everything that needs no connection, in the format the user asked for:
 the consent checklist, the sample-readiness checks that can be judged
-locally (duration, format, noise), and the display name. Cloning waits
-until after Allow. Say in one line that the paid step continues on their
-next message after Allow; Allow only completes the connection, and the
-clone still waits for its six-field admission card on that next message.
+locally (duration, format, noise), and the display name. Cloning waits until after Allow. Say in one line that cloning continues on
+their next message after Allow; Allow only completes the connection, and any
+paid clone still waits for its six-field admission card on that next message.
 Do not fill the gap with another tool or service.
 
 ## Mandatory Confirmation 1: Consent and noisy-sample cleanup
@@ -80,21 +79,70 @@ When the cloned voice will speak in multi-speaker dialogue, be the target of
 speech-to-speech conversion, or carry expressive reads, select the clone card
 that states it and lists the job's language; other work keeps the default.
 
-## Six-field production card and cloning submission
+## Free preview (`preview_first: true`) vs. six-field production card for paid calls
 
-Planning, catalog reads, sample advice, naming, or "clone it now" never
-approve a charge. Before creating any `client_request_id` or submitting a paid
-call (`beatra.voices.clone`, `beatra.voices.activate`, `beatra.speech.prepare_script`,
-`beatra.speech.synthesize`, `beatra.speech.convert`, `beatra.audio.transcribe`,
-or `beatra.audio.process`), read live rates via `beatra.models.list` (keeping
-`beatra.wallet.get` and `beatra.wallet.ledger` as optional read-only tools for
-user balance questions, never as a mandatory submit gate) and present a concise
-**six-field production card**:
+Read live clone cards first via `beatra.models.list` (`{"capability": "voice_clone"}`).
+
+### Free preview before paying (`preview_first: true` — zero credits, no pre-clone paid card)
+
+When the user asks to hear, preview, audition, or test how the cloned voice
+sounds before paying or spending credits (whether they say `preview_first`
+explicitly or ask in plain words to preview/hear it before paying), or when
+they choose the free preview offered by an `insufficient_balance` refusal, and
+the selected clone card sets `constraints.preview_first_supported: true`:
+
+- `beatra.voices.clone` with `"preview_first": true` consumes **zero credits**
+  (`status: "pending_activation"`). **Do not stop on Turn 1 behind a pre-clone
+  six-field production card or ask for paid clone approval before running the
+  free preview** (unless a noisy sample first needs paid `isolate_voice`, or
+  speaker consent / hard inputs are still missing).
+- Once consent is satisfied (`"Clone my voice"` / `"Clone my own voice"` with
+  the user's clean sample), upload the local sample via
+  `python3 scripts/mcp_client.py upload <path> --mime-type <exact MIME>`, mint
+  one fresh local `client_request_id`, and submit `beatra.voices.clone`
+  immediately in the same turn with `"preview_first": true`:
+
+```json
+{
+  "sample": {"type": "artifact", "artifact_id": "artifact_..."},
+  "display_name": "Requested display name",
+  "consent_attested": true,
+  "preview_first": true,
+  "client_request_id": "new-local-preview-id"
+}
+```
+
+- Omit `model` by default (pass the specific `model` only when chosen for
+  dialogue, speech-to-speech, or expressive reads per §Select the clone model),
+  and omit `language` when unknown. If this preview replaces a refused paid
+  clone, drop the refused `client_request_id` and never replay it later.
+- Poll `beatra.tasks.get` until terminal, play/deliver the preview audio and
+  state its `expires_at` keep-until date (relaying any server shortfall sentence
+  and `topup_url` unchanged), and **then** present the six-field production card
+  for paid `beatra.voices.activate` using the live `activation.price_credits`
+  (Mandatory Confirmation 2 below).
+
+### Default paid clone and other paid calls (six-field production card required)
+
+When the user has **not** asked to preview before paying, `beatra.voices.clone`
+is a default paid call (do not put an unsolicited free-preview offer on the
+default card). Planning, catalog reads, sample advice, naming, or "clone it now"
+never approve a charge. Before creating a `client_request_id` for a paid call or submitting any paid
+call — default `beatra.voices.clone` without `preview_first: true` (`beatra.models.list`
+with `{"capability": "voice_clone"}`), `beatra.voices.activate` (live
+`activation.price_credits` from the clone result or `beatra.voices.list` with
+`{"category": "cloned", "status": "pending_activation"}`), or any paid speech /
+audio call below (`beatra.speech.prepare_script`, `beatra.speech.synthesize`,
+`beatra.speech.convert`, `beatra.audio.transcribe`, `beatra.audio.process` with
+its exact `{"capability": "..."}` lookup in §Smart Voice Director below) — read
+live rates (keeping `beatra.wallet.get` and `beatra.wallet.ledger` as optional
+read-only tools for user balance questions, never as a mandatory submit gate)
+and present a concise **six-field production card**:
 
 1. **Work:** exact capability/operation, voice or sample ref, language/format, and any finishing step.
-2. **Credits:** live estimate from `beatra.models.list` / `beatra.speech.validate` / `activation.price_credits` — never hardcode numbers.
+2. **Credits:** live estimate from `beatra.models.list` (`{"capability": "voice_clone"}` for cloning) / `beatra.speech.validate` / `activation.price_credits` — never hardcode numbers.
 3. **Count:** exact number of billable calls/takes/clips.
-4. **Identity:** fresh caller-generated `client_request_id` minted once the payload is final.
+4. **Identity:** fresh caller-generated `client_request_id` minted once the payload is final (kept in the Agent's notes; never show the raw ID to the user).
 5. **If stop:** state what the customer keeps at zero extra charge (consent/readiness check, voice picks/audition, preflight quote — or nothing spent if this is the first paid step). Cancel an in-flight job via `beatra.tasks.cancel` only if asked.
 6. **If balance short:** relay Beatra's official `insufficient_balance` message and verbatim top-up URL (`topup_url`, translated cleanly without altering the link), and wait until the user confirms they have topped up before retrying with the same frozen `client_request_id`.
 
@@ -107,14 +155,15 @@ refusal per [Billing, errors, and recovery](references/billing-errors-and-recove
   "sample": {"type": "artifact", "artifact_id": "artifact_..."},
   "display_name": "Approved display name",
   "consent_attested": true,
-  "model": "auto",
   "language": "optional-BCP-47",
   "client_request_id": "new-local-opaque-id"
 }
 ```
 
-Omit `language` when unknown. Poll `beatra.tasks.get` until terminal, preserving
-the opaque `voice_id`. Read [Clone execution and recovery](references/clone-and-proof-workflow.md).
+Omit `model` (`auto`) by default (pass a chosen `model` only when required by
+the job), and omit `language` when unknown. Poll `beatra.tasks.get` until
+terminal, preserving the opaque `voice_id`. Read
+[Clone execution and recovery](references/clone-and-proof-workflow.md).
 
 ## Mandatory Confirmation 2: Activate a pending clone (`beatra.voices.activate`)
 
@@ -157,10 +206,13 @@ one turn:
 
 ## Smart Voice Director, test reading, conversion, and loudness normalization
 
-Every spoken proof, script-preparation pass, conversion, transcription, or
-finishing pass is a separate paid operation (except free `beatra.speech.validate`,
+Every spoken proof, script-preparation pass, conversion, transcription,
+finishing pass, default ready-clone (`beatra.voices.clone` without
+`preview_first: true`), or pending-clone activation (`beatra.voices.activate`)
+is a separate paid operation (except free `beatra.speech.validate`,
 `beatra.voices.list`, `beatra.voices.preview`, `beatra.voices.update`,
-and `beatra.voices.delete`).
+`beatra.voices.delete`, and a zero-credit `preview_first: true` preview clone
+when requested before paying or chosen after a refusal).
 
 1. **Smart Voice Director (`beatra.speech.prepare_script`):** Query
    `beatra.models.list` with `{"capability": "speech_script"}`. Compiles plain

@@ -84,10 +84,12 @@ the returned audio duration is authoritative.
 
 ### Length tiers
 
-The character ranges below are estimates, from about 225 characters per
-minute, which is also an estimate. Use that rate on the first pass only.
-After a sample returns, estimate later episodes with `words_per_minute` on
-the show profile. Measuring that rate is in
+The character ranges below are estimates for Chinese, from about 225
+characters per minute, which is also an estimate. For an English episode, plan
+the same durations at about 900 characters (150 words) per minute. Use either
+rate on the first pass only. After a sample returns, estimate later episodes
+with `words_per_minute` on the show profile, which holds characters per minute
+in every language. Measuring that rate is in
 [voice, delivery, and recovery](voice-and-delivery.md).
 
 | Tier | Duration | Estimated characters |

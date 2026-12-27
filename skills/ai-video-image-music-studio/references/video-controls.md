@@ -1,9 +1,11 @@
 # Video controls
 
 Use this reference after selecting one video action. Public controls are model-aware. Call
-`beatra.models.list` with the selected capability instead of guessing supported models,
-defaults, input limits, or prices. Returned control names are exact MCP request paths;
-dotted names are nested objects and `[]` addresses each item in an array.
+`beatra.models.list` with the selected action's capability, such as
+`{"capability": "text_to_video"}` ([models](models.md) lists the others), instead of
+guessing supported models, defaults, input limits, or prices. Returned control names are
+exact MCP request paths; dotted names are nested objects and `[]` addresses each item in
+an array.
 
 ## Model selection and defaults
 

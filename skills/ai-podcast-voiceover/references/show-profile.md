@@ -90,9 +90,10 @@ mark that inference with the draft.
 
 `words_per_minute` stays null until the returned sample supplies a measured
 rate in characters per minute. The first length estimate, before that
-measurement, is about 225 characters per minute and stays labelled as an
-estimate. Later estimates use the stored rate. An episode that skips the
-sample keeps the stored rate. The measurement is in
+measurement, is about 225 characters per minute in Chinese or 900 characters
+(150 words) per minute in English, and stays labelled as an estimate. Later
+estimates use the stored rate. An episode that skips the sample keeps the stored
+rate. The measurement is in
 [voice, delivery, and recovery](voice-and-delivery.md).
 
 Each episode record includes `one_line_recap`, one sentence of what that
@@ -104,8 +105,9 @@ what that episode said.
 ## Re-validate before reuse
 
 Use `beatra.voices.list` to confirm the stored `voice_id` is still listed as
-`ready`, then use the current text-to-speech model cards to confirm the model
-and language path still holds. If the voice is absent, unavailable, or no
+`ready`, then call `beatra.models.list` with `{"capability": "text_to_speech"}`
+(`{"capability": "text_to_dialogue"}` for a multi-host show) to confirm the
+model and language path still holds. If the voice is absent, unavailable, or no
 longer has a usable path, explain that before freezing a new host. Never submit
 a stored value that the current listing does not confirm.
 

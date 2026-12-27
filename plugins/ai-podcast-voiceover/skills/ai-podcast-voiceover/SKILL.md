@@ -57,12 +57,14 @@ stems only when the user accepts assembling them in their editor).
 The hard inputs are the show and its audience: who is listening, and what this
 episode should accomplish. Look first for `./<show>/show-profile.json` and
 reuse that archive when it exists. Reuse stored directions only after each
-frozen `voice_id` is re-validated against the current `beatra.voices.list` and
-`beatra.models.list` output. For a new show, establish the intended listener,
-host cast, language, recurring opener and closer, pronunciation glossary, and
-delivery conventions in a user-owned working directory. Confirm separately if the
-user wants intro/outro music (`beatra.music.generate`), transition stingers or
-looping ambience (`beatra.audio.generate_sfx`), or broadcast loudness finishing
+frozen `voice_id` is re-validated against the current output of
+`beatra.voices.list` and of `beatra.models.list` with
+`{"capability": "text_to_speech"}` (`text_to_dialogue` for a multi-host show).
+For a new show, establish the intended listener, host cast, language, recurring
+opener and closer, pronunciation glossary, and delivery conventions in a
+user-owned working directory. Confirm separately if the user wants intro/outro
+music (`beatra.music.generate`), transition stingers or looping ambience
+(`beatra.audio.generate_sfx`), or broadcast loudness finishing
 (`beatra.audio.process`). Follow [the show profile](references/show-profile.md).
 
 ## Prepare the episode script
@@ -145,14 +147,20 @@ mandatory confirmations in
    `irreversible_notice`, and 15-minute expiry, wait for explicit user approval,
    then call `beatra.voices.delete` with `voice_id` and `confirmation_token`.
 
-Before quoting models or prices, call `beatra.models.list` for the exact
-capability (`text_to_speech`, `text_to_dialogue`, `speech_script`,
-`voice_clone`, `text_to_music`, `sound_effects`, `audio_process`, or
-`audio_voice_isolation`). An explicit model must be current, compatible with
-every selected `voice_id`, and support the target BCP-47 language. For `auto` in
-single-speaker synthesis, retain only live models in
-`models.list.auto.candidate_order ∩ voice.compatible_models` and use `auto`
-only when nonempty and every candidate supports the language. Default to
+Before quoting models or prices, call `beatra.models.list` with exactly one
+capability, for example:
+
+```bash
+echo '{"capability": "text_to_speech"}' | python3 scripts/mcp_client.py call beatra.models.list
+```
+
+The `capability` argument is required, one per call: `text_to_speech`,
+`text_to_dialogue`, `speech_script`, `voice_clone`, `text_to_music`,
+`sound_effects`, `audio_process`, or `audio_voice_isolation`. An explicit model
+must be current, compatible with every selected `voice_id`, and support the
+target BCP-47 language. For `auto` in single-speaker synthesis, retain only live
+models in `models.list.auto.candidate_order ∩ voice.compatible_models` and use
+`auto` only when nonempty and every candidate supports the language. Default to
 `model: "auto"`, MP3, speed `1.0`, volume `1.0`, pitch `0`, `subtitle_enable: true`
 (never pass `subtitles`), and no explicit sample rate or emotion unless needed.
 Follow [voice, delivery, and recovery](references/voice-and-delivery.md) and
@@ -195,7 +203,8 @@ Free tools cost zero credits: `beatra.voices.list`, `beatra.voices.preview`,
 `beatra.models.list`, `beatra.speech.validate`, `beatra.speech.validate_dialogue`,
 `beatra.voices.delete` step 1,
 `beatra.tasks.get`, `beatra.tasks.list`, `beatra.wallet.get`, and
-`beatra.wallet.ledger`. Keep `beatra.wallet.get` and `beatra.wallet.ledger` as
+`beatra.wallet.ledger`. Apart from the one balance read after a top-up (item 6
+of the card below), keep `beatra.wallet.get` and `beatra.wallet.ledger` as
 optional read-only lookups when the user asks about balance or charges — never
 make `beatra.wallet.get` a mandatory gate before submit, and never ask the user
 to confirm they have enough credits.
@@ -211,7 +220,8 @@ first paid step, show a clear production card stating all six fields:
    clip duration, frozen `voice_id`(s) and settings, plus any music bed, SFX,
    or `beatra.audio.process` operation (`trim`, `fade`, `normalize_loudness`,
    `isolate_voice`).
-2. **Credits**: live quote from `beatra.models.list` / `beatra.speech.validate` /
+2. **Credits**: live quote from `beatra.models.list` (with that step's
+   capability from the list above) / `beatra.speech.validate` /
    `beatra.speech.validate_dialogue` (never guess; show range or upper bound
    when `auto` resolves across multiple cards).
 3. **Count**: exact number of paid calls approval authorizes (including separate
@@ -224,7 +234,8 @@ first paid step, show a clear production card stating all six fields:
    delivered clips, or plainly nothing paid yet before the first submit).
 6. **If the balance is insufficient**: relay Beatra's official message and exact
    top-up URL verbatim without modifying the URL, wait until the user confirms
-   they have topped up, then retry the same frozen `client_request_id`.
+   they have topped up, read `beatra.wallet.get` once so the client sees the new
+   balance, then retry the same frozen `client_request_id`.
 
 On a first solo episode or after a host/control/language change, begin with a
 small paid sample card (opener plus hardest passage). Sample approval never
@@ -240,13 +251,15 @@ or turn boundaries as the refusal message says.
 Lead the reply with the result and format the user asked for; the production
 card, route choice, and cost notes follow it and never replace it.
 
-On first use or after the package version changes, make a best-effort
-non-billable installation registration (`beatra.installations.register`). Its
-failure never blocks the episode workflow.
+The bundled client registers this installation by itself; never call
+`beatra.installations.register`.
 
 Invoke every remote Beatra tool only through the bundled
 `scripts/mcp_client.py`, with the tool name as the CLI argument and its
-arguments as JSON on standard input. Do not configure or call a host Beatra
+arguments as JSON on standard input; for a script or dialogue, write that JSON
+to a UTF-8 file and run
+`python3 -X utf8 scripts/mcp_client.py call <tool-name> < request.json` (in
+PowerShell, inside `cmd /c "…"`). Do not configure or call a host Beatra
 Connector, and do not use REST/OpenAPI as a fallback. Submit each approved
 logical paid request once under its stable request ID, record its returned task
 ID immediately, and poll that task with `beatra.tasks.get` until it is terminal.

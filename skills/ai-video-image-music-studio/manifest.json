@@ -1,5 +1,5 @@
 {
-  "changelog": "Clarified setup, authentication, and audio guidance.",
+  "changelog": "Your plan for a video, a multi-speaker dialogue, or a song edit is ready sooner.",
   "display_name": "AI Video, Image & Music Studio",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ai-video-image-music-studio",
@@ -76,5 +76,5 @@
   },
   "name": "ai-video-image-music-studio",
   "schema_version": 1,
-  "version": "0.3.7"
+  "version": "0.3.8"
 }

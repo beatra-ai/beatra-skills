@@ -1,8 +1,10 @@
 # Video recipes
 
-Use current models, constraints, and prices from `beatra.models.list`. Admit
-the complete payload, write the shortest admitted duration (audio-led and
-extend rules unchanged), and show the video admission card before creating
+Use current models, constraints, and prices from `beatra.models.list` with the
+action's capability, such as `{"capability": "text_to_video"}` for
+`beatra.videos.generate` ([models](models.md) lists the others). Admit the
+complete payload, write the shortest admitted duration (audio-led and extend
+rules unchanged), and show the video admission card before creating
 `client_request_id` or submitting `beatra.videos.generate`,
 `beatra.videos.animate`, `beatra.videos.interpolate`,
 `beatra.videos.generate_from_references`, `beatra.videos.edit`, or
