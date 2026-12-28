@@ -1,6 +1,6 @@
 ---
 name: "music-generation-studio"
-description: "Create original songs, AI-generated music, lyrics-to-song tracks, instrumentals, background music, video soundtracks, jingles, multilingual songs, and reference-led arrangements from a clear creative brief. This AI music generator and AI song maker develops genre, mood, structure, singable lyrics, vocal direction, and production style, then creates reviewable audio with Suno 6 or another model you explicitly choose. Use it as an AI music studio for songwriting, an AI lyrics writer, text-to-music creation, BGM generation, brand music, podcast themes, game music, bilingual songs, or focused new versions of reference audio. Review vocals, pronunciation, duration, loop points, and arrangement fit after generation, then refine the strongest result."
+description: "Use this AI music generator and AI song maker to create original songs, lyrics to song tracks, instrumentals, background music, video soundtracks, jingles, Cantonese songs, Chinese dialect songs, and reference-led arrangements. Develop genre, mood, structure, singable lyrics, vocal direction, and production style from a clear creative brief, then generate reviewable audio with Suno 6 or another model you explicitly choose. Built for AI songwriting, an AI lyrics generator, text to music creation, instrumental music generator cues, AI BGM generator beds, video soundtrack generator briefs, multilingual song generator tracks, Hokkien ballads, dialect rap, and reference audio to music."
 ---
 
 # Music Generation Studio

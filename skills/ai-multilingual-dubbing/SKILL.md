@@ -1,6 +1,6 @@
 ---
 name: "ai-multilingual-dubbing"
-description: "Create multilingual voice-over audio from prepared scripts for videos, product launches, e-learning, training libraries, creator content, and international campaigns. This AI multilingual dubbing workflow organizes every market and segment, helps choose a locale-ready voice, pilots pronunciation and timing, and delivers reviewable narration by language. Use it for AI video dubbing audio, AI video translation audio, video localization voice-over, training video localization, global marketing narration, text to speech in multiple languages, or Chinese, English, and Japanese dubbing. Receive narration tracks organized by language, market, and segment, ready for localization editing, lip-sync production, training libraries, and campaign assembly."
+description: "Create AI multilingual dubbing and multilingual voiceover audio from prepared scripts for videos, product launches, e-learning localization, training libraries, creator content, and international campaigns. It organizes every market and segment, helps choose a locale-ready or regional-dialect AI voiceover, pilots pronunciation and timing, and delivers reviewable multilingual narration with aligned subtitles. Use it for AI video dubbing, video dubbing, AI video translation audio, video localization voiceover, training video localization, global marketing voiceover, text to speech multiple languages, or Cantonese and 17 Chinese dialects including Sichuanese, Northeastern, Shanghainese, and Hokkien."
 ---
 
 # AI Multilingual Dubbing
@@ -82,11 +82,25 @@ and audition free with `preview_url` or `beatra.voices.preview`
 
 For TTS synthesis, default to `model: "auto"` (only when every live
 voice-compatible candidate supports the normalized BCP-47 primary tag, mapping
-`nb` -> `no`, `tl` -> `fil`), speed `1.0`, `mp3` (or `wav`/`flac` for studio
-editing), no emotion, and unchanged pitch/volume/sample rate. Call
-`beatra.models.list` (`{"capability": "text_to_speech"}`) before deciding models
-or estimating `beatra_weighted_characters` (Han = 2, every other character = 1;
-when reading CSV or tabular scripts, reconstruct the full spoken sentence per
+`nb` -> `no`, `tl` -> `fil`, while preserving `yue` and Chinese regional dialect
+tags `zh-CN-x-<dialect>` intact without collapsing them to `zh`), speed `1.0`,
+`mp3` (or `wav` for studio editing, and `flac` on MiniMax speech models), no emotion, and unchanged
+pitch/volume/sample rate. For any of the 17 Chinese dialects (`yue`, `sichuan`,
+`dongbei`, `beijing`, `shanghai`, `shaanxi`, `henan`, `tianjin`, `minnan`,
+`taiwan`, `changsha`, `hubei`, `kejia`, `nanchang`, `nanjing`, `shandong`,
+`tangshan`), filter `beatra.voices.list` via `search` and verify
+`capabilities.supported_dialects` contains that dialect slug, then pass
+`language: "yue"` or `language: "zh-CN-x-<dialect>"` (or
+`model_options.doubao.explicit_dialect` with optional
+`model_options.doubao.dialect_boost: true` on `doubao-seed-tts-3.0` preset
+voices). Call `beatra.models.list` before deciding models or estimating
+`beatra_weighted_characters`:
+
+```json
+{"capability": "text_to_speech"}
+```
+
+Count Han = 2 and every other character = 1 (when reading CSV or tabular scripts, reconstruct the full spoken sentence per
 locale without truncating at unquoted commas before counting). Never
 hardcode credit figures. Always run free `beatra.speech.validate`
 (`estimated_duration_seconds`) before each paid `beatra.speech.synthesize`. Use
@@ -142,14 +156,19 @@ approval in chat.
 
 ## Recover the task, handle balance, and deliver audio
 
-Never make `beatra.wallet.get` a mandatory gate before paid submits and never ask
-users to confirm they have enough credits. Call read-only `beatra.wallet.get`
-when asked about balance/fit and `beatra.wallet.ledger` when asked what was
-charged; relay `top_up` tiers in returned order verbatim. On
-`insufficient_balance`, relay Beatra's message and exact `topup_url` verbatim,
-wait until the user confirms topping up, and replay the exact frozen payload
-with the same `client_request_id`. If the refusal names another way forward,
-present it too and follow [billing, errors, and
+Never make `beatra.wallet.get` a mandatory gate before a single paid submit and
+never ask users to confirm they have enough credits. Call read-only
+`beatra.wallet.get` when asked about balance/fit, once before showing a
+production card when a `segment × locale` dubbing matrix has more than 3 paid
+calls or chains paid media steps (`transcribe`, `prepare_script`, `synthesize`,
+`normalize_loudness`) so the card states balance coverage, and once after
+confirmed top-up to clear the local balance hold; call `beatra.wallet.ledger`
+when asked what was charged, and relay `top_up` tiers in returned order
+verbatim. On `insufficient_balance`, relay Beatra's message and exact
+`topup_url` verbatim, wait until the user confirms topping up, read
+`beatra.wallet.get` once to clear `details.local_hold`, and replay the exact
+frozen payload with the same `client_request_id`. If the refusal names another
+way forward, present it too and follow [billing, errors, and
 recovery](references/billing-errors-and-recovery.md).
 
 If a task ID is lost, paginate `beatra.tasks.list` across `next_cursor` and

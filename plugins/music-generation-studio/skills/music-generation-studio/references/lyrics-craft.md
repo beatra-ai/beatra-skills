@@ -120,6 +120,20 @@ lines aloud and check:
 Do not add Jyutping unless the user requests a romanized guide; romanization
 can itself be sung.
 
+## Hokkien, Sichuanese, and other Chinese regional dialects
+
+- Write authentic regional vocabulary and sentence-final particles that match the
+  requested dialect (for example colloquial Hokkien/Minnan phrasing in melodic
+  pop ballads; Sichuan/Chongqing colloquial idioms in rhythmic hip-hop or folk;
+  Northeastern or Shanghainese idioms in narrative folk-pop) rather than
+  Mandarin prose with one token swapped.
+- Keep section tags in English (`[Verse]`, `[Chorus]`, `[Bridge]`) and reinforce
+  the regional vocal style in the positive production `prompt` (such as
+  `Hokkien pop ballad, expressive warm vocals` or `Sichuan dialect rap, crisp
+  conversational flow`).
+- Never insert phonetic Pinyin or romanization inside the sung lyric body, and
+  review dialect pronunciation by ear after generation.
+
 ## Japanese
 
 - Count rhythmic weight in morae rather than treating every written character

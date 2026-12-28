@@ -1,6 +1,6 @@
 ---
 name: "suno-lyrics-to-song"
-description: "Turn complete lyrics, a rough lyric draft, loose lines, or an existing hook into a structured, listenable Suno song. This Suno lyrics-to-song workflow works as an AI song generator from lyrics and AI music generator from lyrics: choose Preserve mode to keep every original line or Refine mode to improve rhythm, rhyme, singability, and hook strength. Build the song structure across verses, chorus, bridge, and purposeful repetition, then create a style prompt for music with genre, mood, arrangement, and vocal direction for Suno custom lyrics. Use it to turn lyrics into a song, make a song from lyrics, convert lyrics to music, get help from a lyrics songwriting assistant, or take rough lyrics to song-ready form through a custom lyrics-to-song process."
+description: "Turn complete lyrics, a rough lyric draft, loose lines, or an existing hook into a structured, listenable Suno song with this Suno lyrics to song workflow. Working as an AI song generator from lyrics and AI music generator from lyrics, it offers Preserve mode to keep every original character and dialect phrasing or Optimize mode to improve rhythm, rhyme, singability, and hook strength. Build song structure across verses, chorus, bridge, and purposeful repetition, then pair Suno custom lyrics with a clear style prompt for music. Use this lyrics songwriting assistant to turn lyrics into a song, make a song from lyrics, take rough lyrics to song form, convert lyrics to music, or create custom lyrics to song tracks in Mandarin, Cantonese songs, Hokkien ballads, and dialect rap."
 ---
 
 # Suno Lyrics to Song
@@ -17,11 +17,18 @@ at the lyrics. Generation on Beatra is `beatra.music.generate`; do not log into
 a Suno account.
 
 - **Preserve:** keep every lyric-body character, punctuation mark, complete
-  line, and the original line order. Add short section labels and arrange blank
-  lines around complete lyric lines without rewriting them.
-- **Optimize:** improve phrasing, rhythm, rhyme, repetition, hook strength, and
-  section balance while keeping every declared must-keep line exact. A request
-  to polish, rewrite, or optimize already grants this editing permission.
+  line, Simplified or Traditional script choice, and Cantonese, Hokkien,
+  Sichuanese, or other regional dialect vocabulary in the original line order.
+  Add short section labels and arrange blank lines around complete lyric lines
+  without rewriting them.
+- **Optimize:** improve phrasing, rhythm, rhyme (matching the target language or
+  dialect's actual pronunciation, such as Cantonese rhyme finals or Sichuanese
+  rap cadence), repetition, hook strength, and section balance while keeping
+  every declared must-keep line exact. Keep sung Chinese and dialect lyrics in
+  clean Traditional or Simplified characters—never insert inline Jyutping or
+  Pinyin romanization annotations inside sung `lyrics`, or `suno-6` will sing
+  the romanization literally. A request to polish, rewrite, or optimize
+  already grants this editing permission.
 
 Default to Preserve when the user asks to arrange, compose, generate, or make a
 song from the supplied lyrics without asking to change the words. Do not ask
@@ -92,8 +99,11 @@ options, and the six paid fields:
    each finishing step as its own line at its live `audio_process` price; the
    total includes every line on the card. Never a remembered number.
 3. Count — one paid call for this song, plus one per finishing line on this
-   card. A later revision is another slot.
-4. Identity — one new opaque `client_request_id` per line listed on the card. Any changed lyric, title,
+   card (when chaining song generation with an `audio_process` finishing step or
+   >3 paid calls, read `beatra.wallet.get` once before presenting the card so
+   the card states balance coverage). A later revision is another slot.
+4. Identity — one new opaque `client_request_id` per line listed on the card,
+   kept in Agent notes and never shown raw to the user. Any changed lyric, title,
    direction, model, or option mints a new ID.
 5. If we stop here — the structured lyrics remain usable.
 6. If the balance is insufficient — relay the official message and its top-up
@@ -150,12 +160,17 @@ uncertain delivery, cancellation, failure, or result review.
 
 If the tool returns insufficient credits: give the user the tool message in
 full. Do not change the URL. You may translate the other words. Do not replace
-it with your own top-up copy. Point the user to pay using that message.
+it with your own top-up copy. Point the user to pay using that message; after
+the user confirms they topped up, read `beatra.wallet.get` once to clear the
+bundled client's local hold before replaying the unchanged request with the same
+`client_request_id`.
 
-When the user asks how many credits remain, call `beatra.wallet.get`. When they
-ask what was charged, call `beatra.wallet.ledger`. Both are read-only. Do not
-invent an account-balance or top-up tool. Do not make `wallet.get` a required
-step before every paid submit.
+When the user asks how many credits remain, call `beatra.wallet.get` (and read
+it once before the card when a job chains `music.generate` with `audio.process`
+or exceeds 3 paid calls). When they ask what was charged, call
+`beatra.wallet.ledger`. Both are read-only. Do not invent an account-balance or
+top-up tool. Do not make `wallet.get` a required step before a single paid
+submit.
 
 ## References by task
 

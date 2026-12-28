@@ -48,4 +48,4 @@ Inspect `beatra.models.list` for each active capability (`{"capability": "speech
 `{"capability": "voice_clone"}`, `{"capability": "speech_to_text"}`,
 `{"capability": "audio_voice_isolation"}`, `{"capability": "audio_process"}`) and apply the returned live formula.
 Count text dynamically with `beatra_weighted_characters` (Han = 2, every other character = 1; reconstruct the full spoken sentence per locale without truncating at unquoted CSV commas before counting).
-Never cite hardcoded credit figures or force `beatra.wallet.get` before quoting.
+Never cite hardcoded credit figures or force `beatra.wallet.get` before a single-call quote (read `beatra.wallet.get` once before the card when the matrix exceeds 3 paid calls or chains paid media steps so the card states balance coverage).

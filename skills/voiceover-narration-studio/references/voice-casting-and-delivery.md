@@ -23,17 +23,50 @@ When maintaining an approved reusable voice for ongoing narration, call
 `beatra.voices.update` (`voice_id` plus any of `display_name`, `language`,
 `gender`, `age_group`, `persona`, `use_case`, `make_default`).
 
-## Language and model rules
+## Language, Chinese dialects, and model rules
 
-Normalize supplied BCP-47 tags by lowercasing the primary subtag and mapping
-documented aliases (`nb` -> `no`, `tl` -> `fil`; e.g. `yue-HK` -> `yue`),
-checking both `voice.language` and `voice.languages_supported`. Preserve the
-user's exact characters and dialect wording—never convert simplified/traditional
-characters or swap words unless asked.
+Normalize standard BCP-47 tags by lowercasing the primary subtag and mapping
+documented aliases (`nb` -> `no`, `tl` -> `fil`; `yue-HK` -> `yue`), checking
+both `voice.language` and `voice.languages_supported`. Never strip a Chinese
+regional dialect tag (`zh-CN-x-<dialect>`) down to `zh`. Preserve the user's
+exact characters and dialect wording—never convert simplified/traditional
+characters or swap regional vocabulary unless asked.
+
+For Chinese regional dialect voiceover, search `beatra.voices.list` with
+bilingual `search` (for example `"Cantonese"`, `"Sichuan"`, `"Northeastern"`,
+`"Shanghainese"`, `"Hokkien"`, or the user's supplied dialect name) and
+confirm `capabilities.supported_dialects` on the candidate voice includes the
+canonical dialect slug:
+
+- **17 Chinese dialects on `doubao-seed-tts-3.0` preset voices** (all 147 preset
+  voices support every dialect with aligned `SRT`/`VTT` subtitles; preset voices
+  only, no cloned voices): `yue` (Cantonese), `sichuan` (Sichuan/Chongqing),
+  `dongbei` (Northeastern), `beijing` (Beijing), `shanghai` (Shanghainese/Wu),
+  `shaanxi` (Shaanxi), `henan` (Henan), `tianjin` (Tianjin), `minnan`
+  (Hokkien/Minnan), `taiwan` (Taiwanese Mandarin accent), `changsha`
+  (Changsha/Xiang), `hubei` (Hubei/Wuhan), `kejia` (Hakka), `nanchang`
+  (Nanchang/Gan), `nanjing` (Nanjing), `shandong` (Shandong), and `tangshan`
+  (Tangshan). Pass `language: "yue"` or `language: "zh-CN-x-<dialect>"` (such as
+  `"zh-CN-x-sichuan"`), or set `model_options.doubao.explicit_dialect` with
+  optional `model_options.doubao.dialect_boost: true` to strengthen regional
+  inflection.
+- **Other dialect-capable models**: `minimax-speech-2.8-hd` and
+  `minimax-speech-2.8-turbo` support Cantonese (`language: "yue"`, preset or
+  MiniMax cloned voices); `doubao-seed-tts-2.0` supports 8 dialects (`yue` via
+  `language: "yue"`, plus `beijing`, `dongbei`, `henan`, `shaanxi`, `shanghai`,
+  `sichuan`, `tianjin` via `model_options.doubao.explicit_dialect`) on its 4
+  multi-dialect preset voices (`yue` only for aligned timestamps on 2.0).
+- Mandarin `{pron}` pinyin annotations turn off automatically when a dialect is
+  active and read as the original characters.
 
 Query `beatra.models.list` with exact capability keys (`speech_script`,
-`text_to_speech`, `audio_process`) and never pass unsupported parameters or
-remembered prices:
+`text_to_speech`, `audio_process`), one capability per call:
+
+```json
+{"capability": "text_to_speech"}
+```
+
+Never pass unsupported parameters or remembered prices:
 
 - For `model: "auto"` on `text_to_speech`, intersect
   `models.list.auto.candidate_order` with `selected_voice.compatible_models`,
@@ -82,9 +115,10 @@ estimate at zero cost with `beatra.speech.validate` (`model`, `voice`, `input`,
 `language`, controls — without `client_request_id`). Relay
 `estimated_duration_seconds` and fix any incompatibility before charging.
 
-Show the six-field production card (`Route & Model`, `Exact Scope`,
-`Price & Basis`, `Duration / Quantity`, `Pay Mode & Call Count`, `If stop`)
-before paid execution, then submit once with a fresh `client_request_id`:
+Show the six-field production card (`Work`, `Credits`, `Count`, `Identity` kept
+in Agent notes and never shown raw to the user, `If we stop here`, and `If
+balance is insufficient`) and wait for explicit user approval before paid
+execution, then submit once with a fresh `client_request_id`:
 
 ```json
 {

@@ -23,8 +23,17 @@ finishing steps disciplined.
   confirm source speaker permission, approve card, and pass **`audio`** (not
   `source`).
 
-## Free validation, aligned captions, and serialized loudness normalization
+## Free validation, Chinese regional dialects, aligned captions, and serialized loudness normalization
 
+- **Chinese regional dialect cells (`yue` and 16 `zh-CN-x-*` dialects)**: cast a
+  voice whose `capabilities.supported_dialects` lists the target slug (`yue`,
+  `sichuan`, `dongbei`, `beijing`, `shanghai`, `shaanxi`, `henan`, `tianjin`,
+  `minnan`, `taiwan`, `changsha`, `hubei`, `kejia`, `nanchang`, `nanjing`,
+  `shandong`, `tangshan`). On `doubao-seed-tts-3.0` (147 preset voices, all 17
+  dialects with aligned subtitles; preset voices only), pass `language: "yue"`
+  or `language: "zh-CN-x-<dialect>"` (or `model_options.doubao.explicit_dialect`
+  with optional `model_options.doubao.dialect_boost: true`). Mandarin `{pron}`
+  pinyin tags are inactive when a dialect is set.
 - Run free `beatra.speech.validate` (`estimated_duration_seconds`, compatibility)
   before every `beatra.speech.synthesize`.
 - Pass `subtitle_enable: true` (NEVER `subtitles`) on `speech.synthesize` when

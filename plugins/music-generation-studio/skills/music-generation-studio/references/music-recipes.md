@@ -184,7 +184,7 @@ Turn the largest remaining gap into one focused revision.
 
 ## Explicit alternative-model request
 
-First call `beatra.models.list` and use the returned contract. This is a current
+First call `beatra.models.list` with `{"capability": "text_to_music"}` and use the returned contract. This is a current
 MiniMax example, not a permanent second-model assumption:
 
 ```json

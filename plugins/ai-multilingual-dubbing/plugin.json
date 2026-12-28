@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-multilingual-dubbing",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Create reviewable multilingual voice-over audio from scripts for each language, with deliberate casting, pronunciation and timing pilots, and delivery organized by market and segment.",
   "author": {
     "name": "Beatra AI",
@@ -29,7 +29,7 @@
       "interface": {
         "displayName": "Multilingual Voiceover",
         "shortDescription": "Voice-over in many languages",
-        "longDescription": "Create multilingual voice-over audio from prepared scripts for videos, product launches, e-learning, training libraries, creator content, and international campaigns. This AI multilingual dubbing workflow organizes every market and segment, helps choose a locale-ready voice, pilots pronunciation and timing, and delivers reviewable narration by language. Use it for AI video dubbing audio, AI video translation audio, video localization voice-over, training video localization, global marketing narration, text to speech in multiple languages, or Chinese, English, and Japanese dubbing. Receive narration tracks organized by language, market, and segment, ready for localization editing, lip-sync production, training libraries, and campaign assembly.",
+        "longDescription": "Create AI multilingual dubbing and multilingual voiceover audio from prepared scripts for videos, product launches, e-learning localization, training libraries, creator content, and international campaigns. It organizes every market and segment, helps choose a locale-ready or regional-dialect AI voiceover, pilots pronunciation and timing, and delivers reviewable multilingual narration with aligned subtitles. Use it for AI video dubbing, video dubbing, AI video translation audio, video localization voiceover, training video localization, global marketing voiceover, text to speech multiple languages, or Cantonese and 17 Chinese dialects including Sichuanese, Northeastern, Shanghainese, and Hokkien.",
         "developerName": "Beatra AI",
         "category": "Creativity",
         "websiteURL": "https://beatra.ai/skills/ai-multilingual-dubbing",

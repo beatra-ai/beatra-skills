@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "music-generation-studio",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Turn a theme, lyric, scene, or reference audio into reviewable songs, instrumentals, BGM, and soundtracks with a clear creative direction and focused revisions.",
   "author": {
     "name": "Beatra AI",
@@ -29,7 +29,7 @@
       "interface": {
         "displayName": "AI Music Generator",
         "shortDescription": "Plan and render AI music",
-        "longDescription": "Create original songs, AI-generated music, lyrics-to-song tracks, instrumentals, background music, video soundtracks, jingles, multilingual songs, and reference-led arrangements from a clear creative brief. This AI music generator and AI song maker develops genre, mood, structure, singable lyrics, vocal direction, and production style, then creates reviewable audio with Suno 6 or another model you explicitly choose. Use it as an AI music studio for songwriting, an AI lyrics writer, text-to-music creation, BGM generation, brand music, podcast themes, game music, bilingual songs, or focused new versions of reference audio. Review vocals, pronunciation, duration, loop points, and arrangement fit after generation, then refine the strongest result.",
+        "longDescription": "Use this AI music generator and AI song maker to create original songs, lyrics to song tracks, instrumentals, background music, video soundtracks, jingles, Cantonese songs, Chinese dialect songs, and reference-led arrangements. Develop genre, mood, structure, singable lyrics, vocal direction, and production style from a clear creative brief, then generate reviewable audio with Suno 6 or another model you explicitly choose. Built for AI songwriting, an AI lyrics generator, text to music creation, instrumental music generator cues, AI BGM generator beds, video soundtrack generator briefs, multilingual song generator tracks, Hokkien ballads, dialect rap, and reference audio to music.",
         "developerName": "Beatra AI",
         "category": "Creativity",
         "websiteURL": "https://beatra.ai/skills/music-generation-studio",

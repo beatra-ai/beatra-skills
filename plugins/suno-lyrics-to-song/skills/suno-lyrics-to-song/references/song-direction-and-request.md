@@ -10,7 +10,9 @@ The `prompt` is musical direction, never a copy of the lyrics. Keep it between 1
 - tempo feel and groove;
 - instrumentation and production texture;
 - verse, chorus, bridge, and ending contrast;
-- lead-vocal delivery, range feel, energy, and phrasing;
+- lead-vocal delivery, language or regional dialect phrasing (for example
+  `colloquial Cantonese pop ballad vocals`, `Hokkien melodic pop vocal`,
+  `Sichuan dialect hip-hop flow`), range feel, energy, and phrasing;
 - elements to avoid.
 
 Do not promise an exact imitation of a real performer. Translate shorthand into
@@ -56,9 +58,10 @@ ensembles, alternating roles, or any request that cannot be represented by one l
 
 Before generating audio, show the complete lyrics, title, and readable music
 direction—not raw implementation details. Include `suno-6`, relevant options, the
-live `suno-6` credits just read from `beatra.models.list`, one opaque
-`client_request_id`, what remains if they stop (the structured lyrics), and that
-insufficient balance relays the official message. Freeze the exact title, lyrics,
+live `suno-6` credits just read from `beatra.models.list`, what remains if they
+stop (the structured lyrics), and that insufficient balance relays the official
+message, while keeping one opaque `client_request_id` per paid line in Agent
+notes (never shown raw on the user-facing card). Freeze the exact title, lyrics,
 direction, model, and options after the user approves this complete card, then create
 the request identity and submit. Do not require a second approval or an extra generate
 command.

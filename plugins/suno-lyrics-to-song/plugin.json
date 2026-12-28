@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "suno-lyrics-to-song",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Turn complete lyrics, rough drafts, loose lines, or a hook into a structured Suno song with custom lyrics, clear sections, style, mood, arrangement, and vocal direction.",
   "author": {
     "name": "Beatra AI",
@@ -29,7 +29,7 @@
       "interface": {
         "displayName": "Lyrics to Song",
         "shortDescription": "Turn your lyrics into a song",
-        "longDescription": "Turn complete lyrics, a rough lyric draft, loose lines, or an existing hook into a structured, listenable Suno song. This Suno lyrics-to-song workflow works as an AI song generator from lyrics and AI music generator from lyrics: choose Preserve mode to keep every original line or Refine mode to improve rhythm, rhyme, singability, and hook strength. Build the song structure across verses, chorus, bridge, and purposeful repetition, then create a style prompt for music with genre, mood, arrangement, and vocal direction for Suno custom lyrics. Use it to turn lyrics into a song, make a song from lyrics, convert lyrics to music, get help from a lyrics songwriting assistant, or take rough lyrics to song-ready form through a custom lyrics-to-song process.",
+        "longDescription": "Turn complete lyrics, a rough lyric draft, loose lines, or an existing hook into a structured, listenable Suno song with this Suno lyrics to song workflow. Working as an AI song generator from lyrics and AI music generator from lyrics, it offers Preserve mode to keep every original character and dialect phrasing or Optimize mode to improve rhythm, rhyme, singability, and hook strength. Build song structure across verses, chorus, bridge, and purposeful repetition, then pair Suno custom lyrics with a clear style prompt for music. Use this lyrics songwriting assistant to turn lyrics into a song, make a song from lyrics, take rough lyrics to song form, convert lyrics to music, or create custom lyrics to song tracks in Mandarin, Cantonese songs, Hokkien ballads, and dialect rap.",
         "developerName": "Beatra AI",
         "category": "Creativity",
         "websiteURL": "https://beatra.ai/skills/suno-lyrics-to-song",

@@ -48,6 +48,7 @@ and the intended song:
 - align natural word stress with rhythmic emphasis;
 - remove awkward phrasing without changing intended meaning;
 - strengthen rhythmic flow, rhyme, repetition, and recall;
+- keep Cantonese, Hokkien, Sichuanese, and Mandarin lyric lines in clean Chinese characters without inline Jyutping or Pinyin romanization annotations (romanization inside `lyrics` will be sung literally);
 - sharpen the hook and section contrast;
 - shape verses, chorus, and bridge around one emotional progression.
 

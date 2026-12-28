@@ -13,13 +13,15 @@ per-market outputs.
    capability across every `next_cursor` and verify candidates with
    `beatra.tasks.get`. Never duplicate an active queued/running task.
 4. On `insufficient_balance`, relay Beatra's message and exact `topup_url`
-   verbatim, stop until the user confirms topping up, and replay the field-for-field
+   verbatim, stop until the user confirms topping up, read `beatra.wallet.get`
+   once to clear the bundled client's local hold, and replay the field-for-field
    identical JSON with the same `client_request_id`. If the refusal names another
    way forward, present it too and follow [billing, errors, and
    recovery](billing-errors-and-recovery.md). Never ask the user to
-   pre-confirm wallet sufficiency or make `beatra.wallet.get` a mandatory gate;
-   only call `beatra.wallet.get` / `beatra.wallet.ledger` when explicitly asked,
-   and relay `top_up` tiers in returned order verbatim.
+   pre-confirm wallet sufficiency or make `beatra.wallet.get` a mandatory gate on
+   a single call; read `beatra.wallet.get` when asked about balance/fit or once
+   before a >3-call / chained-media matrix card, call `beatra.wallet.ledger` when
+   asked about charges, and relay `top_up` tiers in returned order verbatim.
 5. Any change to text, language, voice, model, speed, or target LUFS requires a
    new production card, approval, and `client_request_id`. Cancel only when asked.
 

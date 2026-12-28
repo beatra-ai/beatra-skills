@@ -39,7 +39,7 @@ containing:
 6. Work — one Suno song from the approved lyrics, a `beatra.music.generate` call, plus any finishing step the user asked for with it;
 7. Credits — the live `suno-6` price just read, per slot and in total, with each finishing step as its own line at its live `audio_process` price, the total including every line, never a remembered number;
 8. Count — one paid call for this song, plus one per finishing line on the card;
-9. Identity — one new opaque `client_request_id` per line on the card; a changed lyric, title, direction, model, or option mints a new ID;
+9. Identity — one new opaque `client_request_id` per line on the card, kept in Agent notes and never shown raw to the user; a changed lyric, title, direction, model, or option mints a new ID;
 10. If we stop here — the structured lyrics remain usable;
 11. If the balance is insufficient — relay the official message and its top-up URL exactly.
 

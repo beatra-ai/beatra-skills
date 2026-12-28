@@ -32,12 +32,12 @@ does for the job, never by upstream vendor names or internal model IDs.
 
 ## Six-field clone card and submission
 
-Present the six-field production card (Route & Model, Exact Scope, Live Price &
-Basis, Duration / Quantity, Pay Mode & Call Count, and `If stop` noting free
-prepared assets kept at zero extra charge) with the live clone price before
-creating a `client_request_id` or calling `beatra.voices.clone`. After the user
-approves it, submit once and handle any refusal per
-[billing, errors, and recovery](billing-errors-and-recovery.md):
+Present the six-field production card (`Work`, `Credits`, `Count`, `Identity`
+kept in Agent notes and never shown raw to the user, `If we stop here` noting
+free prepared assets kept at zero extra charge, and `If balance is insufficient`)
+with the live clone price before creating a `client_request_id` or calling
+`beatra.voices.clone`. After the user approves it, submit once and handle any
+refusal per [billing, errors, and recovery](billing-errors-and-recovery.md):
 
 ```json
 {
@@ -52,7 +52,8 @@ approves it, submit once and handle any refusal per
 
 Never invent hardcoded credit amounts, never ask the user to pre-confirm that
 their balance covers the quote, and on `insufficient_balance` relay Beatra's
-message + exact `topup_url` verbatim and wait for top-up confirmation before
+message + exact `topup_url` verbatim, wait for top-up confirmation, and read
+`beatra.wallet.get` once to clear the local balance hold before
 replaying the identical payload and `client_request_id`. If the refusal names
 another way forward, present it too and follow
 [billing, errors, and recovery](billing-errors-and-recovery.md).

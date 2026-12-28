@@ -1,6 +1,6 @@
 ---
 name: "voiceover-narration-studio"
-description: "Use Voiceover & Narration Studio as an AI voice generator, text-to-speech workspace, and AI voiceover generator. Choose from the current voice library, turn scripts into ready-to-edit AI narration and voiceover, or create and reuse a custom brand voice through voice cloning. It supports short-video voiceover, script-to-voiceover, course narration, ordered audiobook narration, supplied multilingual text to speech, Cantonese text to speech, and recurring brand audio, with current price estimates, clear output planning, and delivery organized by chapter, language, and use case."
+description: "Use Voiceover & Narration Studio as an AI voice studio, AI voice generator, text-to-speech workspace, and AI voiceover generator. Choose from the current voice library, turn scripts into ready-to-edit AI narration and voiceover, or create and reuse a custom brand voice through voice cloning. It supports short-video voiceover, script to voiceover, course narration, ordered audiobook narration, multilingual text to speech, Cantonese text to speech, and 17 Chinese dialects including Sichuanese, Northeastern, Shanghainese, and Hokkien, with aligned subtitles and delivery organized by chapter, language, and use case."
 ---
 
 # Voiceover & Narration Studio
@@ -73,18 +73,36 @@ Director compile natural pacing and delivery cues when dramatic coaching helps.
    `scripts/mcp_client.py tools` so every planned step exists on this account.
 2. Run a best-effort non-billable `beatra.installations.register` on first use
    or after a version change (registration failure never blocks voice work).
-3. Cast by live lookup: filter `beatra.voices.list` using its 11 capability and
-   style dimensions (`category`, `language`, `gender`, `age_group`, `use_case`,
-   `emotion`, `supports_context`, `supports_direction`,
+3. Cast by live lookup: filter `beatra.voices.list` using bilingual `search`
+   (including regional dialects such as `"Cantonese"`, `"Sichuan"`,
+   `"Northeastern"`, `"Shanghainese"`, `"Hokkien"`, or the user's own Chinese
+   dialect term) and its 11 capability
+   and style dimensions (`category`, `language`, `gender`, `age_group`,
+   `use_case`, `emotion`, `supports_context`, `supports_direction`,
    `supports_performance_tags`, `supports_dialogue`,
-   `supports_speech_to_speech`), confirm exact `voice_id` and `status == "ready"`,
-   and audition free with returned `preview_url` or `beatra.voices.preview`
+   `supports_speech_to_speech`), confirm exact `voice_id`, `status == "ready"`,
+   and `capabilities.supported_dialects` when a dialect is requested, and
+   audition free with returned `preview_url` or `beatra.voices.preview`
    (`{"voice_id": "..."}`). Keep `beatra.voices.update` ready to rename or pin a
    reusable series/brand default.
 4. Check live model cards and estimates via `beatra.models.list` for the exact
    capability needed (`speech_script`, `text_to_speech`, `voice_clone`,
-   `audio_voice_isolation`, or `audio_process`). Never hardcode credit numbers,
-   upstream vendor names, or internal model IDs.
+   `audio_voice_isolation`, or `audio_process`), passing one capability per call:
+
+   ```json
+   {"capability": "text_to_speech"}
+   ```
+
+   For Chinese dialects (`yue` or any of the 17 regional dialects on preset
+   voices: `yue`, `sichuan`, `dongbei`, `beijing`, `shanghai`, `shaanxi`,
+   `henan`, `tianjin`, `minnan`, `taiwan`, `changsha`, `hubei`, `kejia`,
+   `nanchang`, `nanjing`, `shandong`, `tangshan`), select a voice whose
+   `capabilities.supported_dialects` lists that slug and pass `language: "yue"`
+   or `language: "zh-CN-x-<dialect>"` (for example `"zh-CN-x-sichuan"`), or set
+   `model_options.doubao.explicit_dialect` (plus optional
+   `model_options.doubao.dialect_boost: true` on `doubao-seed-tts-3.0`) without
+   collapsing `zh-CN-x-<dialect>` to `zh`. Never hardcode credit numbers,
+   upstream vendor names, or internal model IDs in customer copy.
 5. Prepare text accurately before paid synthesis:
    - Use paid Smart Voice Director (`beatra.speech.prepare_script`, after
      showing the six-field production card and obtaining approval) when pacing,
@@ -101,15 +119,16 @@ Director compile natural pacing and delivery cues when dramatic coaching helps.
      free aligned `SRT` / `VTT` subtitles via `subtitle_enable: true` when
      captions or edit markers help (never pass `subtitles` on
      `speech.synthesize`).
-6. Show the six-field production card before the first paid step (`prepare_script`,
-   `isolate_voice`, `voices.clone`, `speech.synthesize`, or
-   `normalize_loudness`): Route & Model, Exact Scope, Price & Basis, Duration /
-   Quantity, Pay Mode & Call Count, and If stop (stating clearly what free
-   deliverables the user keeps at zero extra charge, such as prepared drafts,
-   voice shortlist/previews, or validation checks). Wait for explicit confirmation
-   on clones, Smart Voice Director scripts, noisy-sample isolation, loudness
-   normalization, pilots, or remainders; only an explicit single-read synthesis
-   request that already names every frozen parameter avoids redundant asking.
+6. Show the six-field production card before every paid step (`prepare_script`,
+   `isolate_voice`, `voices.clone`, `voices.activate`, `speech.synthesize`, or
+   `normalize_loudness`) and wait for explicit user approval (free discovery and
+   validation never count as approval):
+   - **Work**: plain-language description of the spoken track(s), voice, language/dialect, format, and included aligned subtitles or finishing step.
+   - **Credits**: live price just read from `beatra.models.list` / `beatra.speech.validate`, per row and in total, never a remembered number.
+   - **Count**: exact number of paid calls (when a whole job has `>3` paid calls or chains paid media steps such as `prepare_script` -> `synthesize` -> `normalize_loudness` or `isolate_voice` -> `voices.clone`, read `beatra.wallet.get` once before showing the card so the card states balance coverage).
+   - **Identity**: one fresh opaque `client_request_id` per paid row, kept in Agent notes and never shown raw to the user.
+   - **If we stop here**: prepared drafts, voice shortlists, free previews, and `speech.validate` checks remain usable at zero charge.
+   - **If balance is insufficient**: relay Beatra's official message and `topup_url` verbatim, and wait until the user confirms they topped up.
 Use the bundled `scripts/mcp_client.py` for every Beatra operation:
 
 ```text
@@ -151,17 +170,21 @@ cloning succeeds.
 
 ## Recovery and balance rules
 
-Never treat `beatra.wallet.get` as a required gate before paid submission, and
-never ask the user to confirm they have enough credits. Only call
-`beatra.wallet.get` when asked about current balance/fit, or
-`beatra.wallet.ledger` when asked about deductions; both are read-only. If a
-model card returns `top_up`, list its tiers verbatim in returned order without
-ranking or picking one.
+Never treat `beatra.wallet.get` as a required gate before a single paid
+submission, and never ask the user to confirm they have enough credits. Call
+read-only `beatra.wallet.get` when the user asks about current balance/fit,
+once before presenting the card when a whole job has more than 3 paid calls or
+chains paid media calls (`prepare_script`, `isolate_voice`, `voices.clone`,
+`speech.synthesize`, `normalize_loudness`), or once after confirmed top-up to
+clear the bundled client's local balance hold; call `beatra.wallet.ledger` when
+asked about deductions. If a model card returns `top_up`, list its tiers
+verbatim in returned order without ranking or picking one.
 
 On `insufficient_balance`, relay Beatra's official message and exact `topup_url`
-verbatim, stop until the user confirms topping up, and then replay the exact
-frozen payload with the same `client_request_id`. If the refusal names another
-way forward, present it too and follow
+verbatim, stop until the user confirms topping up, read `beatra.wallet.get` once
+to clear `details.local_hold`, and then replay the exact frozen payload with the
+same `client_request_id`. If the refusal names another way forward, present it
+too and follow
 [billing, errors, and recovery](references/billing-errors-and-recovery.md).
 Recover uncertain/lost tasks through paginated `beatra.tasks.list`
 (`next_cursor`) plus `beatra.tasks.get`; any changed text, voice, language,

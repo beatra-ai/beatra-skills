@@ -5,9 +5,15 @@
 Set `model: "suno-6"` for every ordinary generation in this package. Do not
 omit the field and do not use `auto` silently.
 
-Call `beatra.models.list` with `text_to_music` or
-`reference_audio_to_music` before every production card so the card can show
-the chosen model's live `pricing`. Call it again when the user names an alternative
+Call `beatra.models.list` with a copyable capability payload before every
+production card so the card can show the chosen model's live `pricing`:
+
+```json
+{"capability": "text_to_music"}
+```
+
+(When attaching `reference_audio`, also query `{"capability": "reference_audio_to_music"}`.)
+Call it again when the user names an alternative
 or needs model-specific behavior. Report only returned facts. If the default is
 unavailable, explain the result and ask before using a different model.
 

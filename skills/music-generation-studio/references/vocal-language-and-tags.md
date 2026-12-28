@@ -48,6 +48,10 @@ Examples:
   open and soaring chorus`.
 - Cantonese ballad: `colloquial Cantonese lyrics, expressive lead, restrained
   verse delivery, emotionally lifted chorus`.
+- Hokkien / Minnan pop ballad: `Hokkien pop ballad, expressive warm lead vocal,
+  gentle acoustic guitar and strings, soaring melodic chorus`.
+- Sichuan / regional dialect hip-hop: `Sichuan dialect hip-hop, crisp rhythmic
+  flow, punchy bass and drums, conversational hook`.
 - Duet: `male-female conversational duet, alternating verses, shared chorus
   with close harmony`, reinforced by role tags.
 
